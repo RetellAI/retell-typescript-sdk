@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.2.25](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.24...v6.2.25) (2026-11-29)
+
+### Highlights
+
+* Add custom STT model selection for Deepgram, Soniox, AssemblyAI, Azure.
+* Remove opt_out_contact_sync from CRM config and updates.
+
 ## [6.2.24](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.23...v6.2.24) (2026-11-25)
 
 ### Highlights
