@@ -151,13 +151,13 @@ export class Chat extends APIResource {
    * Record a user or human transfer-target message in an ongoing escalated chat. SMS
    * chats accept only transfer_target and send SMS before recording. API chats only
    * record; delivery is the customer's responsibility. Idempotency keys are scoped
-   * to the organization. Successful results are retained for 24 hours. Concurrent
-   * requests with the same key wait for the lock. Reusing a key after success
-   * returns 200 with the original message_id and created_timestamp, without sending
-   * again. No duplicate-key error is raised. Failures are not cached and release the
-   * lock so the same key can be retried. Each execution makes one SMS send attempt.
-   * If delivery is uncertain or processing fails after sending, a retried request
-   * can send the SMS again and cause duplicates.
+   * to the chat. A key is remembered for 24 hours after its message is recorded.
+   * Concurrent requests for the same chat wait for one another. Reusing a key after
+   * success returns 200 with the original message_id and created_timestamp, without
+   * sending again. No duplicate-key error is raised. A request that fails before its
+   * message is recorded can be retried with the same key. Each execution makes one
+   * SMS send attempt. If delivery is uncertain or processing fails after sending, a
+   * retried request can send the SMS again and cause duplicates.
    *
    * @example
    * ```ts
@@ -2798,9 +2798,18 @@ export interface ChatCreateChatCompletionParams {
   chat_id: string;
 
   /**
-   * user message to generate agent chat completion.
+   * User message to generate agent chat completion. The message is stored before the
+   * agent replies. An empty string stores no message and only has the agent take its
+   * turn.
    */
   content: string;
+
+  /**
+   * Identifies this user message for 24 hours, so that a request retried with the
+   * same key does not store the message a second time. Without it, every request
+   * stores a new message.
+   */
+  idempotency_key?: string;
 }
 
 export interface ChatCreateSMSChatParams {

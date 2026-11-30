@@ -214,6 +214,7 @@ describe('resource chat', () => {
     const response = await client.chat.createChatCompletion({
       chat_id: 'oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD',
       content: 'hi how are you doing?',
+      idempotency_key: 'x',
     });
   });
 
