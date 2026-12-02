@@ -903,6 +903,7 @@ export interface AgentResponse {
     | 's2-pro'
     | 's2.1-pro'
     | 'drama-3'
+    | 's3-pro'
     | 'inworld-tts-2'
     | 'inworld-tts-2-flash'
     | null;
@@ -3523,6 +3524,7 @@ export interface AgentCreateParams {
     | 's2-pro'
     | 's2.1-pro'
     | 'drama-3'
+    | 's3-pro'
     | 'inworld-tts-2'
     | 'inworld-tts-2-flash'
     | null;
@@ -5981,6 +5983,7 @@ export interface AgentUpdateParams {
     | 's2-pro'
     | 's2.1-pro'
     | 'drama-3'
+    | 's3-pro'
     | 'inworld-tts-2'
     | 'inworld-tts-2-flash'
     | null;

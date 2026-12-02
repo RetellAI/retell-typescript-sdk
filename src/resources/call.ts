@@ -9580,6 +9580,7 @@ export namespace CallCreatePhoneCallParams {
         | 's2-pro'
         | 's2.1-pro'
         | 'drama-3'
+        | 's3-pro'
         | 'inworld-tts-2'
         | 'inworld-tts-2-flash'
         | null;
@@ -12894,6 +12895,7 @@ export namespace CallCreateWebCallParams {
         | 's2-pro'
         | 's2.1-pro'
         | 'drama-3'
+        | 's3-pro'
         | 'inworld-tts-2'
         | 'inworld-tts-2-flash'
         | null;
@@ -16206,6 +16208,7 @@ export namespace CallRegisterPhoneCallParams {
         | 's2-pro'
         | 's2.1-pro'
         | 'drama-3'
+        | 's3-pro'
         | 'inworld-tts-2'
         | 'inworld-tts-2-flash'
         | null;
