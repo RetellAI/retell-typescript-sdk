@@ -7803,10 +7803,13 @@ export interface CallListenLiveResponse {
   expires_at: number;
 
   /**
+   * ICE servers the client must configure before creating its PeerConnection.
+   */
+  ice_servers: Array<CallListenLiveResponse.IceServer>;
+
+  /**
    * Identity this listener joins as, and the value to hand back to
-   * /v2/take-over-live-call. Returned on both transports; a `livekit` client can
-   * equally read it off its own room object, a `gateway` one has no equivalent to
-   * read.
+   * /v2/take-over-live-call.
    */
   participant_id: string;
 
@@ -7816,34 +7819,13 @@ export interface CallListenLiveResponse {
    */
   room_name: string;
 
+  transport: 'gateway';
+
   /**
    * Public side of the gateway instance handling this call, for diagnostics only —
-   * the client's media address comes from the SDP answer's ICE candidates. `gateway`
-   * transport only.
+   * the client's media address comes from the SDP answer's ICE candidates.
    */
   gateway_ip?: string;
-
-  /**
-   * ICE servers the client must configure before creating its PeerConnection — they
-   * cannot be added afterwards. `gateway` transport only.
-   */
-  ice_servers?: Array<CallListenLiveResponse.IceServer>;
-
-  /**
-   * Which media stack issued the access_token, and therefore where the client
-   * signals. The two tokens are indistinguishable, so a client must read this rather
-   * than infer it. `gateway` clients address Retell itself; `livekit` clients
-   * connect to the returned `url`. Optional only because a server predating the
-   * field omits it during a rollout; treat absent as `livekit`.
-   */
-  transport?: 'livekit' | 'gateway';
-
-  /**
-   * Server URL the client should connect to with the access_token. Present only when
-   * `transport` is `livekit`; a `gateway` listener signals to Retell and needs no
-   * address.
-   */
-  url?: string;
 }
 
 export namespace CallListenLiveResponse {
