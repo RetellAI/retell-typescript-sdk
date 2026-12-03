@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.2.26](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.25...v6.2.26) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** Add optional idempotency_key to chat completion requests so a retried message is not stored again within 24 hours, plus a 409 Conflict response. ([fb525b2](https://github.com/RetellAI/retell-typescript-sdk/commit/fb525b21a99a0c4334fcbc6a52ad4423e3943f67))
+* **api:** Add performance_metric_details_url to text and audio test case job results, set only when a paid metric ran. ([94c600b](https://github.com/RetellAI/retell-typescript-sdk/commit/94c600b5db97f9bb6488489d6913b278d919abc0))
+* **api:** Add s3-pro as a selectable voice model. ([fba95ca](https://github.com/RetellAI/retell-typescript-sdk/commit/fba95ca76db5c231d31107d9a91aee9e6f3fccf1))
+* **api:** Remove critical_errors from transcription metrics, which are now free and omitted when the caller said nothing. ([167b4dc](https://github.com/RetellAI/retell-typescript-sdk/commit/167b4dcad16b4478bd5e9936294d692decab6770))
+* **api:** Remove transcription from paid performance metric options. ([167b4dc](https://github.com/RetellAI/retell-typescript-sdk/commit/167b4dcad16b4478bd5e9936294d692decab6770))
+* **mcp:** remove jq-web from generated SDK packages ([338bc75](https://github.com/RetellAI/retell-typescript-sdk/commit/338bc756163012101a387dc325a1401784971136))
+
 ## [6.2.25](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.24...v6.2.25) (2026-11-29)
 
 ### Highlights
