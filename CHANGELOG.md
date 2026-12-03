@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.2.26](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.25...v6.2.26) (2026-12-03)
+
+### Highlights
+
+* Add s3-pro voice model option.
+* Raise transfer ring duration maximum to 300,000 ms.
+* Add chat completion idempotency_key to prevent duplicate stored messages.
+
 ## [6.2.25](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.24...v6.2.25) (2026-11-29)
 
 ### Highlights
