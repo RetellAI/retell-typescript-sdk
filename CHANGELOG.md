@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.2.27](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.26...v6.2.27) (2026-12-06)
+
+### Highlights
+
+* Restrict live call listening transport to gateway only.
+* Remove url from live call listening responses.
+* Require transport and ice_servers in live call listening responses.
+
 ## [6.2.26](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.25...v6.2.26) (2026-12-03)
 
 ### Highlights
