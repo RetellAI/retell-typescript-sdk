@@ -74,6 +74,8 @@ import {
   PhoneCallResponse,
   WebCallResponse,
 } from './resources/call';
+import { Campaign } from './resources/campaign';
+import { CampaignContact } from './resources/campaign-contact';
 import {
   Chat,
   ChatCreateChatCompletionParams,
@@ -952,6 +954,8 @@ export class Retell {
   tests: API.Tests = new API.Tests(this);
   playground: API.Playground = new API.Playground(this);
   mcpTool: API.McpTool = new API.McpTool(this);
+  campaign: API.Campaign = new API.Campaign(this);
+  campaignContact: API.CampaignContact = new API.CampaignContact(this);
   contact: API.Contact = new API.Contact(this);
   app: API.App = new API.App(this);
   crm: API.CRM = new API.CRM(this);
@@ -975,6 +979,8 @@ Retell.BatchCall = BatchCall;
 Retell.Tests = Tests;
 Retell.Playground = Playground;
 Retell.McpTool = McpTool;
+Retell.Campaign = Campaign;
+Retell.CampaignContact = CampaignContact;
 Retell.Contact = Contact;
 Retell.App = App;
 Retell.CRM = CRM;
@@ -1162,6 +1168,10 @@ export declare namespace Retell {
     type McpToolGetMcpToolsResponse as McpToolGetMcpToolsResponse,
     type McpToolGetMcpToolsParams as McpToolGetMcpToolsParams,
   };
+
+  export { Campaign as Campaign };
+
+  export { CampaignContact as CampaignContact };
 
   export {
     Contact as Contact,
