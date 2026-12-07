@@ -65,6 +65,8 @@ export {
   type CallTakeOverLiveParams,
   type CallUpdateLiveParams,
 } from './call';
+export { Campaign } from './campaign';
+export { CampaignContact } from './campaign-contact';
 export {
   Chat,
   type ChatResponse,

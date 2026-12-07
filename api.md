@@ -286,6 +286,10 @@ Methods:
 
 - <code title="get /get-mcp-tools/{agent_id}">client.mcpTool.<a href="./src/resources/mcp-tool.ts">getMcpTools</a>(agentID, { ...params }) -> McpToolGetMcpToolsResponse</code>
 
+# Campaign
+
+# CampaignContact
+
 # Contact
 
 Types:
