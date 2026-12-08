@@ -632,9 +632,11 @@ export namespace ChatAgentResponse {
    */
   export interface HandbookConfig {
     /**
-     * When asked, acknowledge being a virtual assistant.
+     * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+     * use the Retell-provided prompt. An empty string intentionally injects no prompt
+     * for this handbook.
      */
-    ai_disclosure?: boolean | HandbookConfig.HandbookEntryConfig;
+    ai_disclosure?: HandbookConfig.AIDisclosure;
 
     /**
      * Conversational handbook.
@@ -642,30 +644,23 @@ export namespace ChatAgentResponse {
     conversational?: HandbookConfig.Conversational;
 
     /**
-     * Legacy name for conversational. Cannot be sent together with conversational.
-     * Colloquial rewriting is not available for chat.
-     */
-    conversational_personality?: boolean;
-
-    /**
      * Customer Support handbook.
      */
     customer_support?: HandbookConfig.CustomerSupport;
 
     /**
-     * Legacy name for customer_support. Cannot be sent together with customer_support.
+     * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+     * use the Retell-provided prompt. An empty string intentionally injects no prompt
+     * for this handbook.
      */
-    default_personality?: boolean;
+    high_empathy?: HandbookConfig.HighEmpathy;
 
     /**
-     * Warm acknowledgment of caller concerns.
+     * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+     * use the Retell-provided prompt. An empty string intentionally injects no prompt
+     * for this handbook.
      */
-    high_empathy?: boolean | HandbookConfig.HandbookEntryConfig;
-
-    /**
-     * Stay within prompt/context scope, don't invent details.
-     */
-    scope_boundaries?: boolean | HandbookConfig.HandbookEntryConfig;
+    scope_boundaries?: HandbookConfig.ScopeBoundaries;
   }
 
   export namespace HandbookConfig {
@@ -674,7 +669,7 @@ export namespace ChatAgentResponse {
      * use the Retell-provided prompt. An empty string intentionally injects no prompt
      * for this handbook.
      */
-    export interface HandbookEntryConfig {
+    export interface AIDisclosure {
       custom_prompt?: string | null;
     }
 
@@ -697,7 +692,7 @@ export namespace ChatAgentResponse {
      * use the Retell-provided prompt. An empty string intentionally injects no prompt
      * for this handbook.
      */
-    export interface HandbookEntryConfig {
+    export interface HighEmpathy {
       custom_prompt?: string | null;
     }
 
@@ -706,7 +701,7 @@ export namespace ChatAgentResponse {
      * use the Retell-provided prompt. An empty string intentionally injects no prompt
      * for this handbook.
      */
-    export interface HandbookEntryConfig {
+    export interface ScopeBoundaries {
       custom_prompt?: string | null;
     }
   }
@@ -1040,6 +1035,9 @@ export namespace ChatAgentResponse {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation
@@ -1280,6 +1278,9 @@ export namespace ChatAgentResponse {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation
@@ -1436,6 +1437,9 @@ export namespace ChatAgentResponse {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation
@@ -1578,6 +1582,9 @@ export namespace ChatAgentResponse {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation
@@ -2549,9 +2556,11 @@ export namespace ChatAgentCreateParams {
    */
   export interface HandbookConfig {
     /**
-     * When asked, acknowledge being a virtual assistant.
+     * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+     * use the Retell-provided prompt. An empty string intentionally injects no prompt
+     * for this handbook.
      */
-    ai_disclosure?: boolean | HandbookConfig.HandbookEntryConfig;
+    ai_disclosure?: HandbookConfig.AIDisclosure;
 
     /**
      * Conversational handbook.
@@ -2559,30 +2568,23 @@ export namespace ChatAgentCreateParams {
     conversational?: HandbookConfig.Conversational;
 
     /**
-     * Legacy name for conversational. Cannot be sent together with conversational.
-     * Colloquial rewriting is not available for chat.
-     */
-    conversational_personality?: boolean;
-
-    /**
      * Customer Support handbook.
      */
     customer_support?: HandbookConfig.CustomerSupport;
 
     /**
-     * Legacy name for customer_support. Cannot be sent together with customer_support.
+     * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+     * use the Retell-provided prompt. An empty string intentionally injects no prompt
+     * for this handbook.
      */
-    default_personality?: boolean;
+    high_empathy?: HandbookConfig.HighEmpathy;
 
     /**
-     * Warm acknowledgment of caller concerns.
+     * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+     * use the Retell-provided prompt. An empty string intentionally injects no prompt
+     * for this handbook.
      */
-    high_empathy?: boolean | HandbookConfig.HandbookEntryConfig;
-
-    /**
-     * Stay within prompt/context scope, don't invent details.
-     */
-    scope_boundaries?: boolean | HandbookConfig.HandbookEntryConfig;
+    scope_boundaries?: HandbookConfig.ScopeBoundaries;
   }
 
   export namespace HandbookConfig {
@@ -2591,7 +2593,7 @@ export namespace ChatAgentCreateParams {
      * use the Retell-provided prompt. An empty string intentionally injects no prompt
      * for this handbook.
      */
-    export interface HandbookEntryConfig {
+    export interface AIDisclosure {
       custom_prompt?: string | null;
     }
 
@@ -2614,7 +2616,7 @@ export namespace ChatAgentCreateParams {
      * use the Retell-provided prompt. An empty string intentionally injects no prompt
      * for this handbook.
      */
-    export interface HandbookEntryConfig {
+    export interface HighEmpathy {
       custom_prompt?: string | null;
     }
 
@@ -2623,7 +2625,7 @@ export namespace ChatAgentCreateParams {
      * use the Retell-provided prompt. An empty string intentionally injects no prompt
      * for this handbook.
      */
-    export interface HandbookEntryConfig {
+    export interface ScopeBoundaries {
       custom_prompt?: string | null;
     }
   }
@@ -2957,6 +2959,9 @@ export namespace ChatAgentCreateParams {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation
@@ -3197,6 +3202,9 @@ export namespace ChatAgentCreateParams {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation
@@ -3353,6 +3361,9 @@ export namespace ChatAgentCreateParams {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation
@@ -3495,6 +3506,9 @@ export namespace ChatAgentCreateParams {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation
@@ -4372,9 +4386,11 @@ export namespace ChatAgentUpdateParams {
    */
   export interface HandbookConfig {
     /**
-     * When asked, acknowledge being a virtual assistant.
+     * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+     * use the Retell-provided prompt. An empty string intentionally injects no prompt
+     * for this handbook.
      */
-    ai_disclosure?: boolean | HandbookConfig.HandbookEntryConfig;
+    ai_disclosure?: HandbookConfig.AIDisclosure;
 
     /**
      * Conversational handbook.
@@ -4382,30 +4398,23 @@ export namespace ChatAgentUpdateParams {
     conversational?: HandbookConfig.Conversational;
 
     /**
-     * Legacy name for conversational. Cannot be sent together with conversational.
-     * Colloquial rewriting is not available for chat.
-     */
-    conversational_personality?: boolean;
-
-    /**
      * Customer Support handbook.
      */
     customer_support?: HandbookConfig.CustomerSupport;
 
     /**
-     * Legacy name for customer_support. Cannot be sent together with customer_support.
+     * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+     * use the Retell-provided prompt. An empty string intentionally injects no prompt
+     * for this handbook.
      */
-    default_personality?: boolean;
+    high_empathy?: HandbookConfig.HighEmpathy;
 
     /**
-     * Warm acknowledgment of caller concerns.
+     * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+     * use the Retell-provided prompt. An empty string intentionally injects no prompt
+     * for this handbook.
      */
-    high_empathy?: boolean | HandbookConfig.HandbookEntryConfig;
-
-    /**
-     * Stay within prompt/context scope, don't invent details.
-     */
-    scope_boundaries?: boolean | HandbookConfig.HandbookEntryConfig;
+    scope_boundaries?: HandbookConfig.ScopeBoundaries;
   }
 
   export namespace HandbookConfig {
@@ -4414,7 +4423,7 @@ export namespace ChatAgentUpdateParams {
      * use the Retell-provided prompt. An empty string intentionally injects no prompt
      * for this handbook.
      */
-    export interface HandbookEntryConfig {
+    export interface AIDisclosure {
       custom_prompt?: string | null;
     }
 
@@ -4437,7 +4446,7 @@ export namespace ChatAgentUpdateParams {
      * use the Retell-provided prompt. An empty string intentionally injects no prompt
      * for this handbook.
      */
-    export interface HandbookEntryConfig {
+    export interface HighEmpathy {
       custom_prompt?: string | null;
     }
 
@@ -4446,7 +4455,7 @@ export namespace ChatAgentUpdateParams {
      * use the Retell-provided prompt. An empty string intentionally injects no prompt
      * for this handbook.
      */
-    export interface HandbookEntryConfig {
+    export interface ScopeBoundaries {
       custom_prompt?: string | null;
     }
   }
@@ -4780,6 +4789,9 @@ export namespace ChatAgentUpdateParams {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation
@@ -5020,6 +5032,9 @@ export namespace ChatAgentUpdateParams {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation
@@ -5176,6 +5191,9 @@ export namespace ChatAgentUpdateParams {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation
@@ -5318,6 +5336,9 @@ export namespace ChatAgentUpdateParams {
     }
 
     export namespace Condition {
+      /**
+       * Deterministic comparison of dynamic variables.
+       */
       export interface Equation {
         /**
          * Left side of the equation

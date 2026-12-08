@@ -104,8 +104,7 @@ export class Contact extends APIResource {
   /**
    * Start an incremental contact import from an uploaded CSV: creates new contacts
    * and updates existing ones matched by phone number. Mapped columns overwrite the
-   * matched contact's fields; unmapped columns are ignored. Runs asynchronously —
-   * poll get-contact-import for progress.
+   * matched contact's fields; unmapped columns are ignored. Runs asynchronously.
    *
    * @example
    * ```ts
@@ -167,18 +166,6 @@ export class Contact extends APIResource {
    */
   getByPhone(phoneNumber: string, options?: RequestOptions): APIPromise<ContactResponse> {
     return this._client.get(path`/get-contact-by-phone/${phoneNumber}`, options);
-  }
-
-  /**
-   * Status and counts for the org's current or latest contact import.
-   *
-   * @example
-   * ```ts
-   * const response = await client.contact.getImport();
-   * ```
-   */
-  getImport(options?: RequestOptions): APIPromise<ContactGetImportResponse> {
-    return this._client.get('/get-contact-import', options);
   }
 
   /**
@@ -383,32 +370,6 @@ export interface ContactCreateImportResponse {
 }
 
 export interface ContactGetBackfillJobStatusResponse {
-  status: 'queued' | 'running' | 'idle';
-
-  /**
-   * Number of items that errored so far.
-   */
-  failed?: number;
-
-  /**
-   * Epoch milliseconds when the job started.
-   */
-  start_timestamp?: number;
-
-  /**
-   * Number of items processed successfully so far. For a CSV import, rows sharing a
-   * phone number count once.
-   */
-  succeeded?: number;
-
-  /**
-   * Whether the job was started by an explicit API call (`manual`) or by the
-   * scheduled sync (`cron`).
-   */
-  triggered_by?: 'manual' | 'cron';
-}
-
-export interface ContactGetImportResponse {
   status: 'queued' | 'running' | 'idle';
 
   /**
@@ -1031,7 +992,6 @@ export declare namespace Contact {
     type ContactBackfillAnalysisDataResponse as ContactBackfillAnalysisDataResponse,
     type ContactCreateImportResponse as ContactCreateImportResponse,
     type ContactGetBackfillJobStatusResponse as ContactGetBackfillJobStatusResponse,
-    type ContactGetImportResponse as ContactGetImportResponse,
     type ContactListConversationsResponse as ContactListConversationsResponse,
     type ContactUploadImportFileResponse as ContactUploadImportFileResponse,
     type ContactCreateParams as ContactCreateParams,

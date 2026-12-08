@@ -288,7 +288,50 @@ Methods:
 
 # Campaign
 
+Types:
+
+- <code><a href="./src/resources/campaign.ts">CampaignCreateResponse</a></code>
+- <code><a href="./src/resources/campaign.ts">CampaignUpdateResponse</a></code>
+- <code><a href="./src/resources/campaign.ts">CampaignListResponse</a></code>
+- <code><a href="./src/resources/campaign.ts">CampaignDuplicateResponse</a></code>
+- <code><a href="./src/resources/campaign.ts">CampaignGetResponse</a></code>
+- <code><a href="./src/resources/campaign.ts">CampaignLaunchResponse</a></code>
+- <code><a href="./src/resources/campaign.ts">CampaignPauseResponse</a></code>
+- <code><a href="./src/resources/campaign.ts">CampaignPurchaseNumbersResponse</a></code>
+- <code><a href="./src/resources/campaign.ts">CampaignResumeResponse</a></code>
+- <code><a href="./src/resources/campaign.ts">CampaignStopResponse</a></code>
+- <code><a href="./src/resources/campaign.ts">CampaignUploadAndLaunchResponse</a></code>
+- <code><a href="./src/resources/campaign.ts">CampaignValidateResponse</a></code>
+
+Methods:
+
+- <code title="post /create-campaign">client.campaign.<a href="./src/resources/campaign.ts">create</a>({ ...params }) -> CampaignCreateResponse</code>
+- <code title="patch /update-campaign/{campaign_id}">client.campaign.<a href="./src/resources/campaign.ts">update</a>(campaignID, { ...params }) -> CampaignUpdateResponse</code>
+- <code title="post /list-campaign">client.campaign.<a href="./src/resources/campaign.ts">list</a>({ ...params }) -> CampaignListResponse</code>
+- <code title="delete /delete-campaign/{campaign_id}">client.campaign.<a href="./src/resources/campaign.ts">delete</a>(campaignID) -> void</code>
+- <code title="post /duplicate-campaign/{campaign_id}">client.campaign.<a href="./src/resources/campaign.ts">duplicate</a>(campaignID, { ...params }) -> CampaignDuplicateResponse</code>
+- <code title="get /get-campaign/{campaign_id}">client.campaign.<a href="./src/resources/campaign.ts">get</a>(campaignID) -> CampaignGetResponse</code>
+- <code title="post /launch-campaign/{campaign_id}">client.campaign.<a href="./src/resources/campaign.ts">launch</a>(campaignID, { ...params }) -> CampaignLaunchResponse</code>
+- <code title="post /pause-campaign/{campaign_id}">client.campaign.<a href="./src/resources/campaign.ts">pause</a>(campaignID) -> CampaignPauseResponse</code>
+- <code title="post /purchase-campaign-numbers/{campaign_id}">client.campaign.<a href="./src/resources/campaign.ts">purchaseNumbers</a>(campaignID, { ...params }) -> CampaignPurchaseNumbersResponse</code>
+- <code title="post /resume-campaign/{campaign_id}">client.campaign.<a href="./src/resources/campaign.ts">resume</a>(campaignID) -> CampaignResumeResponse</code>
+- <code title="post /stop-campaign/{campaign_id}">client.campaign.<a href="./src/resources/campaign.ts">stop</a>(campaignID) -> CampaignStopResponse</code>
+- <code title="post /upload-and-launch-campaign">client.campaign.<a href="./src/resources/campaign.ts">uploadAndLaunch</a>({ ...params }) -> CampaignUploadAndLaunchResponse</code>
+- <code title="post /validate-campaign/{campaign_id}">client.campaign.<a href="./src/resources/campaign.ts">validate</a>(campaignID) -> CampaignValidateResponse</code>
+
 # CampaignContact
+
+Types:
+
+- <code><a href="./src/resources/campaign-contact.ts">CampaignContactListResponse</a></code>
+- <code><a href="./src/resources/campaign-contact.ts">CampaignContactGetResponse</a></code>
+- <code><a href="./src/resources/campaign-contact.ts">CampaignContactStopResponse</a></code>
+
+Methods:
+
+- <code title="post /list-campaign-contacts/{campaign_id}">client.campaignContact.<a href="./src/resources/campaign-contact.ts">list</a>(campaignID, { ...params }) -> CampaignContactListResponse</code>
+- <code title="get /get-campaign-contact/{campaign_id}/{campaign_contact_id}">client.campaignContact.<a href="./src/resources/campaign-contact.ts">get</a>(campaignContactID, { ...params }) -> CampaignContactGetResponse</code>
+- <code title="post /stop-campaign-contact/{campaign_id}/{campaign_contact_id}">client.campaignContact.<a href="./src/resources/campaign-contact.ts">stop</a>(campaignContactID, { ...params }) -> CampaignContactStopResponse</code>
 
 # Contact
 
@@ -299,7 +342,6 @@ Types:
 - <code><a href="./src/resources/contact.ts">ContactBackfillAnalysisDataResponse</a></code>
 - <code><a href="./src/resources/contact.ts">ContactCreateImportResponse</a></code>
 - <code><a href="./src/resources/contact.ts">ContactGetBackfillJobStatusResponse</a></code>
-- <code><a href="./src/resources/contact.ts">ContactGetImportResponse</a></code>
 - <code><a href="./src/resources/contact.ts">ContactListConversationsResponse</a></code>
 - <code><a href="./src/resources/contact.ts">ContactUploadImportFileResponse</a></code>
 
@@ -314,7 +356,6 @@ Methods:
 - <code title="get /get-contact/{contact_id}">client.contact.<a href="./src/resources/contact.ts">get</a>(contactID) -> ContactResponse</code>
 - <code title="get /get-backfill-contact-job-status">client.contact.<a href="./src/resources/contact.ts">getBackfillJobStatus</a>() -> ContactGetBackfillJobStatusResponse</code>
 - <code title="get /get-contact-by-phone/{phone_number}">client.contact.<a href="./src/resources/contact.ts">getByPhone</a>(phoneNumber) -> ContactResponse</code>
-- <code title="get /get-contact-import">client.contact.<a href="./src/resources/contact.ts">getImport</a>() -> ContactGetImportResponse</code>
 - <code title="get /list-contact-conversations/{contact_id}">client.contact.<a href="./src/resources/contact.ts">listConversations</a>(contactID, { ...params }) -> ContactListConversationsResponse</code>
 - <code title="post /upload-contact-import-file">client.contact.<a href="./src/resources/contact.ts">uploadImportFile</a>({ ...params }) -> ContactUploadImportFileResponse</code>
 

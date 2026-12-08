@@ -216,18 +216,6 @@ describe('resource contact', () => {
   });
 
   // Mock server tests are disabled
-  test.skip('getImport', async () => {
-    const responsePromise = client.contact.getImport();
-    const rawResponse = await responsePromise.asResponse();
-    expect(rawResponse).toBeInstanceOf(Response);
-    const response = await responsePromise;
-    expect(response).not.toBeInstanceOf(Response);
-    const dataAndResponse = await responsePromise.withResponse();
-    expect(dataAndResponse.data).toBe(response);
-    expect(dataAndResponse.response).toBe(rawResponse);
-  });
-
-  // Mock server tests are disabled
   test.skip('listConversations', async () => {
     const responsePromise = client.contact.listConversations('contact_id');
     const rawResponse = await responsePromise.asResponse();
