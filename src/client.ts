@@ -74,8 +74,37 @@ import {
   PhoneCallResponse,
   WebCallResponse,
 } from './resources/call';
-import { Campaign } from './resources/campaign';
-import { CampaignContact } from './resources/campaign-contact';
+import {
+  Campaign,
+  CampaignCreateParams,
+  CampaignCreateResponse,
+  CampaignDuplicateParams,
+  CampaignDuplicateResponse,
+  CampaignGetResponse,
+  CampaignLaunchParams,
+  CampaignLaunchResponse,
+  CampaignListParams,
+  CampaignListResponse,
+  CampaignPauseResponse,
+  CampaignPurchaseNumbersParams,
+  CampaignPurchaseNumbersResponse,
+  CampaignResumeResponse,
+  CampaignStopResponse,
+  CampaignUpdateParams,
+  CampaignUpdateResponse,
+  CampaignUploadAndLaunchParams,
+  CampaignUploadAndLaunchResponse,
+  CampaignValidateResponse,
+} from './resources/campaign';
+import {
+  CampaignContact,
+  CampaignContactGetParams,
+  CampaignContactGetResponse,
+  CampaignContactListParams,
+  CampaignContactListResponse,
+  CampaignContactStopParams,
+  CampaignContactStopResponse,
+} from './resources/campaign-contact';
 import {
   Chat,
   ChatCreateChatCompletionParams,
@@ -111,7 +140,6 @@ import {
   ContactCreateImportResponse,
   ContactCreateParams,
   ContactGetBackfillJobStatusResponse,
-  ContactGetImportResponse,
   ContactListConversationsParams,
   ContactListConversationsResponse,
   ContactListParams,
@@ -1169,9 +1197,38 @@ export declare namespace Retell {
     type McpToolGetMcpToolsParams as McpToolGetMcpToolsParams,
   };
 
-  export { Campaign as Campaign };
+  export {
+    Campaign as Campaign,
+    type CampaignCreateResponse as CampaignCreateResponse,
+    type CampaignUpdateResponse as CampaignUpdateResponse,
+    type CampaignListResponse as CampaignListResponse,
+    type CampaignDuplicateResponse as CampaignDuplicateResponse,
+    type CampaignGetResponse as CampaignGetResponse,
+    type CampaignLaunchResponse as CampaignLaunchResponse,
+    type CampaignPauseResponse as CampaignPauseResponse,
+    type CampaignPurchaseNumbersResponse as CampaignPurchaseNumbersResponse,
+    type CampaignResumeResponse as CampaignResumeResponse,
+    type CampaignStopResponse as CampaignStopResponse,
+    type CampaignUploadAndLaunchResponse as CampaignUploadAndLaunchResponse,
+    type CampaignValidateResponse as CampaignValidateResponse,
+    type CampaignCreateParams as CampaignCreateParams,
+    type CampaignUpdateParams as CampaignUpdateParams,
+    type CampaignListParams as CampaignListParams,
+    type CampaignDuplicateParams as CampaignDuplicateParams,
+    type CampaignLaunchParams as CampaignLaunchParams,
+    type CampaignPurchaseNumbersParams as CampaignPurchaseNumbersParams,
+    type CampaignUploadAndLaunchParams as CampaignUploadAndLaunchParams,
+  };
 
-  export { CampaignContact as CampaignContact };
+  export {
+    CampaignContact as CampaignContact,
+    type CampaignContactListResponse as CampaignContactListResponse,
+    type CampaignContactGetResponse as CampaignContactGetResponse,
+    type CampaignContactStopResponse as CampaignContactStopResponse,
+    type CampaignContactListParams as CampaignContactListParams,
+    type CampaignContactGetParams as CampaignContactGetParams,
+    type CampaignContactStopParams as CampaignContactStopParams,
+  };
 
   export {
     Contact as Contact,
@@ -1180,7 +1237,6 @@ export declare namespace Retell {
     type ContactBackfillAnalysisDataResponse as ContactBackfillAnalysisDataResponse,
     type ContactCreateImportResponse as ContactCreateImportResponse,
     type ContactGetBackfillJobStatusResponse as ContactGetBackfillJobStatusResponse,
-    type ContactGetImportResponse as ContactGetImportResponse,
     type ContactListConversationsResponse as ContactListConversationsResponse,
     type ContactUploadImportFileResponse as ContactUploadImportFileResponse,
     type ContactCreateParams as ContactCreateParams,

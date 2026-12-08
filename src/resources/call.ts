@@ -9741,9 +9741,11 @@ export namespace CallCreatePhoneCallParams {
        */
       export interface HandbookConfig {
         /**
-         * When asked, acknowledge being a virtual assistant.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        ai_disclosure?: boolean | HandbookConfig.HandbookEntryConfig;
+        ai_disclosure?: HandbookConfig.AIDisclosure;
 
         /**
          * Conversational handbook.
@@ -9751,58 +9753,58 @@ export namespace CallCreatePhoneCallParams {
         conversational?: HandbookConfig.Conversational;
 
         /**
-         * Legacy name for conversational. Cannot be sent together with conversational. For
-         * compatibility, true also enables enable_colloquial_model when that field is
-         * omitted.
-         */
-        conversational_personality?: boolean;
-
-        /**
          * Customer Support handbook.
          */
         customer_support?: HandbookConfig.CustomerSupport;
 
         /**
-         * Legacy name for customer_support. Cannot be sent together with customer_support.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        default_personality?: boolean;
+        echo_verification?: HandbookConfig.EchoVerification;
 
         /**
-         * Repeat back and confirm important details (voice only).
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        echo_verification?: boolean | HandbookConfig.HandbookEntryConfig;
+        high_empathy?: HandbookConfig.HighEmpathy;
 
         /**
-         * Warm acknowledgment of caller concerns.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        high_empathy?: boolean | HandbookConfig.HandbookEntryConfig;
+        nato_phonetic_alphabet?: HandbookConfig.NatoPhoneticAlphabet;
 
         /**
-         * Spell using NATO phonetic alphabet style (voice only).
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        nato_phonetic_alphabet?: boolean | HandbookConfig.HandbookEntryConfig;
+        natural_filler_words?: HandbookConfig.NaturalFillerWords;
 
         /**
-         * Sprinkle natural speech fillers like "um", "you know" for a more human,
-         * conversational tone.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        natural_filler_words?: boolean | HandbookConfig.HandbookEntryConfig;
+        scope_boundaries?: HandbookConfig.ScopeBoundaries;
 
         /**
-         * Stay within prompt/context scope, don't invent details.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        scope_boundaries?: boolean | HandbookConfig.HandbookEntryConfig;
+        smart_matching?: HandbookConfig.SmartMatching;
 
         /**
-         * Treat near-match similar words as same entity to reduce impact of transcription
-         * error (voice only).
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        smart_matching?: boolean | HandbookConfig.HandbookEntryConfig;
-
-        /**
-         * Convert numbers/dates/currency to spoken forms (voice only).
-         */
-        speech_normalization?: boolean | HandbookConfig.HandbookEntryConfig;
+        speech_normalization?: HandbookConfig.SpeechNormalization;
       }
 
       export namespace HandbookConfig {
@@ -9811,7 +9813,7 @@ export namespace CallCreatePhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface AIDisclosure {
           custom_prompt?: string | null;
         }
 
@@ -9834,7 +9836,7 @@ export namespace CallCreatePhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface EchoVerification {
           custom_prompt?: string | null;
         }
 
@@ -9843,7 +9845,7 @@ export namespace CallCreatePhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface HighEmpathy {
           custom_prompt?: string | null;
         }
 
@@ -9852,7 +9854,7 @@ export namespace CallCreatePhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface NatoPhoneticAlphabet {
           custom_prompt?: string | null;
         }
 
@@ -9861,7 +9863,7 @@ export namespace CallCreatePhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface NaturalFillerWords {
           custom_prompt?: string | null;
         }
 
@@ -9870,7 +9872,7 @@ export namespace CallCreatePhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface ScopeBoundaries {
           custom_prompt?: string | null;
         }
 
@@ -9879,7 +9881,7 @@ export namespace CallCreatePhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface SmartMatching {
           custom_prompt?: string | null;
         }
 
@@ -9888,7 +9890,7 @@ export namespace CallCreatePhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface SpeechNormalization {
           custom_prompt?: string | null;
         }
       }
@@ -10243,6 +10245,9 @@ export namespace CallCreatePhoneCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation
@@ -10483,6 +10488,9 @@ export namespace CallCreatePhoneCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation
@@ -10639,6 +10647,9 @@ export namespace CallCreatePhoneCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation
@@ -10784,6 +10795,9 @@ export namespace CallCreatePhoneCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation
@@ -13056,9 +13070,11 @@ export namespace CallCreateWebCallParams {
        */
       export interface HandbookConfig {
         /**
-         * When asked, acknowledge being a virtual assistant.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        ai_disclosure?: boolean | HandbookConfig.HandbookEntryConfig;
+        ai_disclosure?: HandbookConfig.AIDisclosure;
 
         /**
          * Conversational handbook.
@@ -13066,58 +13082,58 @@ export namespace CallCreateWebCallParams {
         conversational?: HandbookConfig.Conversational;
 
         /**
-         * Legacy name for conversational. Cannot be sent together with conversational. For
-         * compatibility, true also enables enable_colloquial_model when that field is
-         * omitted.
-         */
-        conversational_personality?: boolean;
-
-        /**
          * Customer Support handbook.
          */
         customer_support?: HandbookConfig.CustomerSupport;
 
         /**
-         * Legacy name for customer_support. Cannot be sent together with customer_support.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        default_personality?: boolean;
+        echo_verification?: HandbookConfig.EchoVerification;
 
         /**
-         * Repeat back and confirm important details (voice only).
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        echo_verification?: boolean | HandbookConfig.HandbookEntryConfig;
+        high_empathy?: HandbookConfig.HighEmpathy;
 
         /**
-         * Warm acknowledgment of caller concerns.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        high_empathy?: boolean | HandbookConfig.HandbookEntryConfig;
+        nato_phonetic_alphabet?: HandbookConfig.NatoPhoneticAlphabet;
 
         /**
-         * Spell using NATO phonetic alphabet style (voice only).
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        nato_phonetic_alphabet?: boolean | HandbookConfig.HandbookEntryConfig;
+        natural_filler_words?: HandbookConfig.NaturalFillerWords;
 
         /**
-         * Sprinkle natural speech fillers like "um", "you know" for a more human,
-         * conversational tone.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        natural_filler_words?: boolean | HandbookConfig.HandbookEntryConfig;
+        scope_boundaries?: HandbookConfig.ScopeBoundaries;
 
         /**
-         * Stay within prompt/context scope, don't invent details.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        scope_boundaries?: boolean | HandbookConfig.HandbookEntryConfig;
+        smart_matching?: HandbookConfig.SmartMatching;
 
         /**
-         * Treat near-match similar words as same entity to reduce impact of transcription
-         * error (voice only).
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        smart_matching?: boolean | HandbookConfig.HandbookEntryConfig;
-
-        /**
-         * Convert numbers/dates/currency to spoken forms (voice only).
-         */
-        speech_normalization?: boolean | HandbookConfig.HandbookEntryConfig;
+        speech_normalization?: HandbookConfig.SpeechNormalization;
       }
 
       export namespace HandbookConfig {
@@ -13126,7 +13142,7 @@ export namespace CallCreateWebCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface AIDisclosure {
           custom_prompt?: string | null;
         }
 
@@ -13149,7 +13165,7 @@ export namespace CallCreateWebCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface EchoVerification {
           custom_prompt?: string | null;
         }
 
@@ -13158,7 +13174,7 @@ export namespace CallCreateWebCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface HighEmpathy {
           custom_prompt?: string | null;
         }
 
@@ -13167,7 +13183,7 @@ export namespace CallCreateWebCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface NatoPhoneticAlphabet {
           custom_prompt?: string | null;
         }
 
@@ -13176,7 +13192,7 @@ export namespace CallCreateWebCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface NaturalFillerWords {
           custom_prompt?: string | null;
         }
 
@@ -13185,7 +13201,7 @@ export namespace CallCreateWebCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface ScopeBoundaries {
           custom_prompt?: string | null;
         }
 
@@ -13194,7 +13210,7 @@ export namespace CallCreateWebCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface SmartMatching {
           custom_prompt?: string | null;
         }
 
@@ -13203,7 +13219,7 @@ export namespace CallCreateWebCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface SpeechNormalization {
           custom_prompt?: string | null;
         }
       }
@@ -13558,6 +13574,9 @@ export namespace CallCreateWebCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation
@@ -13798,6 +13817,9 @@ export namespace CallCreateWebCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation
@@ -13954,6 +13976,9 @@ export namespace CallCreateWebCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation
@@ -14099,6 +14124,9 @@ export namespace CallCreateWebCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation
@@ -16369,9 +16397,11 @@ export namespace CallRegisterPhoneCallParams {
        */
       export interface HandbookConfig {
         /**
-         * When asked, acknowledge being a virtual assistant.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        ai_disclosure?: boolean | HandbookConfig.HandbookEntryConfig;
+        ai_disclosure?: HandbookConfig.AIDisclosure;
 
         /**
          * Conversational handbook.
@@ -16379,58 +16409,58 @@ export namespace CallRegisterPhoneCallParams {
         conversational?: HandbookConfig.Conversational;
 
         /**
-         * Legacy name for conversational. Cannot be sent together with conversational. For
-         * compatibility, true also enables enable_colloquial_model when that field is
-         * omitted.
-         */
-        conversational_personality?: boolean;
-
-        /**
          * Customer Support handbook.
          */
         customer_support?: HandbookConfig.CustomerSupport;
 
         /**
-         * Legacy name for customer_support. Cannot be sent together with customer_support.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        default_personality?: boolean;
+        echo_verification?: HandbookConfig.EchoVerification;
 
         /**
-         * Repeat back and confirm important details (voice only).
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        echo_verification?: boolean | HandbookConfig.HandbookEntryConfig;
+        high_empathy?: HandbookConfig.HighEmpathy;
 
         /**
-         * Warm acknowledgment of caller concerns.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        high_empathy?: boolean | HandbookConfig.HandbookEntryConfig;
+        nato_phonetic_alphabet?: HandbookConfig.NatoPhoneticAlphabet;
 
         /**
-         * Spell using NATO phonetic alphabet style (voice only).
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        nato_phonetic_alphabet?: boolean | HandbookConfig.HandbookEntryConfig;
+        natural_filler_words?: HandbookConfig.NaturalFillerWords;
 
         /**
-         * Sprinkle natural speech fillers like "um", "you know" for a more human,
-         * conversational tone.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        natural_filler_words?: boolean | HandbookConfig.HandbookEntryConfig;
+        scope_boundaries?: HandbookConfig.ScopeBoundaries;
 
         /**
-         * Stay within prompt/context scope, don't invent details.
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        scope_boundaries?: boolean | HandbookConfig.HandbookEntryConfig;
+        smart_matching?: HandbookConfig.SmartMatching;
 
         /**
-         * Treat near-match similar words as same entity to reduce impact of transcription
-         * error (voice only).
+         * Configuration for an enabled handbook. Omit custom_prompt or set it to null to
+         * use the Retell-provided prompt. An empty string intentionally injects no prompt
+         * for this handbook.
          */
-        smart_matching?: boolean | HandbookConfig.HandbookEntryConfig;
-
-        /**
-         * Convert numbers/dates/currency to spoken forms (voice only).
-         */
-        speech_normalization?: boolean | HandbookConfig.HandbookEntryConfig;
+        speech_normalization?: HandbookConfig.SpeechNormalization;
       }
 
       export namespace HandbookConfig {
@@ -16439,7 +16469,7 @@ export namespace CallRegisterPhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface AIDisclosure {
           custom_prompt?: string | null;
         }
 
@@ -16462,7 +16492,7 @@ export namespace CallRegisterPhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface EchoVerification {
           custom_prompt?: string | null;
         }
 
@@ -16471,7 +16501,7 @@ export namespace CallRegisterPhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface HighEmpathy {
           custom_prompt?: string | null;
         }
 
@@ -16480,7 +16510,7 @@ export namespace CallRegisterPhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface NatoPhoneticAlphabet {
           custom_prompt?: string | null;
         }
 
@@ -16489,7 +16519,7 @@ export namespace CallRegisterPhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface NaturalFillerWords {
           custom_prompt?: string | null;
         }
 
@@ -16498,7 +16528,7 @@ export namespace CallRegisterPhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface ScopeBoundaries {
           custom_prompt?: string | null;
         }
 
@@ -16507,7 +16537,7 @@ export namespace CallRegisterPhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface SmartMatching {
           custom_prompt?: string | null;
         }
 
@@ -16516,7 +16546,7 @@ export namespace CallRegisterPhoneCallParams {
          * use the Retell-provided prompt. An empty string intentionally injects no prompt
          * for this handbook.
          */
-        export interface HandbookEntryConfig {
+        export interface SpeechNormalization {
           custom_prompt?: string | null;
         }
       }
@@ -16871,6 +16901,9 @@ export namespace CallRegisterPhoneCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation
@@ -17111,6 +17144,9 @@ export namespace CallRegisterPhoneCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation
@@ -17267,6 +17303,9 @@ export namespace CallRegisterPhoneCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation
@@ -17412,6 +17451,9 @@ export namespace CallRegisterPhoneCallParams {
         }
 
         export namespace Condition {
+          /**
+           * Deterministic comparison of dynamic variables.
+           */
           export interface Equation {
             /**
              * Left side of the equation

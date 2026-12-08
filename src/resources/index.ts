@@ -65,8 +65,37 @@ export {
   type CallTakeOverLiveParams,
   type CallUpdateLiveParams,
 } from './call';
-export { Campaign } from './campaign';
-export { CampaignContact } from './campaign-contact';
+export {
+  Campaign,
+  type CampaignCreateResponse,
+  type CampaignUpdateResponse,
+  type CampaignListResponse,
+  type CampaignDuplicateResponse,
+  type CampaignGetResponse,
+  type CampaignLaunchResponse,
+  type CampaignPauseResponse,
+  type CampaignPurchaseNumbersResponse,
+  type CampaignResumeResponse,
+  type CampaignStopResponse,
+  type CampaignUploadAndLaunchResponse,
+  type CampaignValidateResponse,
+  type CampaignCreateParams,
+  type CampaignUpdateParams,
+  type CampaignListParams,
+  type CampaignDuplicateParams,
+  type CampaignLaunchParams,
+  type CampaignPurchaseNumbersParams,
+  type CampaignUploadAndLaunchParams,
+} from './campaign';
+export {
+  CampaignContact,
+  type CampaignContactListResponse,
+  type CampaignContactGetResponse,
+  type CampaignContactStopResponse,
+  type CampaignContactListParams,
+  type CampaignContactGetParams,
+  type CampaignContactStopParams,
+} from './campaign-contact';
 export {
   Chat,
   type ChatResponse,
@@ -101,7 +130,6 @@ export {
   type ContactBackfillAnalysisDataResponse,
   type ContactCreateImportResponse,
   type ContactGetBackfillJobStatusResponse,
-  type ContactGetImportResponse,
   type ContactListConversationsResponse,
   type ContactUploadImportFileResponse,
   type ContactCreateParams,
