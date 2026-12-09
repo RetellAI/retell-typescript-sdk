@@ -8,8 +8,10 @@ import { path } from '../internal/utils/path';
 
 export class Llm extends APIResource {
   /**
-   * Create a new Retell LLM Response Engine that can be attached to an agent. This
-   * is used to generate response output for the agent.
+   * Create a Retell LLM, the single-prompt response engine that holds an agent's
+   * prompt, first message and tools. Create it before the agent, then pass the
+   * returned `llm_id` in the `response_engine` of create-agent or create-chat-agent.
+   * For a node-based flow use create-conversation-flow instead.
    *
    * @example
    * ```ts
@@ -39,7 +41,12 @@ export class Llm extends APIResource {
   }
 
   /**
-   * Update an existing Retell LLM Response Engine
+   * Update a Retell LLM's prompt, tools, knowledge bases or model; this is how to
+   * change what an agent says. Without `version` it edits the latest version. A
+   * published version cannot be edited, so create a new draft with
+   * create-agent-version first. A list you send, such as `general_tools`, replaces
+   * the stored list, so to add or change one tool send the full list from
+   * get-retell-llm. Build App tools with get-app-tool-schema first.
    *
    * @example
    * ```ts
@@ -758,7 +765,7 @@ export namespace LlmResponse {
 
   export interface AgentSwapTool {
     /**
-     * The id of the agent to swap to.
+     * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
      */
     agent_id: string;
 
@@ -1009,9 +1016,9 @@ export namespace LlmResponse {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -1087,6 +1094,13 @@ export namespace LlmResponse {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check
@@ -1577,7 +1591,7 @@ export namespace LlmResponse {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -1629,6 +1643,13 @@ export namespace LlmResponse {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post
@@ -2701,7 +2722,7 @@ export namespace LlmResponse {
 
     export interface AgentSwapTool {
       /**
-       * The id of the agent to swap to.
+       * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
        */
       agent_id: string;
 
@@ -2952,9 +2973,9 @@ export namespace LlmResponse {
 
       /**
        * The description for the sentence agent say during execution. Only applicable
-       * when speak_during_execution is true. Can write what to say or even provide
-       * examples. The default is "The message you will say to callee when calling this
-       * tool. Make sure it fits into the conversation smoothly.".
+       * when speak_during_execution or speak_before_execution is true. Can write what to
+       * say or even provide examples. The default is "The message you will say to callee
+       * when calling this tool. Make sure it fits into the conversation smoothly.".
        */
       execution_message_description?: string;
 
@@ -3030,6 +3051,13 @@ export namespace LlmResponse {
        * get update for the function call.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Determines whether the agent would say sentence like "One moment, let me check
@@ -3520,7 +3548,7 @@ export namespace LlmResponse {
       /**
        * Only applies to during conversation functions; ignored by the pre/post
        * conversation. The message for the agent to speak when executing the tool. Only
-       * applicable when speak_during_execution is true.
+       * applicable when speak_during_execution or speak_before_execution is true.
        */
       execution_message_description?: string;
 
@@ -3572,6 +3600,13 @@ export namespace LlmResponse {
        * when the result of the tool is obtained.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Only applies to during conversation functions; ignored by the pre/post
@@ -4299,7 +4334,7 @@ export namespace LlmCreateParams {
 
   export interface AgentSwapTool {
     /**
-     * The id of the agent to swap to.
+     * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
      */
     agent_id: string;
 
@@ -4550,9 +4585,9 @@ export namespace LlmCreateParams {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -4628,6 +4663,13 @@ export namespace LlmCreateParams {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check
@@ -5118,7 +5160,7 @@ export namespace LlmCreateParams {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -5170,6 +5212,13 @@ export namespace LlmCreateParams {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post
@@ -6242,7 +6291,7 @@ export namespace LlmCreateParams {
 
     export interface AgentSwapTool {
       /**
-       * The id of the agent to swap to.
+       * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
        */
       agent_id: string;
 
@@ -6493,9 +6542,9 @@ export namespace LlmCreateParams {
 
       /**
        * The description for the sentence agent say during execution. Only applicable
-       * when speak_during_execution is true. Can write what to say or even provide
-       * examples. The default is "The message you will say to callee when calling this
-       * tool. Make sure it fits into the conversation smoothly.".
+       * when speak_during_execution or speak_before_execution is true. Can write what to
+       * say or even provide examples. The default is "The message you will say to callee
+       * when calling this tool. Make sure it fits into the conversation smoothly.".
        */
       execution_message_description?: string;
 
@@ -6571,6 +6620,13 @@ export namespace LlmCreateParams {
        * get update for the function call.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Determines whether the agent would say sentence like "One moment, let me check
@@ -7061,7 +7117,7 @@ export namespace LlmCreateParams {
       /**
        * Only applies to during conversation functions; ignored by the pre/post
        * conversation. The message for the agent to speak when executing the tool. Only
-       * applicable when speak_during_execution is true.
+       * applicable when speak_during_execution or speak_before_execution is true.
        */
       execution_message_description?: string;
 
@@ -7113,6 +7169,13 @@ export namespace LlmCreateParams {
        * when the result of the tool is obtained.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Only applies to during conversation functions; ignored by the pre/post
@@ -7182,15 +7245,16 @@ export namespace LlmCreateParams {
 
 export interface LlmRetrieveParams {
   /**
-   * Optional version of the API to use for this request. Default to latest version.
+   * Retell LLM version to retrieve, such as the `version` in an agent's
+   * `response_engine`. Defaults to the latest version.
    */
   version?: number;
 }
 
 export interface LlmUpdateParams {
   /**
-   * Query param: Optional version of the API to use for this request. Default to
-   * latest version.
+   * Query param: Retell LLM version to update, such as the `version` in an agent's
+   * `response_engine`. Defaults to the latest version.
    */
   version?: number;
 
@@ -7841,7 +7905,7 @@ export namespace LlmUpdateParams {
 
   export interface AgentSwapTool {
     /**
-     * The id of the agent to swap to.
+     * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
      */
     agent_id: string;
 
@@ -8092,9 +8156,9 @@ export namespace LlmUpdateParams {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -8170,6 +8234,13 @@ export namespace LlmUpdateParams {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check
@@ -8660,7 +8731,7 @@ export namespace LlmUpdateParams {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -8712,6 +8783,13 @@ export namespace LlmUpdateParams {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post
@@ -9784,7 +9862,7 @@ export namespace LlmUpdateParams {
 
     export interface AgentSwapTool {
       /**
-       * The id of the agent to swap to.
+       * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
        */
       agent_id: string;
 
@@ -10035,9 +10113,9 @@ export namespace LlmUpdateParams {
 
       /**
        * The description for the sentence agent say during execution. Only applicable
-       * when speak_during_execution is true. Can write what to say or even provide
-       * examples. The default is "The message you will say to callee when calling this
-       * tool. Make sure it fits into the conversation smoothly.".
+       * when speak_during_execution or speak_before_execution is true. Can write what to
+       * say or even provide examples. The default is "The message you will say to callee
+       * when calling this tool. Make sure it fits into the conversation smoothly.".
        */
       execution_message_description?: string;
 
@@ -10113,6 +10191,13 @@ export namespace LlmUpdateParams {
        * get update for the function call.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Determines whether the agent would say sentence like "One moment, let me check
@@ -10603,7 +10688,7 @@ export namespace LlmUpdateParams {
       /**
        * Only applies to during conversation functions; ignored by the pre/post
        * conversation. The message for the agent to speak when executing the tool. Only
-       * applicable when speak_during_execution is true.
+       * applicable when speak_during_execution or speak_before_execution is true.
        */
       execution_message_description?: string;
 
@@ -10655,6 +10740,13 @@ export namespace LlmUpdateParams {
        * when the result of the tool is obtained.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Only applies to during conversation functions; ignored by the pre/post

@@ -8,7 +8,8 @@ import { path } from '../internal/utils/path';
 
 export class PhoneNumber extends APIResource {
   /**
-   * Buy a new phone number & Bind agents
+   * Buy a new phone number from Retell and bind agents to it. To use a number from
+   * your own carrier or SIP trunk, use import-phone-number instead.
    *
    * @example
    * ```ts
@@ -34,8 +35,9 @@ export class PhoneNumber extends APIResource {
   }
 
   /**
-   * Update settings for a phone number. SIP codec preferences apply only to custom
-   * phone numbers.
+   * Update settings for a phone number, such as the agents bound to it for inbound
+   * and outbound calls and SMS. SIP codec preferences apply only to custom phone
+   * numbers.
    *
    * @example
    * ```ts
@@ -85,7 +87,8 @@ export class PhoneNumber extends APIResource {
   }
 
   /**
-   * Delete an existing phone number
+   * Delete an existing phone number. A number bought from Retell is released back to
+   * its carrier, and you may not be able to buy it again.
    *
    * @example
    * ```ts
@@ -100,7 +103,8 @@ export class PhoneNumber extends APIResource {
   }
 
   /**
-   * Import a phone number from custom telephony & Bind agents
+   * Import a phone number you own from custom telephony (SIP trunk) and bind agents
+   * to it. To buy a number from Retell, use create-phone-number instead.
    *
    * @example
    * ```ts
@@ -270,6 +274,11 @@ export interface PhoneNumberResponse {
 
 export namespace PhoneNumberResponse {
   export interface InboundAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**
@@ -293,6 +302,11 @@ export namespace PhoneNumberResponse {
   }
 
   export interface InboundSMSAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**
@@ -316,6 +330,11 @@ export namespace PhoneNumberResponse {
   }
 
   export interface OutboundAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**
@@ -339,6 +358,11 @@ export namespace PhoneNumberResponse {
   }
 
   export interface OutboundSMSAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**
@@ -496,13 +520,20 @@ export interface PhoneNumberCreateParams {
 
   /**
    * Outbound transport protocol to use for the phone number. Valid values are "TLS",
-   * "TCP" and "UDP". Default is "TCP". Bandwidth numbers only support "UDP".
+   * "TCP" and "UDP". Default is "TCP". For managed Twilio numbers, "TLS" enables TLS
+   * signaling and SRTP media in both directions. Telnyx numbers support "TCP" and
+   * "UDP". Bandwidth numbers only support "UDP".
    */
   transport?: string | null;
 }
 
 export namespace PhoneNumberCreateParams {
   export interface InboundAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**
@@ -526,6 +557,11 @@ export namespace PhoneNumberCreateParams {
   }
 
   export interface OutboundAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**
@@ -655,13 +691,20 @@ export interface PhoneNumberUpdateParams {
 
   /**
    * Outbound transport protocol to update for the phone number. Valid values are
-   * "TLS", "TCP" and "UDP". Default is "TCP".
+   * "TLS", "TCP" and "UDP". Default is "TCP". For managed Twilio numbers, selecting
+   * "TLS" moves this number to a secure trunk for inbound and outbound calls.
+   * Selecting "TCP" or "UDP" moves it back to the default trunk.
    */
   transport?: string | null;
 }
 
 export namespace PhoneNumberUpdateParams {
   export interface InboundAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**
@@ -685,6 +728,11 @@ export namespace PhoneNumberUpdateParams {
   }
 
   export interface InboundSMSAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**
@@ -708,6 +756,11 @@ export namespace PhoneNumberUpdateParams {
   }
 
   export interface OutboundAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**
@@ -731,6 +784,11 @@ export namespace PhoneNumberUpdateParams {
   }
 
   export interface OutboundSMSAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**
@@ -860,6 +918,11 @@ export interface PhoneNumberImportParams {
 
 export namespace PhoneNumberImportParams {
   export interface InboundAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**
@@ -883,6 +946,11 @@ export namespace PhoneNumberImportParams {
   }
 
   export interface OutboundAgent {
+    /**
+     * Id of the agent to bind. Voice agents go in `inbound_agents` and
+     * `outbound_agents`, chat agents in `inbound_sms_agents` and
+     * `outbound_sms_agents`.
+     */
     agent_id: string;
 
     /**

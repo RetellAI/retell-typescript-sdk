@@ -6,7 +6,10 @@ import { RequestOptions } from '../internal/request-options';
 
 export class BatchCall extends APIResource {
   /**
-   * Create a batch call
+   * Create a batch call, placing one outbound call per task from one number, now or
+   * at `trigger_timestamp`. For a single call use create-phone-call; for retries,
+   * SMS steps or follow-ups by outcome use create-campaign. `from_number` must have
+   * an outbound agent bound; a task's `override_agent_id` replaces it for that call.
    *
    * @example
    * ```ts
@@ -807,8 +810,8 @@ export namespace BatchCallCreateBatchCallParams {
         vocab_specialization?: 'general' | 'medical';
 
         /**
-         * Unique voice id used for the agent. Find list of available voices and their
-         * preview in Dashboard.
+         * Unique voice id used for the agent. Use a `voice_id` from list-voices, or one
+         * returned by clone-voice or add-community-voice.
          */
         voice_id?: string;
 
@@ -1446,7 +1449,7 @@ export namespace BatchCallCreateBatchCallParams {
           /**
            * Only applies to during conversation functions; ignored by the pre/post
            * conversation. The message for the agent to speak when executing the tool. Only
-           * applicable when speak_during_execution is true.
+           * applicable when speak_during_execution or speak_before_execution is true.
            */
           execution_message_description?: string;
 
@@ -1498,6 +1501,13 @@ export namespace BatchCallCreateBatchCallParams {
            * when the result of the tool is obtained.
            */
           speak_after_execution?: boolean;
+
+          /**
+           * During voice calls, finish speaking before starting this function. If the caller
+           * interrupts the speech, start the function when playback stops. Cannot be enabled
+           * with speak_during_execution. Ignored for chat and pre/post-session tools.
+           */
+          speak_before_execution?: boolean;
 
           /**
            * Only applies to during conversation functions; ignored by the pre/post
@@ -1653,9 +1663,9 @@ export namespace BatchCallCreateBatchCallParams {
 
           /**
            * The description for the sentence agent say during execution. Only applicable
-           * when speak_during_execution is true. Can write what to say or even provide
-           * examples. The default is "The message you will say to callee when calling this
-           * tool. Make sure it fits into the conversation smoothly.".
+           * when speak_during_execution or speak_before_execution is true. Can write what to
+           * say or even provide examples. The default is "The message you will say to callee
+           * when calling this tool. Make sure it fits into the conversation smoothly.".
            */
           execution_message_description?: string;
 
@@ -1731,6 +1741,13 @@ export namespace BatchCallCreateBatchCallParams {
            * get update for the function call.
            */
           speak_after_execution?: boolean;
+
+          /**
+           * During voice calls, finish speaking before starting this function. If the caller
+           * interrupts the speech, start the function when playback stops. Cannot be enabled
+           * with speak_during_execution. Ignored for chat and pre/post-session tools.
+           */
+          speak_before_execution?: boolean;
 
           /**
            * Determines whether the agent would say sentence like "One moment, let me check
@@ -2177,7 +2194,7 @@ export namespace BatchCallCreateBatchCallParams {
           /**
            * Only applies to during conversation functions; ignored by the pre/post
            * conversation. The message for the agent to speak when executing the tool. Only
-           * applicable when speak_during_execution is true.
+           * applicable when speak_during_execution or speak_before_execution is true.
            */
           execution_message_description?: string;
 
@@ -2229,6 +2246,13 @@ export namespace BatchCallCreateBatchCallParams {
            * when the result of the tool is obtained.
            */
           speak_after_execution?: boolean;
+
+          /**
+           * During voice calls, finish speaking before starting this function. If the caller
+           * interrupts the speech, start the function when playback stops. Cannot be enabled
+           * with speak_during_execution. Ignored for chat and pre/post-session tools.
+           */
+          speak_before_execution?: boolean;
 
           /**
            * Only applies to during conversation functions; ignored by the pre/post
@@ -2336,9 +2360,9 @@ export namespace BatchCallCreateBatchCallParams {
 
           /**
            * The description for the sentence agent say during execution. Only applicable
-           * when speak_during_execution is true. Can write what to say or even provide
-           * examples. The default is "The message you will say to callee when calling this
-           * tool. Make sure it fits into the conversation smoothly.".
+           * when speak_during_execution or speak_before_execution is true. Can write what to
+           * say or even provide examples. The default is "The message you will say to callee
+           * when calling this tool. Make sure it fits into the conversation smoothly.".
            */
           execution_message_description?: string;
 
@@ -2414,6 +2438,13 @@ export namespace BatchCallCreateBatchCallParams {
            * get update for the function call.
            */
           speak_after_execution?: boolean;
+
+          /**
+           * During voice calls, finish speaking before starting this function. If the caller
+           * interrupts the speech, start the function when playback stops. Cannot be enabled
+           * with speak_during_execution. Ignored for chat and pre/post-session tools.
+           */
+          speak_before_execution?: boolean;
 
           /**
            * Determines whether the agent would say sentence like "One moment, let me check

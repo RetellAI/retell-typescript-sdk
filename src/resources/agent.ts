@@ -9,7 +9,12 @@ import { path } from '../internal/utils/path';
 
 export class Agent extends APIResource {
   /**
-   * Create a new agent
+   * Create a voice agent, for phone and web calls; for chat or SMS use
+   * create-chat-agent. Create its response engine first, usually a Retell LLM
+   * (create-retell-llm) or conversation flow (create-conversation-flow), and pass
+   * its id in `response_engine`. The prompt and the tools used during the
+   * conversation live on the response engine; the voice (`voice_id`) and call
+   * settings live on the agent.
    *
    * @example
    * ```ts
@@ -27,7 +32,10 @@ export class Agent extends APIResource {
   }
 
   /**
-   * Retrieve details of a specific agent
+   * Retrieve details of a voice agent; for chat agents use get-chat-agent. Its
+   * prompt and the tools used during the conversation are on the Retell LLM or
+   * conversation flow named in `response_engine`; read them with get-retell-llm or
+   * get-conversation-flow, passing `response_engine.version`.
    *
    * @example
    * ```ts
@@ -45,7 +53,14 @@ export class Agent extends APIResource {
   }
 
   /**
-   * Update an existing agent's latest draft version
+   * Update a voice agent's own settings, such as voice, language and webhook; for
+   * chat agents use update-chat-agent. The prompt and the tools used during the
+   * conversation live on its response engine; change them with update-retell-llm or
+   * update-conversation-flow. Without `version` it edits the latest version. A
+   * published version cannot be edited, so create a new draft with
+   * create-agent-version first. New calls run the latest version unless the call or
+   * its number names an agent version, so they pick up the change; calls in progress
+   * keep the old settings.
    *
    * @example
    * ```ts
@@ -106,7 +121,11 @@ export class Agent extends APIResource {
   }
 
   /**
-   * Create a new draft agent version from a base version.
+   * Create a new draft agent version from a base version, to change an agent whose
+   * latest version is published. It also creates a draft of the agent's Retell LLM
+   * or conversation flow with the same version number. Edit the drafts with
+   * update-agent or update-chat-agent and update-retell-llm or
+   * update-conversation-flow, then publish them with publish-agent-version.
    *
    * @example
    * ```ts
@@ -193,7 +212,10 @@ export class Agent extends APIResource {
   }
 
   /**
-   * Publish an existing draft version in place.
+   * Publish an existing draft version in place, together with its Retell LLM or
+   * conversation flow version. Published versions cannot be edited. Calls and
+   * numbers bound to `latest_published` switch to it; those bound to a version
+   * number do not.
    *
    * @example
    * ```ts
@@ -289,8 +311,8 @@ export interface AgentResponse {
   version: number;
 
   /**
-   * Unique voice id used for the agent. Find list of available voices and their
-   * preview in Dashboard.
+   * Unique voice id used for the agent. Use a `voice_id` from list-voices, or one
+   * returned by clone-voice or add-community-voice.
    */
   voice_id: string;
 
@@ -1558,7 +1580,7 @@ export namespace AgentResponse {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -1610,6 +1632,13 @@ export namespace AgentResponse {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post
@@ -1765,9 +1794,9 @@ export namespace AgentResponse {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -1843,6 +1872,13 @@ export namespace AgentResponse {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check
@@ -2286,7 +2322,7 @@ export namespace AgentResponse {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -2338,6 +2374,13 @@ export namespace AgentResponse {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post
@@ -2445,9 +2488,9 @@ export namespace AgentResponse {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -2523,6 +2566,13 @@ export namespace AgentResponse {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check
@@ -2931,8 +2981,8 @@ export interface AgentCreateParams {
     | AgentCreateParams.ResponseEngineConversationFlow;
 
   /**
-   * Unique voice id used for the agent. Find list of available voices and their
-   * preview in Dashboard.
+   * Unique voice id used for the agent. Use a `voice_id` from list-voices, or one
+   * returned by clone-voice or add-community-voice.
    */
   voice_id: string;
 
@@ -4193,7 +4243,7 @@ export namespace AgentCreateParams {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -4245,6 +4295,13 @@ export namespace AgentCreateParams {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post
@@ -4400,9 +4457,9 @@ export namespace AgentCreateParams {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -4478,6 +4535,13 @@ export namespace AgentCreateParams {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check
@@ -4921,7 +4985,7 @@ export namespace AgentCreateParams {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -4973,6 +5037,13 @@ export namespace AgentCreateParams {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post
@@ -5080,9 +5151,9 @@ export namespace AgentCreateParams {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -5158,6 +5229,13 @@ export namespace AgentCreateParams {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check
@@ -5379,16 +5457,15 @@ export namespace AgentCreateParams {
 
 export interface AgentRetrieveParams {
   /**
-   * Optional version of the API to use for this request. If not provided, will
-   * default to latest version.
+   * Agent version to retrieve. Accepts a version number from list-agent-versions,
+   * `latest`, `latest_published` or a version tag. Defaults to the latest version.
    */
   version?: string | number;
 }
 
 export interface AgentUpdateParams {
   /**
-   * Query param: Optional version of the API to use for this request. Default to
-   * latest version.
+   * Query param: Agent version to update. Defaults to the latest version.
    */
   version?: string | number;
 
@@ -5980,8 +6057,8 @@ export interface AgentUpdateParams {
   vocab_specialization?: 'general' | 'medical';
 
   /**
-   * Body param: Unique voice id used for the agent. Find list of available voices
-   * and their preview in Dashboard.
+   * Body param: Unique voice id used for the agent. Use a `voice_id` from
+   * list-voices, or one returned by clone-voice or add-community-voice.
    */
   voice_id?: string;
 
@@ -6620,7 +6697,7 @@ export namespace AgentUpdateParams {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -6672,6 +6749,13 @@ export namespace AgentUpdateParams {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post
@@ -6827,9 +6911,9 @@ export namespace AgentUpdateParams {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -6905,6 +6989,13 @@ export namespace AgentUpdateParams {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check
@@ -7348,7 +7439,7 @@ export namespace AgentUpdateParams {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -7400,6 +7491,13 @@ export namespace AgentUpdateParams {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post
@@ -7507,9 +7605,9 @@ export namespace AgentUpdateParams {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -7585,6 +7683,13 @@ export namespace AgentUpdateParams {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check

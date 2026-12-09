@@ -8,8 +8,10 @@ import { path } from '../internal/utils/path';
 
 export class ConversationFlow extends APIResource {
   /**
-   * Create a new Conversation Flow that can be attached to an agent. This is used to
-   * generate response output for the agent.
+   * Create a conversation flow, the node-based response engine that holds an agent's
+   * nodes, prompts and tools. Create it before the agent, then pass the returned
+   * `conversation_flow_id` in the `response_engine` of create-agent or
+   * create-chat-agent. For a single prompt use create-retell-llm instead.
    *
    * @example
    * ```ts
@@ -53,7 +55,12 @@ export class ConversationFlow extends APIResource {
   }
 
   /**
-   * Update an existing conversation flow
+   * Update a conversation flow's nodes, prompts, tools or knowledge bases; this is
+   * how to change what a flow agent says. Without `version` it edits the latest
+   * version. A published version cannot be edited, so create a new draft with
+   * create-agent-version first. A list you send, such as `nodes` or `tools`,
+   * replaces the stored list, so to change one node or tool send the full list from
+   * get-conversation-flow. Build App tools with get-app-tool-schema first.
    *
    * @example
    * ```ts
@@ -2781,7 +2788,7 @@ export namespace ConversationFlowResponse {
 
       export interface AgentSwapTool {
         /**
-         * The id of the agent to swap to.
+         * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
          */
         agent_id: string;
 
@@ -3035,9 +3042,9 @@ export namespace ConversationFlowResponse {
 
         /**
          * The description for the sentence agent say during execution. Only applicable
-         * when speak_during_execution is true. Can write what to say or even provide
-         * examples. The default is "The message you will say to callee when calling this
-         * tool. Make sure it fits into the conversation smoothly.".
+         * when speak_during_execution or speak_before_execution is true. Can write what to
+         * say or even provide examples. The default is "The message you will say to callee
+         * when calling this tool. Make sure it fits into the conversation smoothly.".
          */
         execution_message_description?: string;
 
@@ -3113,6 +3120,13 @@ export namespace ConversationFlowResponse {
          * get update for the function call.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Determines whether the agent would say sentence like "One moment, let me check
@@ -3603,7 +3617,7 @@ export namespace ConversationFlowResponse {
         /**
          * Only applies to during conversation functions; ignored by the pre/post
          * conversation. The message for the agent to speak when executing the tool. Only
-         * applicable when speak_during_execution is true.
+         * applicable when speak_during_execution or speak_before_execution is true.
          */
         execution_message_description?: string;
 
@@ -3655,6 +3669,13 @@ export namespace ConversationFlowResponse {
          * when the result of the tool is obtained.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Only applies to during conversation functions; ignored by the pre/post
@@ -4213,6 +4234,13 @@ export namespace ConversationFlowResponse {
        * Optional name for display purposes
        */
       name?: string;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Whether to speak during tool execution
@@ -9511,7 +9539,7 @@ export namespace ConversationFlowResponse {
       id: string;
 
       /**
-       * The ID of the agent to swap to
+       * The ID of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
        */
       agent_id: string;
 
@@ -12239,9 +12267,9 @@ export namespace ConversationFlowResponse {
 
       /**
        * The description for the sentence agent say during execution. Only applicable
-       * when speak_during_execution is true. Can write what to say or even provide
-       * examples. The default is "The message you will say to callee when calling this
-       * tool. Make sure it fits into the conversation smoothly.".
+       * when speak_during_execution or speak_before_execution is true. Can write what to
+       * say or even provide examples. The default is "The message you will say to callee
+       * when calling this tool. Make sure it fits into the conversation smoothly.".
        */
       execution_message_description?: string;
 
@@ -12317,6 +12345,13 @@ export namespace ConversationFlowResponse {
        * get update for the function call.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Determines whether the agent would say sentence like "One moment, let me check
@@ -12419,7 +12454,7 @@ export namespace ConversationFlowResponse {
       /**
        * Only applies to during conversation functions; ignored by the pre/post
        * conversation. The message for the agent to speak when executing the tool. Only
-       * applicable when speak_during_execution is true.
+       * applicable when speak_during_execution or speak_before_execution is true.
        */
       execution_message_description?: string;
 
@@ -12471,6 +12506,13 @@ export namespace ConversationFlowResponse {
        * when the result of the tool is obtained.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Only applies to during conversation functions; ignored by the pre/post
@@ -15380,7 +15422,7 @@ export namespace ConversationFlowResponse {
 
     export interface AgentSwapTool {
       /**
-       * The id of the agent to swap to.
+       * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
        */
       agent_id: string;
 
@@ -15631,9 +15673,9 @@ export namespace ConversationFlowResponse {
 
       /**
        * The description for the sentence agent say during execution. Only applicable
-       * when speak_during_execution is true. Can write what to say or even provide
-       * examples. The default is "The message you will say to callee when calling this
-       * tool. Make sure it fits into the conversation smoothly.".
+       * when speak_during_execution or speak_before_execution is true. Can write what to
+       * say or even provide examples. The default is "The message you will say to callee
+       * when calling this tool. Make sure it fits into the conversation smoothly.".
        */
       execution_message_description?: string;
 
@@ -15709,6 +15751,13 @@ export namespace ConversationFlowResponse {
        * get update for the function call.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Determines whether the agent would say sentence like "One moment, let me check
@@ -16199,7 +16248,7 @@ export namespace ConversationFlowResponse {
       /**
        * Only applies to during conversation functions; ignored by the pre/post
        * conversation. The message for the agent to speak when executing the tool. Only
-       * applicable when speak_during_execution is true.
+       * applicable when speak_during_execution or speak_before_execution is true.
        */
       execution_message_description?: string;
 
@@ -16251,6 +16300,13 @@ export namespace ConversationFlowResponse {
        * when the result of the tool is obtained.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Only applies to during conversation functions; ignored by the pre/post
@@ -16809,6 +16865,13 @@ export namespace ConversationFlowResponse {
      * Optional name for display purposes
      */
     name?: string;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Whether to speak during tool execution
@@ -22107,7 +22170,7 @@ export namespace ConversationFlowResponse {
     id: string;
 
     /**
-     * The ID of the agent to swap to
+     * The ID of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
      */
     agent_id: string;
 
@@ -24800,9 +24863,9 @@ export namespace ConversationFlowResponse {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -24878,6 +24941,13 @@ export namespace ConversationFlowResponse {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check
@@ -24980,7 +25050,7 @@ export namespace ConversationFlowResponse {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -25032,6 +25102,13 @@ export namespace ConversationFlowResponse {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post
@@ -27697,7 +27774,7 @@ export namespace ConversationFlowCreateParams {
 
     export interface AgentSwapTool {
       /**
-       * The id of the agent to swap to.
+       * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
        */
       agent_id: string;
 
@@ -27948,9 +28025,9 @@ export namespace ConversationFlowCreateParams {
 
       /**
        * The description for the sentence agent say during execution. Only applicable
-       * when speak_during_execution is true. Can write what to say or even provide
-       * examples. The default is "The message you will say to callee when calling this
-       * tool. Make sure it fits into the conversation smoothly.".
+       * when speak_during_execution or speak_before_execution is true. Can write what to
+       * say or even provide examples. The default is "The message you will say to callee
+       * when calling this tool. Make sure it fits into the conversation smoothly.".
        */
       execution_message_description?: string;
 
@@ -28026,6 +28103,13 @@ export namespace ConversationFlowCreateParams {
        * get update for the function call.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Determines whether the agent would say sentence like "One moment, let me check
@@ -28516,7 +28600,7 @@ export namespace ConversationFlowCreateParams {
       /**
        * Only applies to during conversation functions; ignored by the pre/post
        * conversation. The message for the agent to speak when executing the tool. Only
-       * applicable when speak_during_execution is true.
+       * applicable when speak_during_execution or speak_before_execution is true.
        */
       execution_message_description?: string;
 
@@ -28568,6 +28652,13 @@ export namespace ConversationFlowCreateParams {
        * when the result of the tool is obtained.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Only applies to during conversation functions; ignored by the pre/post
@@ -29126,6 +29217,13 @@ export namespace ConversationFlowCreateParams {
      * Optional name for display purposes
      */
     name?: string;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Whether to speak during tool execution
@@ -34424,7 +34522,7 @@ export namespace ConversationFlowCreateParams {
     id: string;
 
     /**
-     * The ID of the agent to swap to
+     * The ID of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
      */
     agent_id: string;
 
@@ -39572,7 +39670,7 @@ export namespace ConversationFlowCreateParams {
 
       export interface AgentSwapTool {
         /**
-         * The id of the agent to swap to.
+         * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
          */
         agent_id: string;
 
@@ -39826,9 +39924,9 @@ export namespace ConversationFlowCreateParams {
 
         /**
          * The description for the sentence agent say during execution. Only applicable
-         * when speak_during_execution is true. Can write what to say or even provide
-         * examples. The default is "The message you will say to callee when calling this
-         * tool. Make sure it fits into the conversation smoothly.".
+         * when speak_during_execution or speak_before_execution is true. Can write what to
+         * say or even provide examples. The default is "The message you will say to callee
+         * when calling this tool. Make sure it fits into the conversation smoothly.".
          */
         execution_message_description?: string;
 
@@ -39904,6 +40002,13 @@ export namespace ConversationFlowCreateParams {
          * get update for the function call.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Determines whether the agent would say sentence like "One moment, let me check
@@ -40394,7 +40499,7 @@ export namespace ConversationFlowCreateParams {
         /**
          * Only applies to during conversation functions; ignored by the pre/post
          * conversation. The message for the agent to speak when executing the tool. Only
-         * applicable when speak_during_execution is true.
+         * applicable when speak_during_execution or speak_before_execution is true.
          */
         execution_message_description?: string;
 
@@ -40446,6 +40551,13 @@ export namespace ConversationFlowCreateParams {
          * when the result of the tool is obtained.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Only applies to during conversation functions; ignored by the pre/post
@@ -41004,6 +41116,13 @@ export namespace ConversationFlowCreateParams {
        * Optional name for display purposes
        */
       name?: string;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Whether to speak during tool execution
@@ -46302,7 +46421,7 @@ export namespace ConversationFlowCreateParams {
       id: string;
 
       /**
-       * The ID of the agent to swap to
+       * The ID of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
        */
       agent_id: string;
 
@@ -49030,9 +49149,9 @@ export namespace ConversationFlowCreateParams {
 
       /**
        * The description for the sentence agent say during execution. Only applicable
-       * when speak_during_execution is true. Can write what to say or even provide
-       * examples. The default is "The message you will say to callee when calling this
-       * tool. Make sure it fits into the conversation smoothly.".
+       * when speak_during_execution or speak_before_execution is true. Can write what to
+       * say or even provide examples. The default is "The message you will say to callee
+       * when calling this tool. Make sure it fits into the conversation smoothly.".
        */
       execution_message_description?: string;
 
@@ -49108,6 +49227,13 @@ export namespace ConversationFlowCreateParams {
        * get update for the function call.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Determines whether the agent would say sentence like "One moment, let me check
@@ -49210,7 +49336,7 @@ export namespace ConversationFlowCreateParams {
       /**
        * Only applies to during conversation functions; ignored by the pre/post
        * conversation. The message for the agent to speak when executing the tool. Only
-       * applicable when speak_during_execution is true.
+       * applicable when speak_during_execution or speak_before_execution is true.
        */
       execution_message_description?: string;
 
@@ -49262,6 +49388,13 @@ export namespace ConversationFlowCreateParams {
        * when the result of the tool is obtained.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Only applies to during conversation functions; ignored by the pre/post
@@ -49785,9 +49918,9 @@ export namespace ConversationFlowCreateParams {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -49863,6 +49996,13 @@ export namespace ConversationFlowCreateParams {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check
@@ -49965,7 +50105,7 @@ export namespace ConversationFlowCreateParams {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -50017,6 +50157,13 @@ export namespace ConversationFlowCreateParams {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post
@@ -52752,7 +52899,7 @@ export namespace ConversationFlowUpdateParams {
 
       export interface AgentSwapTool {
         /**
-         * The id of the agent to swap to.
+         * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
          */
         agent_id: string;
 
@@ -53006,9 +53153,9 @@ export namespace ConversationFlowUpdateParams {
 
         /**
          * The description for the sentence agent say during execution. Only applicable
-         * when speak_during_execution is true. Can write what to say or even provide
-         * examples. The default is "The message you will say to callee when calling this
-         * tool. Make sure it fits into the conversation smoothly.".
+         * when speak_during_execution or speak_before_execution is true. Can write what to
+         * say or even provide examples. The default is "The message you will say to callee
+         * when calling this tool. Make sure it fits into the conversation smoothly.".
          */
         execution_message_description?: string;
 
@@ -53084,6 +53231,13 @@ export namespace ConversationFlowUpdateParams {
          * get update for the function call.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Determines whether the agent would say sentence like "One moment, let me check
@@ -53574,7 +53728,7 @@ export namespace ConversationFlowUpdateParams {
         /**
          * Only applies to during conversation functions; ignored by the pre/post
          * conversation. The message for the agent to speak when executing the tool. Only
-         * applicable when speak_during_execution is true.
+         * applicable when speak_during_execution or speak_before_execution is true.
          */
         execution_message_description?: string;
 
@@ -53626,6 +53780,13 @@ export namespace ConversationFlowUpdateParams {
          * when the result of the tool is obtained.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Only applies to during conversation functions; ignored by the pre/post
@@ -54184,6 +54345,13 @@ export namespace ConversationFlowUpdateParams {
        * Optional name for display purposes
        */
       name?: string;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Whether to speak during tool execution
@@ -59482,7 +59650,7 @@ export namespace ConversationFlowUpdateParams {
       id: string;
 
       /**
-       * The ID of the agent to swap to
+       * The ID of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
        */
       agent_id: string;
 
@@ -62210,9 +62378,9 @@ export namespace ConversationFlowUpdateParams {
 
       /**
        * The description for the sentence agent say during execution. Only applicable
-       * when speak_during_execution is true. Can write what to say or even provide
-       * examples. The default is "The message you will say to callee when calling this
-       * tool. Make sure it fits into the conversation smoothly.".
+       * when speak_during_execution or speak_before_execution is true. Can write what to
+       * say or even provide examples. The default is "The message you will say to callee
+       * when calling this tool. Make sure it fits into the conversation smoothly.".
        */
       execution_message_description?: string;
 
@@ -62288,6 +62456,13 @@ export namespace ConversationFlowUpdateParams {
        * get update for the function call.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Determines whether the agent would say sentence like "One moment, let me check
@@ -62390,7 +62565,7 @@ export namespace ConversationFlowUpdateParams {
       /**
        * Only applies to during conversation functions; ignored by the pre/post
        * conversation. The message for the agent to speak when executing the tool. Only
-       * applicable when speak_during_execution is true.
+       * applicable when speak_during_execution or speak_before_execution is true.
        */
       execution_message_description?: string;
 
@@ -62442,6 +62617,13 @@ export namespace ConversationFlowUpdateParams {
        * when the result of the tool is obtained.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Only applies to during conversation functions; ignored by the pre/post
@@ -65351,7 +65533,7 @@ export namespace ConversationFlowUpdateParams {
 
     export interface AgentSwapTool {
       /**
-       * The id of the agent to swap to.
+       * The id of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
        */
       agent_id: string;
 
@@ -65602,9 +65784,9 @@ export namespace ConversationFlowUpdateParams {
 
       /**
        * The description for the sentence agent say during execution. Only applicable
-       * when speak_during_execution is true. Can write what to say or even provide
-       * examples. The default is "The message you will say to callee when calling this
-       * tool. Make sure it fits into the conversation smoothly.".
+       * when speak_during_execution or speak_before_execution is true. Can write what to
+       * say or even provide examples. The default is "The message you will say to callee
+       * when calling this tool. Make sure it fits into the conversation smoothly.".
        */
       execution_message_description?: string;
 
@@ -65680,6 +65862,13 @@ export namespace ConversationFlowUpdateParams {
        * get update for the function call.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Determines whether the agent would say sentence like "One moment, let me check
@@ -66170,7 +66359,7 @@ export namespace ConversationFlowUpdateParams {
       /**
        * Only applies to during conversation functions; ignored by the pre/post
        * conversation. The message for the agent to speak when executing the tool. Only
-       * applicable when speak_during_execution is true.
+       * applicable when speak_during_execution or speak_before_execution is true.
        */
       execution_message_description?: string;
 
@@ -66222,6 +66411,13 @@ export namespace ConversationFlowUpdateParams {
        * when the result of the tool is obtained.
        */
       speak_after_execution?: boolean;
+
+      /**
+       * During voice calls, finish speaking before starting this function. If the caller
+       * interrupts the speech, start the function when playback stops. Cannot be enabled
+       * with speak_during_execution. Ignored for chat and pre/post-session tools.
+       */
+      speak_before_execution?: boolean;
 
       /**
        * Only applies to during conversation functions; ignored by the pre/post
@@ -66780,6 +66976,13 @@ export namespace ConversationFlowUpdateParams {
      * Optional name for display purposes
      */
     name?: string;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Whether to speak during tool execution
@@ -72078,7 +72281,7 @@ export namespace ConversationFlowUpdateParams {
     id: string;
 
     /**
-     * The ID of the agent to swap to
+     * The ID of the agent to swap to, or a dynamic variable like {{target_agent_id}}.
      */
     agent_id: string;
 
@@ -74771,9 +74974,9 @@ export namespace ConversationFlowUpdateParams {
 
     /**
      * The description for the sentence agent say during execution. Only applicable
-     * when speak_during_execution is true. Can write what to say or even provide
-     * examples. The default is "The message you will say to callee when calling this
-     * tool. Make sure it fits into the conversation smoothly.".
+     * when speak_during_execution or speak_before_execution is true. Can write what to
+     * say or even provide examples. The default is "The message you will say to callee
+     * when calling this tool. Make sure it fits into the conversation smoothly.".
      */
     execution_message_description?: string;
 
@@ -74849,6 +75052,13 @@ export namespace ConversationFlowUpdateParams {
      * get update for the function call.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Determines whether the agent would say sentence like "One moment, let me check
@@ -74951,7 +75161,7 @@ export namespace ConversationFlowUpdateParams {
     /**
      * Only applies to during conversation functions; ignored by the pre/post
      * conversation. The message for the agent to speak when executing the tool. Only
-     * applicable when speak_during_execution is true.
+     * applicable when speak_during_execution or speak_before_execution is true.
      */
     execution_message_description?: string;
 
@@ -75003,6 +75213,13 @@ export namespace ConversationFlowUpdateParams {
      * when the result of the tool is obtained.
      */
     speak_after_execution?: boolean;
+
+    /**
+     * During voice calls, finish speaking before starting this function. If the caller
+     * interrupts the speech, start the function when playback stops. Cannot be enabled
+     * with speak_during_execution. Ignored for chat and pre/post-session tools.
+     */
+    speak_before_execution?: boolean;
 
     /**
      * Only applies to during conversation functions; ignored by the pre/post

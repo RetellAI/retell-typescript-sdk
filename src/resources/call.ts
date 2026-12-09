@@ -59,7 +59,9 @@ export class Call extends APIResource {
   }
 
   /**
-   * Delete a specific call and its associated data
+   * Delete a specific call and its associated data, such as transcript and
+   * recording. This cannot be undone. A call that has not ended cannot be deleted;
+   * end an ongoing call first with stop-call.
    *
    * @example
    * ```ts
@@ -76,7 +78,11 @@ export class Call extends APIResource {
   }
 
   /**
-   * Create a new outbound phone call.
+   * Create a new outbound phone call. For many calls at once use create-batch-call,
+   * for multi-step outreach create-campaign, and for a browser call create-web-call.
+   * The call uses the outbound agent bound to `from_number` (see
+   * list-phone-numbers), or the voice agent in `override_agent_id`; with neither,
+   * the request fails.
    *
    * @example
    * ```ts
@@ -129,7 +135,10 @@ export class Call extends APIResource {
   }
 
   /**
-   * Register a new phone call for custom telephony
+   * Register a phone call for custom telephony, where your own telephony system
+   * connects the call to Retell; it returns the `call_id` for that connection. To
+   * place a call from a number bought or imported in Retell, use create-phone-call
+   * instead.
    *
    * @example
    * ```ts
@@ -9532,8 +9541,8 @@ export namespace CallCreatePhoneCallParams {
       vocab_specialization?: 'general' | 'medical';
 
       /**
-       * Unique voice id used for the agent. Find list of available voices and their
-       * preview in Dashboard.
+       * Unique voice id used for the agent. Use a `voice_id` from list-voices, or one
+       * returned by clone-voice or add-community-voice.
        */
       voice_id?: string;
 
@@ -10171,7 +10180,7 @@ export namespace CallCreatePhoneCallParams {
         /**
          * Only applies to during conversation functions; ignored by the pre/post
          * conversation. The message for the agent to speak when executing the tool. Only
-         * applicable when speak_during_execution is true.
+         * applicable when speak_during_execution or speak_before_execution is true.
          */
         execution_message_description?: string;
 
@@ -10223,6 +10232,13 @@ export namespace CallCreatePhoneCallParams {
          * when the result of the tool is obtained.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Only applies to during conversation functions; ignored by the pre/post
@@ -10378,9 +10394,9 @@ export namespace CallCreatePhoneCallParams {
 
         /**
          * The description for the sentence agent say during execution. Only applicable
-         * when speak_during_execution is true. Can write what to say or even provide
-         * examples. The default is "The message you will say to callee when calling this
-         * tool. Make sure it fits into the conversation smoothly.".
+         * when speak_during_execution or speak_before_execution is true. Can write what to
+         * say or even provide examples. The default is "The message you will say to callee
+         * when calling this tool. Make sure it fits into the conversation smoothly.".
          */
         execution_message_description?: string;
 
@@ -10456,6 +10472,13 @@ export namespace CallCreatePhoneCallParams {
          * get update for the function call.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Determines whether the agent would say sentence like "One moment, let me check
@@ -10902,7 +10925,7 @@ export namespace CallCreatePhoneCallParams {
         /**
          * Only applies to during conversation functions; ignored by the pre/post
          * conversation. The message for the agent to speak when executing the tool. Only
-         * applicable when speak_during_execution is true.
+         * applicable when speak_during_execution or speak_before_execution is true.
          */
         execution_message_description?: string;
 
@@ -10954,6 +10977,13 @@ export namespace CallCreatePhoneCallParams {
          * when the result of the tool is obtained.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Only applies to during conversation functions; ignored by the pre/post
@@ -11061,9 +11091,9 @@ export namespace CallCreatePhoneCallParams {
 
         /**
          * The description for the sentence agent say during execution. Only applicable
-         * when speak_during_execution is true. Can write what to say or even provide
-         * examples. The default is "The message you will say to callee when calling this
-         * tool. Make sure it fits into the conversation smoothly.".
+         * when speak_during_execution or speak_before_execution is true. Can write what to
+         * say or even provide examples. The default is "The message you will say to callee
+         * when calling this tool. Make sure it fits into the conversation smoothly.".
          */
         execution_message_description?: string;
 
@@ -11139,6 +11169,13 @@ export namespace CallCreatePhoneCallParams {
          * get update for the function call.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Determines whether the agent would say sentence like "One moment, let me check
@@ -12197,9 +12234,8 @@ export namespace CallCreatePhoneCallParams {
 
 export interface CallCreateWebCallParams {
   /**
-   * Unique id of agent used for the call. Your agent would contain the LLM Websocket
-   * url used for this call. A payment agent starts an isolated PCI test call that
-   * ends when payment completes.
+   * Unique id of the voice agent used for the call. A payment agent starts an
+   * isolated PCI test call that ends when payment completes.
    */
   agent_id: string;
 
@@ -12861,8 +12897,8 @@ export namespace CallCreateWebCallParams {
       vocab_specialization?: 'general' | 'medical';
 
       /**
-       * Unique voice id used for the agent. Find list of available voices and their
-       * preview in Dashboard.
+       * Unique voice id used for the agent. Use a `voice_id` from list-voices, or one
+       * returned by clone-voice or add-community-voice.
        */
       voice_id?: string;
 
@@ -13500,7 +13536,7 @@ export namespace CallCreateWebCallParams {
         /**
          * Only applies to during conversation functions; ignored by the pre/post
          * conversation. The message for the agent to speak when executing the tool. Only
-         * applicable when speak_during_execution is true.
+         * applicable when speak_during_execution or speak_before_execution is true.
          */
         execution_message_description?: string;
 
@@ -13552,6 +13588,13 @@ export namespace CallCreateWebCallParams {
          * when the result of the tool is obtained.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Only applies to during conversation functions; ignored by the pre/post
@@ -13707,9 +13750,9 @@ export namespace CallCreateWebCallParams {
 
         /**
          * The description for the sentence agent say during execution. Only applicable
-         * when speak_during_execution is true. Can write what to say or even provide
-         * examples. The default is "The message you will say to callee when calling this
-         * tool. Make sure it fits into the conversation smoothly.".
+         * when speak_during_execution or speak_before_execution is true. Can write what to
+         * say or even provide examples. The default is "The message you will say to callee
+         * when calling this tool. Make sure it fits into the conversation smoothly.".
          */
         execution_message_description?: string;
 
@@ -13785,6 +13828,13 @@ export namespace CallCreateWebCallParams {
          * get update for the function call.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Determines whether the agent would say sentence like "One moment, let me check
@@ -14231,7 +14281,7 @@ export namespace CallCreateWebCallParams {
         /**
          * Only applies to during conversation functions; ignored by the pre/post
          * conversation. The message for the agent to speak when executing the tool. Only
-         * applicable when speak_during_execution is true.
+         * applicable when speak_during_execution or speak_before_execution is true.
          */
         execution_message_description?: string;
 
@@ -14283,6 +14333,13 @@ export namespace CallCreateWebCallParams {
          * when the result of the tool is obtained.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Only applies to during conversation functions; ignored by the pre/post
@@ -14390,9 +14447,9 @@ export namespace CallCreateWebCallParams {
 
         /**
          * The description for the sentence agent say during execution. Only applicable
-         * when speak_during_execution is true. Can write what to say or even provide
-         * examples. The default is "The message you will say to callee when calling this
-         * tool. Make sure it fits into the conversation smoothly.".
+         * when speak_during_execution or speak_before_execution is true. Can write what to
+         * say or even provide examples. The default is "The message you will say to callee
+         * when calling this tool. Make sure it fits into the conversation smoothly.".
          */
         execution_message_description?: string;
 
@@ -14468,6 +14525,13 @@ export namespace CallCreateWebCallParams {
          * get update for the function call.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Determines whether the agent would say sentence like "One moment, let me check
@@ -16188,8 +16252,8 @@ export namespace CallRegisterPhoneCallParams {
       vocab_specialization?: 'general' | 'medical';
 
       /**
-       * Unique voice id used for the agent. Find list of available voices and their
-       * preview in Dashboard.
+       * Unique voice id used for the agent. Use a `voice_id` from list-voices, or one
+       * returned by clone-voice or add-community-voice.
        */
       voice_id?: string;
 
@@ -16827,7 +16891,7 @@ export namespace CallRegisterPhoneCallParams {
         /**
          * Only applies to during conversation functions; ignored by the pre/post
          * conversation. The message for the agent to speak when executing the tool. Only
-         * applicable when speak_during_execution is true.
+         * applicable when speak_during_execution or speak_before_execution is true.
          */
         execution_message_description?: string;
 
@@ -16879,6 +16943,13 @@ export namespace CallRegisterPhoneCallParams {
          * when the result of the tool is obtained.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Only applies to during conversation functions; ignored by the pre/post
@@ -17034,9 +17105,9 @@ export namespace CallRegisterPhoneCallParams {
 
         /**
          * The description for the sentence agent say during execution. Only applicable
-         * when speak_during_execution is true. Can write what to say or even provide
-         * examples. The default is "The message you will say to callee when calling this
-         * tool. Make sure it fits into the conversation smoothly.".
+         * when speak_during_execution or speak_before_execution is true. Can write what to
+         * say or even provide examples. The default is "The message you will say to callee
+         * when calling this tool. Make sure it fits into the conversation smoothly.".
          */
         execution_message_description?: string;
 
@@ -17112,6 +17183,13 @@ export namespace CallRegisterPhoneCallParams {
          * get update for the function call.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Determines whether the agent would say sentence like "One moment, let me check
@@ -17558,7 +17636,7 @@ export namespace CallRegisterPhoneCallParams {
         /**
          * Only applies to during conversation functions; ignored by the pre/post
          * conversation. The message for the agent to speak when executing the tool. Only
-         * applicable when speak_during_execution is true.
+         * applicable when speak_during_execution or speak_before_execution is true.
          */
         execution_message_description?: string;
 
@@ -17610,6 +17688,13 @@ export namespace CallRegisterPhoneCallParams {
          * when the result of the tool is obtained.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Only applies to during conversation functions; ignored by the pre/post
@@ -17717,9 +17802,9 @@ export namespace CallRegisterPhoneCallParams {
 
         /**
          * The description for the sentence agent say during execution. Only applicable
-         * when speak_during_execution is true. Can write what to say or even provide
-         * examples. The default is "The message you will say to callee when calling this
-         * tool. Make sure it fits into the conversation smoothly.".
+         * when speak_during_execution or speak_before_execution is true. Can write what to
+         * say or even provide examples. The default is "The message you will say to callee
+         * when calling this tool. Make sure it fits into the conversation smoothly.".
          */
         execution_message_description?: string;
 
@@ -17795,6 +17880,13 @@ export namespace CallRegisterPhoneCallParams {
          * get update for the function call.
          */
         speak_after_execution?: boolean;
+
+        /**
+         * During voice calls, finish speaking before starting this function. If the caller
+         * interrupts the speech, start the function when playback stops. Cannot be enabled
+         * with speak_during_execution. Ignored for chat and pre/post-session tools.
+         */
+        speak_before_execution?: boolean;
 
         /**
          * Determines whether the agent would say sentence like "One moment, let me check

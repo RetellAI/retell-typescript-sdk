@@ -23,7 +23,9 @@ export class Voice extends APIResource {
   }
 
   /**
-   * Add a community voice to the voice library
+   * Add a voice found with search-community-voice to your voice library, passing the
+   * same `voice_provider` and the result's `provider_voice_id` (plus
+   * `public_user_id` for ElevenLabs). Returns the `voice_id` to set on an agent.
    */
   addResource(body: VoiceAddResourceParams, options?: RequestOptions): APIPromise<VoiceResponse> {
     return this._client.post('/add-community-voice', { body, ...options });
