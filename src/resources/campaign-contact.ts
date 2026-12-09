@@ -7,8 +7,8 @@ import { path } from '../internal/utils/path';
 
 export class CampaignContact extends APIResource {
   /**
-   * List campaign contacts matched and ordered by the ClickHouse search index, then
-   * hydrated from DynamoDB.
+   * List a campaign's enrolled contacts and where each is in its sequence, with
+   * filters and pagination. Use get-campaign-contact for one contact.
    */
   list(
     campaignID: string,

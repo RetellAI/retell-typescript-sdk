@@ -10,7 +10,11 @@ import { path } from '../internal/utils/path';
 
 export class KnowledgeBase extends APIResource {
   /**
-   * Create a new knowledge base
+   * Create a new knowledge base from files, URLs or text. Indexing runs in the
+   * background; poll get-knowledge-base until its `status` is `complete` (or
+   * `error`). To let an agent use it, add the returned `knowledge_base_id` to
+   * `knowledge_base_ids` on its Retell LLM (update-retell-llm) or conversation flow
+   * (update-conversation-flow).
    *
    * @example
    * ```ts

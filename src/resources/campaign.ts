@@ -10,14 +10,16 @@ import { path } from '../internal/utils/path';
 
 export class Campaign extends APIResource {
   /**
-   * Create a dialer campaign with the sequence the request carries, or the default
-   * sequence when it carries none. Without schedule_type the campaign is created in
-   * draft, which launch-campaign launches later. With schedule_type it is created
-   * launching, as launch-campaign would leave it, and becomes running or scheduled
-   * once its contacts have enrolled asynchronously; the request then needs
-   * everything a launch needs, such as contact_source and number_config's
-   * number_pool and number_rotation_mode, and fails with 422 when the campaign is
-   * not ready to launch.
+   * Create an outbound campaign that calls or texts contacts through a sequence of
+   * steps. Without schedule_type it is only a draft and places no calls until
+   * launch-campaign launches it. For a one-off list of calls use create-batch-call.
+   * The campaign uses the sequence the request carries, or the default sequence when
+   * it carries none. With schedule_type it is created launching, as launch-campaign
+   * would leave it, and becomes running or scheduled once its contacts have enrolled
+   * asynchronously; the request then needs everything a launch needs, such as
+   * contact_source, a sequence whose every node has an outbound_agent (the default
+   * sequence has none), and number_config's number_pool and number_rotation_mode,
+   * and fails with 422 when the campaign is not ready to launch.
    *
    * @example
    * ```ts
@@ -5719,7 +5721,7 @@ export declare namespace CampaignCreateParams {
 
     /**
      * Launch the campaign in this request, now or at schedule_timestamp. Omit to
-     * create a draft.
+     * create a draft, which places no calls until launch-campaign launches it.
      */
     schedule_type?: 'now' | 'scheduled';
 

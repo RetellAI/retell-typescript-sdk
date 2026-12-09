@@ -146,6 +146,7 @@ describe('resource conversationFlowComponent', () => {
           query_params: { page: '1', sort: 'asc' },
           response_variables: { user_name: 'data.user.name' },
           speak_after_execution: true,
+          speak_before_execution: true,
           speak_during_execution: true,
           timeout_ms: 1000,
           tool_id: 'tool_001',

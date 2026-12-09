@@ -8,14 +8,19 @@ import { path } from '../internal/utils/path';
 
 export class Tests extends APIResource {
   /**
-   * Create a batch test to run multiple test cases
+   * Create a batch test that runs test case definitions from
+   * create-test-case-definition against a Retell LLM or conversation flow version
+   * that an agent uses, as in that agent's `response_engine`. Poll get-batch-test
+   * for its status and read each run with list-test-runs.
    */
   createBatchTest(body: TestCreateBatchTestParams, options?: RequestOptions): APIPromise<BatchTestResponse> {
     return this._client.post('/create-batch-test', { body, ...options });
   }
 
   /**
-   * Create a new test case definition
+   * Create a test case definition, a simulated conversation (a user prompt to play
+   * and metrics to evaluate) for a Retell LLM or conversation flow that an agent
+   * uses. Run definitions with create-batch-test.
    */
   createTestCaseDefinition(
     body: TestCreateTestCaseDefinitionParams,
