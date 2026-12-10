@@ -268,7 +268,7 @@ export interface ChatResponse {
     | ChatResponse.MessageBase
     | ChatResponse.ToolCallInvocationMessageBase
     | ChatResponse.ToolCallResultMessageBase
-    | ChatResponse.NodeTransitionMessageBase
+    | ChatResponse.UnionMember3
     | ChatResponse.StateTransitionMessageBase
     | ChatResponse.InjectedMessageBase
     | ChatResponse.SMSMessageBase
@@ -290,7 +290,7 @@ export interface ChatResponse {
     | ChatResponse.MessageBase
     | ChatResponse.ToolCallInvocationMessageBase
     | ChatResponse.ToolCallResultMessageBase
-    | ChatResponse.NodeTransitionMessageBase
+    | ChatResponse.UnionMember3
     | ChatResponse.StateTransitionMessageBase
     | ChatResponse.InjectedMessageBase
     | ChatResponse.SMSMessageBase
@@ -306,7 +306,7 @@ export interface ChatResponse {
     | ChatResponse.MessageBase
     | ChatResponse.ToolCallInvocationMessageBase
     | ChatResponse.ToolCallResultMessageBase
-    | ChatResponse.NodeTransitionMessageBase
+    | ChatResponse.UnionMember3
     | ChatResponse.StateTransitionMessageBase
     | ChatResponse.InjectedMessageBase
     | ChatResponse.SMSMessageBase
@@ -328,7 +328,7 @@ export interface ChatResponse {
     | ChatResponse.MessageBase
     | ChatResponse.ToolCallInvocationMessageBase
     | ChatResponse.ToolCallResultMessageBase
-    | ChatResponse.NodeTransitionMessageBase
+    | ChatResponse.UnionMember3
     | ChatResponse.StateTransitionMessageBase
     | ChatResponse.InjectedMessageBase
     | ChatResponse.SMSMessageBase
@@ -343,7 +343,7 @@ export interface ChatResponse {
     | ChatResponse.MessageBase
     | ChatResponse.ToolCallInvocationMessageBase
     | ChatResponse.ToolCallResultMessageBase
-    | ChatResponse.NodeTransitionMessageBase
+    | ChatResponse.UnionMember3
     | ChatResponse.StateTransitionMessageBase
     | ChatResponse.InjectedMessageBase
     | ChatResponse.SMSMessageBase
@@ -563,16 +563,26 @@ export namespace ChatResponse {
     successful?: boolean;
   }
 
-  export interface NodeTransitionMessageBase {
+  export interface UnionMember3 {
+    /**
+     * Create timestamp of the message
+     */
+    created_timestamp: number;
+
+    /**
+     * Unique id of the message
+     */
+    message_id: string;
+
     /**
      * This is a node transition.
      */
     role: 'node_transition';
 
     /**
-     * Create timestamp of the message
+     * Id of the edge that this transition followed. Set only on normal transitions.
      */
-    created_timestamp?: number;
+    edge_id?: string;
 
     /**
      * Former node id
@@ -585,9 +595,10 @@ export namespace ChatResponse {
     former_node_name?: string;
 
     /**
-     * Unique id of the message
+     * Id of the go-back condition that this transition met. Set only on global_go_back
+     * transitions.
      */
-    message_id?: string;
+    go_back_condition_id?: string;
 
     /**
      * New node id
@@ -833,16 +844,26 @@ export namespace ChatResponse {
     successful?: boolean;
   }
 
-  export interface NodeTransitionMessageBase {
+  export interface UnionMember3 {
+    /**
+     * Create timestamp of the message
+     */
+    created_timestamp: number;
+
+    /**
+     * Unique id of the message
+     */
+    message_id: string;
+
     /**
      * This is a node transition.
      */
     role: 'node_transition';
 
     /**
-     * Create timestamp of the message
+     * Id of the edge that this transition followed. Set only on normal transitions.
      */
-    created_timestamp?: number;
+    edge_id?: string;
 
     /**
      * Former node id
@@ -855,9 +876,10 @@ export namespace ChatResponse {
     former_node_name?: string;
 
     /**
-     * Unique id of the message
+     * Id of the go-back condition that this transition met. Set only on global_go_back
+     * transitions.
      */
-    message_id?: string;
+    go_back_condition_id?: string;
 
     /**
      * New node id
@@ -1103,16 +1125,26 @@ export namespace ChatResponse {
     successful?: boolean;
   }
 
-  export interface NodeTransitionMessageBase {
+  export interface UnionMember3 {
+    /**
+     * Create timestamp of the message
+     */
+    created_timestamp: number;
+
+    /**
+     * Unique id of the message
+     */
+    message_id: string;
+
     /**
      * This is a node transition.
      */
     role: 'node_transition';
 
     /**
-     * Create timestamp of the message
+     * Id of the edge that this transition followed. Set only on normal transitions.
      */
-    created_timestamp?: number;
+    edge_id?: string;
 
     /**
      * Former node id
@@ -1125,9 +1157,10 @@ export namespace ChatResponse {
     former_node_name?: string;
 
     /**
-     * Unique id of the message
+     * Id of the go-back condition that this transition met. Set only on global_go_back
+     * transitions.
      */
-    message_id?: string;
+    go_back_condition_id?: string;
 
     /**
      * New node id
@@ -1373,16 +1406,26 @@ export namespace ChatResponse {
     successful?: boolean;
   }
 
-  export interface NodeTransitionMessageBase {
+  export interface UnionMember3 {
+    /**
+     * Create timestamp of the message
+     */
+    created_timestamp: number;
+
+    /**
+     * Unique id of the message
+     */
+    message_id: string;
+
     /**
      * This is a node transition.
      */
     role: 'node_transition';
 
     /**
-     * Create timestamp of the message
+     * Id of the edge that this transition followed. Set only on normal transitions.
      */
-    created_timestamp?: number;
+    edge_id?: string;
 
     /**
      * Former node id
@@ -1395,9 +1438,10 @@ export namespace ChatResponse {
     former_node_name?: string;
 
     /**
-     * Unique id of the message
+     * Id of the go-back condition that this transition met. Set only on global_go_back
+     * transitions.
      */
-    message_id?: string;
+    go_back_condition_id?: string;
 
     /**
      * New node id
@@ -1643,16 +1687,26 @@ export namespace ChatResponse {
     successful?: boolean;
   }
 
-  export interface NodeTransitionMessageBase {
+  export interface UnionMember3 {
+    /**
+     * Create timestamp of the message
+     */
+    created_timestamp: number;
+
+    /**
+     * Unique id of the message
+     */
+    message_id: string;
+
     /**
      * This is a node transition.
      */
     role: 'node_transition';
 
     /**
-     * Create timestamp of the message
+     * Id of the edge that this transition followed. Set only on normal transitions.
      */
-    created_timestamp?: number;
+    edge_id?: string;
 
     /**
      * Former node id
@@ -1665,9 +1719,10 @@ export namespace ChatResponse {
     former_node_name?: string;
 
     /**
-     * Unique id of the message
+     * Id of the go-back condition that this transition met. Set only on global_go_back
+     * transitions.
      */
-    message_id?: string;
+    go_back_condition_id?: string;
 
     /**
      * New node id
@@ -1820,7 +1875,7 @@ export interface ChatCreateChatCompletionResponse {
     | ChatCreateChatCompletionResponse.MessageBase
     | ChatCreateChatCompletionResponse.ToolCallInvocationMessageBase
     | ChatCreateChatCompletionResponse.ToolCallResultMessageBase
-    | ChatCreateChatCompletionResponse.NodeTransitionMessageBase
+    | ChatCreateChatCompletionResponse.UnionMember3
     | ChatCreateChatCompletionResponse.StateTransitionMessageBase
     | ChatCreateChatCompletionResponse.InjectedMessageBase
     | ChatCreateChatCompletionResponse.SMSMessageBase
@@ -1959,16 +2014,26 @@ export namespace ChatCreateChatCompletionResponse {
     successful?: boolean;
   }
 
-  export interface NodeTransitionMessageBase {
+  export interface UnionMember3 {
+    /**
+     * Create timestamp of the message
+     */
+    created_timestamp: number;
+
+    /**
+     * Unique id of the message
+     */
+    message_id: string;
+
     /**
      * This is a node transition.
      */
     role: 'node_transition';
 
     /**
-     * Create timestamp of the message
+     * Id of the edge that this transition followed. Set only on normal transitions.
      */
-    created_timestamp?: number;
+    edge_id?: string;
 
     /**
      * Former node id
@@ -1981,9 +2046,10 @@ export namespace ChatCreateChatCompletionResponse {
     former_node_name?: string;
 
     /**
-     * Unique id of the message
+     * Id of the go-back condition that this transition met. Set only on global_go_back
+     * transitions.
      */
-    message_id?: string;
+    go_back_condition_id?: string;
 
     /**
      * New node id
