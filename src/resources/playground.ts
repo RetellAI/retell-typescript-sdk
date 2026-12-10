@@ -59,7 +59,7 @@ export interface PlaygroundCompletionResponse {
     | PlaygroundCompletionResponse.MessageBase
     | PlaygroundCompletionResponse.ToolCallInvocationMessageBase
     | PlaygroundCompletionResponse.ToolCallResultMessageBase
-    | PlaygroundCompletionResponse.NodeTransitionMessageBase
+    | PlaygroundCompletionResponse.UnionMember3
     | PlaygroundCompletionResponse.StateTransitionMessageBase
     | PlaygroundCompletionResponse.InjectedMessageBase
     | PlaygroundCompletionResponse.SMSMessageBase
@@ -223,16 +223,26 @@ export namespace PlaygroundCompletionResponse {
     successful?: boolean;
   }
 
-  export interface NodeTransitionMessageBase {
+  export interface UnionMember3 {
+    /**
+     * Create timestamp of the message
+     */
+    created_timestamp: number;
+
+    /**
+     * Unique id of the message
+     */
+    message_id: string;
+
     /**
      * This is a node transition.
      */
     role: 'node_transition';
 
     /**
-     * Create timestamp of the message
+     * Id of the edge that this transition followed. Set only on normal transitions.
      */
-    created_timestamp?: number;
+    edge_id?: string;
 
     /**
      * Former node id
@@ -245,9 +255,10 @@ export namespace PlaygroundCompletionResponse {
     former_node_name?: string;
 
     /**
-     * Unique id of the message
+     * Id of the go-back condition that this transition met. Set only on global_go_back
+     * transitions.
      */
-    message_id?: string;
+    go_back_condition_id?: string;
 
     /**
      * New node id
