@@ -2451,9 +2451,7 @@ export namespace ConversationFlowComponentResponse {
         on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
         /**
-         * If true, immediately delivers the private handoff and bridges. If false, waits
-         * for the recipient to speak, screens for a person, voicemail, or IVR, and
-         * delivers the handoff only after a person asks to continue. Defaults to false.
+         * If true, skips human detection during the transfer. Defaults to false.
          */
         opt_out_human_detection?: boolean;
 
@@ -6188,9 +6186,7 @@ export namespace ConversationFlowComponentResponse {
       on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
       /**
-       * If true, immediately delivers the private handoff and bridges. If false, waits
-       * for the recipient to speak, screens for a person, voicemail, or IVR, and
-       * delivers the handoff only after a person asks to continue. Defaults to false.
+       * If true, skips human detection during the transfer. Defaults to false.
        */
       opt_out_human_detection?: boolean;
 
@@ -14788,9 +14784,7 @@ export namespace ConversationFlowComponentCreateParams {
         on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
         /**
-         * If true, immediately delivers the private handoff and bridges. If false, waits
-         * for the recipient to speak, screens for a person, voicemail, or IVR, and
-         * delivers the handoff only after a person asks to continue. Defaults to false.
+         * If true, skips human detection during the transfer. Defaults to false.
          */
         opt_out_human_detection?: boolean;
 
@@ -18525,9 +18519,7 @@ export namespace ConversationFlowComponentCreateParams {
       on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
       /**
-       * If true, immediately delivers the private handoff and bridges. If false, waits
-       * for the recipient to speak, screens for a person, voicemail, or IVR, and
-       * delivers the handoff only after a person asks to continue. Defaults to false.
+       * If true, skips human detection during the transfer. Defaults to false.
        */
       opt_out_human_detection?: boolean;
 
@@ -27146,9 +27138,7 @@ export namespace ConversationFlowComponentUpdateParams {
         on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
         /**
-         * If true, immediately delivers the private handoff and bridges. If false, waits
-         * for the recipient to speak, screens for a person, voicemail, or IVR, and
-         * delivers the handoff only after a person asks to continue. Defaults to false.
+         * If true, skips human detection during the transfer. Defaults to false.
          */
         opt_out_human_detection?: boolean;
 
@@ -30883,9 +30873,7 @@ export namespace ConversationFlowComponentUpdateParams {
       on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
       /**
-       * If true, immediately delivers the private handoff and bridges. If false, waits
-       * for the recipient to speak, screens for a person, voicemail, or IVR, and
-       * delivers the handoff only after a person asks to continue. Defaults to false.
+       * If true, skips human detection during the transfer. Defaults to false.
        */
       opt_out_human_detection?: boolean;
 

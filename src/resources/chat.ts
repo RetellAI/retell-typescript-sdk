@@ -426,12 +426,6 @@ export namespace ChatResponse {
       is_transfer_leg_cost?: boolean;
 
       /**
-       * ID of the child call that incurred this cost. Omitted for the parent call's own
-       * usage.
-       */
-      sub_call_id?: string;
-
-      /**
        * Unit price of the product in cents per second.
        */
       unit_price?: number;
