@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.2.28](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.27...v6.2.28) (2026-12-10)
+
+### Highlights
+
+* Removed the contact import status method from the generated SDK.
+* Add campaign management methods for outbound calling campaigns and their sequences.
+* Add campaign contact methods to list, fetch, and stop enrolled contacts.
+* Add speak_before_execution option to custom and function tools.
+* Remove boolean values from handbook personality settings.
+
 ## [6.2.27](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.26...v6.2.27) (2026-12-06)
 
 ### Highlights
