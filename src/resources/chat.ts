@@ -421,9 +421,15 @@ export namespace ChatResponse {
       product: string;
 
       /**
-       * True if this cost item is for a transfer segment.
+       * True if this cost item uses transfer-leg telephony pricing.
        */
       is_transfer_leg_cost?: boolean;
+
+      /**
+       * ID of the child call that incurred this cost. Omitted for the parent call's own
+       * usage.
+       */
+      sub_call_id?: string;
 
       /**
        * Unit price of the product in cents per second.
