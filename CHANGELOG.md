@@ -2,31 +2,13 @@
 
 ## [6.2.28](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.27...v6.2.28) (2026-12-10)
 
+### Highlights
 
-### ⚠ BREAKING CHANGES
-
-* **api:** the API retired these SDK methods. contact.get-import: get /get-contact-import
-
-### hotfix
-
-* register campaign SDK resources ([6131977](https://github.com/RetellAI/retell-typescript-sdk/commit/61319774c675e7dfd7a923282ec5397192917327))
-
-
-### Features
-
-* **api:** sync removed endpoints from retell-backend ([8a8afd3](https://github.com/RetellAI/retell-typescript-sdk/commit/8a8afd3b46168e748372783141f5b9065fc666c2))
-
-
-### Bug Fixes
-
-* **api:** Add optional edge_id and go_back_condition_id fields to node transition messages and utterances. ([7157bb9](https://github.com/RetellAI/retell-typescript-sdk/commit/7157bb951297f8ceebae98dca5d1937f584b3394))
-* **api:** Add the optional speak_before_execution boolean, default false, to function tools, app tools, and function nodes. ([4e7ee7b](https://github.com/RetellAI/retell-typescript-sdk/commit/4e7ee7bfbb887ab66b94e83cb661477fed0143f3))
-* **api:** It cannot be enabled together with speak_during_execution. ([4e7ee7b](https://github.com/RetellAI/retell-typescript-sdk/commit/4e7ee7bfbb887ab66b94e83cb661477fed0143f3))
-
-
-### Chores
-
-* correct the pending SDK release version ([c579b3b](https://github.com/RetellAI/retell-typescript-sdk/commit/c579b3b5e811fa5b0405da9a42206f7e073e54a4))
+* Removed the contact import status method from the generated SDK.
+* Add campaign management methods for outbound calling campaigns and their sequences.
+* Add campaign contact methods to list, fetch, and stop enrolled contacts.
+* Add speak_before_execution option to custom and function tools.
+* Remove boolean values from handbook personality settings.
 
 ## [6.2.27](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.26...v6.2.27) (2026-12-06)
 
