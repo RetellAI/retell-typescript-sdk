@@ -353,9 +353,7 @@ export interface PhoneCallResponse {
   call_analysis?: PhoneCallResponse.CallAnalysis;
 
   /**
-   * Cost of the call, including all the products and their costs and discount. A
-   * parent's cost includes its sub-calls; a sub-call's cost is its own usage
-   * breakdown and must not be added to the parent again.
+   * Cost of the call, including all the products and their costs and discount.
    */
   call_cost?: PhoneCallResponse.CallCost;
 
@@ -668,9 +666,7 @@ export namespace PhoneCallResponse {
   }
 
   /**
-   * Cost of the call, including all the products and their costs and discount. A
-   * parent's cost includes its sub-calls; a sub-call's cost is its own usage
-   * breakdown and must not be added to the parent again.
+   * Cost of the call, including all the products and their costs and discount.
    */
   export interface CallCost {
     /**
@@ -710,12 +706,6 @@ export namespace PhoneCallResponse {
        * True if this cost item uses transfer-leg telephony pricing.
        */
       is_transfer_leg_cost?: boolean;
-
-      /**
-       * ID of the child call that incurred this cost. Omitted for the parent call's own
-       * usage.
-       */
-      sub_call_id?: string;
 
       /**
        * Unit price of the product in cents per second.
@@ -3447,9 +3437,7 @@ export interface WebCallResponse {
   call_analysis?: WebCallResponse.CallAnalysis;
 
   /**
-   * Cost of the call, including all the products and their costs and discount. A
-   * parent's cost includes its sub-calls; a sub-call's cost is its own usage
-   * breakdown and must not be added to the parent again.
+   * Cost of the call, including all the products and their costs and discount.
    */
   call_cost?: WebCallResponse.CallCost;
 
@@ -3756,9 +3744,7 @@ export namespace WebCallResponse {
   }
 
   /**
-   * Cost of the call, including all the products and their costs and discount. A
-   * parent's cost includes its sub-calls; a sub-call's cost is its own usage
-   * breakdown and must not be added to the parent again.
+   * Cost of the call, including all the products and their costs and discount.
    */
   export interface CallCost {
     /**
@@ -3798,12 +3784,6 @@ export namespace WebCallResponse {
        * True if this cost item uses transfer-leg telephony pricing.
        */
       is_transfer_leg_cost?: boolean;
-
-      /**
-       * ID of the child call that incurred this cost. Omitted for the parent call's own
-       * usage.
-       */
-      sub_call_id?: string;
 
       /**
        * Unit price of the product in cents per second.
@@ -6793,12 +6773,6 @@ export namespace CallListResponse {
         is_transfer_leg_cost?: boolean;
 
         /**
-         * ID of the child call that incurred this cost. Omitted for the parent call's own
-         * usage.
-         */
-        sub_call_id?: string;
-
-        /**
          * Unit price of the product in cents per second.
          */
         unit_price?: number;
@@ -7535,12 +7509,6 @@ export namespace CallListResponse {
         is_transfer_leg_cost?: boolean;
 
         /**
-         * ID of the child call that incurred this cost. Omitted for the parent call's own
-         * usage.
-         */
-        sub_call_id?: string;
-
-        /**
          * Unit price of the product in cents per second.
          */
         unit_price?: number;
@@ -8034,9 +8002,7 @@ export interface CallUpdateParams {
    * Data storage setting for this call. Overrides the agent's default setting.
    * "everything" stores all data, "everything_except_pii" excludes PII when
    * possible, "basic_attributes_only" stores only metadata. Cannot be downgraded
-   * from more restrictive to less restrictive settings. Applies to linked transfer
-   * sub-calls as well; completed sub-calls are cleaned immediately, and active
-   * sub-calls use the updated setting when they finish.
+   * from more restrictive to less restrictive settings.
    */
   data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only';
 
@@ -19165,9 +19131,7 @@ export namespace CallUpdateLiveParams {
      * Data storage setting for this call. Overrides the agent's default setting.
      * "everything" stores all data, "everything_except_pii" excludes PII when
      * possible, "basic_attributes_only" stores only metadata. Cannot be downgraded
-     * from more restrictive to less restrictive settings. Applies to linked transfer
-     * sub-calls as well; completed sub-calls are cleaned immediately, and active
-     * sub-calls use the updated setting when they finish.
+     * from more restrictive to less restrictive settings.
      */
     data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only';
 
