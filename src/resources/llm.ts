@@ -561,8 +561,9 @@ export namespace LlmResponse {
       on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
       /**
-       * If set to true, will not perform human detection for the transfer. Default to
-       * false.
+       * If true, immediately delivers the private handoff and bridges. If false, waits
+       * for the recipient to speak, screens for a person, voicemail, or IVR, and
+       * delivers the handoff only after a person asks to continue. Defaults to false.
        */
       opt_out_human_detection?: boolean;
 
@@ -2518,8 +2519,9 @@ export namespace LlmResponse {
         on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
         /**
-         * If set to true, will not perform human detection for the transfer. Default to
-         * false.
+         * If true, immediately delivers the private handoff and bridges. If false, waits
+         * for the recipient to speak, screens for a person, voicemail, or IVR, and
+         * delivers the handoff only after a person asks to continue. Defaults to false.
          */
         opt_out_human_detection?: boolean;
 
@@ -4130,8 +4132,9 @@ export namespace LlmCreateParams {
       on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
       /**
-       * If set to true, will not perform human detection for the transfer. Default to
-       * false.
+       * If true, immediately delivers the private handoff and bridges. If false, waits
+       * for the recipient to speak, screens for a person, voicemail, or IVR, and
+       * delivers the handoff only after a person asks to continue. Defaults to false.
        */
       opt_out_human_detection?: boolean;
 
@@ -6087,8 +6090,9 @@ export namespace LlmCreateParams {
         on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
         /**
-         * If set to true, will not perform human detection for the transfer. Default to
-         * false.
+         * If true, immediately delivers the private handoff and bridges. If false, waits
+         * for the recipient to speak, screens for a person, voicemail, or IVR, and
+         * delivers the handoff only after a person asks to continue. Defaults to false.
          */
         opt_out_human_detection?: boolean;
 
@@ -7701,8 +7705,9 @@ export namespace LlmUpdateParams {
       on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
       /**
-       * If set to true, will not perform human detection for the transfer. Default to
-       * false.
+       * If true, immediately delivers the private handoff and bridges. If false, waits
+       * for the recipient to speak, screens for a person, voicemail, or IVR, and
+       * delivers the handoff only after a person asks to continue. Defaults to false.
        */
       opt_out_human_detection?: boolean;
 
@@ -9658,8 +9663,9 @@ export namespace LlmUpdateParams {
         on_hold_music?: 'none' | 'relaxing_sound' | 'uplifting_beats' | 'ringtone' | 'custom';
 
         /**
-         * If set to true, will not perform human detection for the transfer. Default to
-         * false.
+         * If true, immediately delivers the private handoff and bridges. If false, waits
+         * for the recipient to speak, screens for a person, voicemail, or IVR, and
+         * delivers the handoff only after a person asks to continue. Defaults to false.
          */
         opt_out_human_detection?: boolean;
 
