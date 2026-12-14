@@ -10,11 +10,11 @@ export class App extends APIResource {
   /**
    * Create an App: the connection to one external system (a CRM, calendar, support
    * desk, and so on), holding its credentials and settings. Providers with
-   * caller-managed credentials accept auth_config. Providers using OAuth must omit
-   * auth_config and be authorized through connect-app. Providers supporting both
-   * methods, such as Cal.com, also accept caller-managed API keys. Credentials are
-   * stored encrypted and never returned. Up to 20 apps per provider by default,
-   * unless a custom limit is configured for the organization.
+   * caller-managed credentials accept auth_config. Providers using redirect-based
+   * OAuth must omit auth_config and be authorized through connect-app. Providers
+   * supporting both methods, such as Cal.com, also accept caller-managed API keys.
+   * Credentials are stored encrypted and never returned. Up to 20 apps per provider
+   * by default, unless a custom limit is configured for the organization.
    */
   create(body: AppCreateParams, options?: RequestOptions): APIPromise<AppResponse> {
     return this._client.post('/create-app', { body, ...options });
@@ -527,8 +527,8 @@ export interface AppCreateParams {
   type: 'crm' | 'calendar' | 'knowledge_base' | 'support' | 'communication';
 
   /**
-   * Caller-managed credentials. Providers using the OAuth callback reject
-   * auth_config and must be authorized through connect-app.
+   * Caller-managed credentials or connection settings. Providers using the OAuth
+   * callback reject auth_config and must be authorized through connect-app.
    */
   auth_config?:
     | AppCreateParams.OAuthConfigRequest
@@ -652,8 +652,8 @@ export namespace AppCreateParams {
 
 export interface AppUpdateParams {
   /**
-   * Caller-managed credentials. Providers using the OAuth callback reject
-   * auth_config and must be authorized through connect-app.
+   * Caller-managed credentials or connection settings. Providers using the OAuth
+   * callback reject auth_config and must be authorized through connect-app.
    */
   auth_config?:
     | AppUpdateParams.OAuthConfigRequest
