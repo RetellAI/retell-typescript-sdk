@@ -1,5 +1,11 @@
 # Changelog
 
+## [6.2.29](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.28...v6.2.29) (2026-12-14)
+
+### Highlights
+
+* Add gpt-6.3-astra as an LLM model option.
+
 ## [6.2.28](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.27...v6.2.28) (2026-12-10)
 
 ### Highlights
