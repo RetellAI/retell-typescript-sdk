@@ -2,14 +2,9 @@
 
 ## [6.2.29](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.28...v6.2.29) (2026-12-14)
 
+### Highlights
 
-### Bug Fixes
-
-* **api:** Add a 403 Forbidden response to the createApp operation and the app update operation. ([12853fb](https://github.com/RetellAI/retell-typescript-sdk/commit/12853fb21a685115aeee9065f49ac6415192a94a))
-* **api:** Add gpt-6.3-astra as an allowed model value. ([8994f94](https://github.com/RetellAI/retell-typescript-sdk/commit/8994f949e35a6c98849cc7f2bc405e98b212d3cd))
-* **api:** Add sub_call_id to call cost entries, giving the child call ID for sub-call costs. ([4b39ec7](https://github.com/RetellAI/retell-typescript-sdk/commit/4b39ec7e62c1fc2cdf79b309d8a685ec78edb46c))
-* **api:** Apply data_storage_setting to linked transfer sub-calls in call update requests. ([4b39ec7](https://github.com/RetellAI/retell-typescript-sdk/commit/4b39ec7e62c1fc2cdf79b309d8a685ec78edb46c))
-* **api:** Remove sub_call_id from product cost items in call cost data. ([9e3a01e](https://github.com/RetellAI/retell-typescript-sdk/commit/9e3a01e1fd3ffe07b6cd5adbfd1eb21490b25d35))
+* Add gpt-6.3-astra as an LLM model option.
 
 ## [6.2.28](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.27...v6.2.28) (2026-12-10)
 
