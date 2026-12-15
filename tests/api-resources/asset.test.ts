@@ -26,6 +26,7 @@ describe('resource asset', () => {
   test.skip('create: required and optional params', async () => {
     const response = await client.asset.create({
       file: await toFile(Buffer.from('Example data'), 'README.md'),
+      idempotency_key: 'idempotency_key',
     });
   });
 });
