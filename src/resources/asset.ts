@@ -62,6 +62,13 @@ export interface AssetCreateParams {
    * audio is limited to 210 seconds.
    */
   file: Uploadable;
+
+  /**
+   * Reuse this key when retrying an upload within one hour. The same caller in the
+   * same organization receives the first successful asset, even if the file changes.
+   * Use a new key for each new upload. Omitting the key creates a new asset.
+   */
+  idempotency_key?: string;
 }
 
 export declare namespace Asset {
