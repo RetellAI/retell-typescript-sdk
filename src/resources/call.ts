@@ -431,6 +431,12 @@ export interface PhoneCallResponse {
   end_timestamp?: number;
 
   /**
+   * Whether the initial SIP negotiation selected AMR-WB for this phone call.
+   * Populated after media setup.
+   */
+  hd_voice?: boolean;
+
+  /**
    * URL to the knowledge base retrieved contents of the call. Available after call
    * ends if the call utilizes knowledge base feature. It consists of the respond id
    * and the retrieved contents related to that response. It's already rendered in
@@ -7331,6 +7337,12 @@ export namespace CallListResponse {
      * End timestamp (milliseconds since epoch) of the call. Available after call ends.
      */
     end_timestamp?: number;
+
+    /**
+     * Whether the initial SIP negotiation selected AMR-WB for this phone call.
+     * Populated after media setup.
+     */
+    hd_voice?: boolean;
 
     /**
      * URL to the knowledge base retrieved contents of the call. Available after call
