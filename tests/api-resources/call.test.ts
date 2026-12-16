@@ -250,6 +250,7 @@ describe('resource call', () => {
             call_purpose: 'confirming your appointment for tomorrow',
           },
           contact_memory_config: { enable_read: true, enable_update: true },
+          custom_ambient_sound_asset_id: 'asset_abc123def456',
           custom_stt_config: {
             endpointing_ms: 0,
             provider: 'azure',
@@ -431,6 +432,17 @@ describe('resource call', () => {
         retell_llm: {
           begin_after_user_silence_ms: 2000,
           begin_message: 'Hey I am a virtual assistant calling from Retell Hospital.',
+          general_tools: [
+            {
+              name: 'end_call',
+              type: 'end_call',
+              custom_sip_headers: { foo: 'string' },
+              description: 'End the call with user.',
+              execution_message_description: 'execution_message_description',
+              execution_message_type: 'prompt',
+              speak_during_execution: true,
+            },
+          ],
           kb_config: { filter_score: 0.6, top_k: 3 },
           knowledge_base_ids: ['string'],
           model_config: {
@@ -489,6 +501,7 @@ describe('resource call', () => {
             call_purpose: 'confirming your appointment for tomorrow',
           },
           contact_memory_config: { enable_read: true, enable_update: true },
+          custom_ambient_sound_asset_id: 'asset_abc123def456',
           custom_stt_config: {
             endpointing_ms: 0,
             provider: 'azure',
@@ -670,6 +683,17 @@ describe('resource call', () => {
         retell_llm: {
           begin_after_user_silence_ms: 2000,
           begin_message: 'Hey I am a virtual assistant calling from Retell Hospital.',
+          general_tools: [
+            {
+              name: 'end_call',
+              type: 'end_call',
+              custom_sip_headers: { foo: 'string' },
+              description: 'End the call with user.',
+              execution_message_description: 'execution_message_description',
+              execution_message_type: 'prompt',
+              speak_during_execution: true,
+            },
+          ],
           kb_config: { filter_score: 0.6, top_k: 3 },
           knowledge_base_ids: ['string'],
           model_config: {
@@ -737,6 +761,7 @@ describe('resource call', () => {
             call_purpose: 'confirming your appointment for tomorrow',
           },
           contact_memory_config: { enable_read: true, enable_update: true },
+          custom_ambient_sound_asset_id: 'asset_abc123def456',
           custom_stt_config: {
             endpointing_ms: 0,
             provider: 'azure',
@@ -918,6 +943,17 @@ describe('resource call', () => {
         retell_llm: {
           begin_after_user_silence_ms: 2000,
           begin_message: 'Hey I am a virtual assistant calling from Retell Hospital.',
+          general_tools: [
+            {
+              name: 'end_call',
+              type: 'end_call',
+              custom_sip_headers: { foo: 'string' },
+              description: 'End the call with user.',
+              execution_message_description: 'execution_message_description',
+              execution_message_type: 'prompt',
+              speak_during_execution: true,
+            },
+          ],
           kb_config: { filter_score: 0.6, top_k: 3 },
           knowledge_base_ids: ['string'],
           model_config: {
