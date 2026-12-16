@@ -351,7 +351,8 @@ export interface AgentResponse {
    *   [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)
    * - `call-center`: Call center work noise.
    *   [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)
-   *   Set to `null` to remove ambient sound from this agent.
+   * - `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped
+   *   for the call. Set to `null` to remove ambient sound from this agent.
    */
   ambient_sound?:
     | 'coffee-shop'
@@ -360,6 +361,7 @@ export interface AgentResponse {
     | 'mountain-outdoor'
     | 'static-noise'
     | 'call-center'
+    | 'custom'
     | null;
 
   /**
@@ -427,6 +429,14 @@ export interface AgentResponse {
    * agents without this configuration have both disabled.
    */
   contact_memory_config?: AgentResponse.ContactMemoryConfig;
+
+  /**
+   * Asset ID of the uploaded background audio. Required when `ambient_sound` is
+   * `custom`. Must reference an audio asset owned by the organization, uploaded
+   * through create-asset. Omitted fields preserve the existing selection. Switching
+   * to a preset or setting `ambient_sound` to null clears this reference.
+   */
+  custom_ambient_sound_asset_id?: string | null;
 
   /**
    * Custom STT configuration. Only used when stt_mode is set to custom.
@@ -3022,7 +3032,8 @@ export interface AgentCreateParams {
    *   [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)
    * - `call-center`: Call center work noise.
    *   [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)
-   *   Set to `null` to remove ambient sound from this agent.
+   * - `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped
+   *   for the call. Set to `null` to remove ambient sound from this agent.
    */
   ambient_sound?:
     | 'coffee-shop'
@@ -3031,6 +3042,7 @@ export interface AgentCreateParams {
     | 'mountain-outdoor'
     | 'static-noise'
     | 'call-center'
+    | 'custom'
     | null;
 
   /**
@@ -3088,6 +3100,14 @@ export interface AgentCreateParams {
    * agents without this configuration have both disabled.
    */
   contact_memory_config?: AgentCreateParams.ContactMemoryConfig;
+
+  /**
+   * Asset ID of the uploaded background audio. Required when `ambient_sound` is
+   * `custom`. Must reference an audio asset owned by the organization, uploaded
+   * through create-asset. Omitted fields preserve the existing selection. Switching
+   * to a preset or setting `ambient_sound` to null clears this reference.
+   */
+  custom_ambient_sound_asset_id?: string | null;
 
   /**
    * Custom STT configuration. Only used when stt_mode is set to custom.
@@ -5506,7 +5526,8 @@ export interface AgentUpdateParams {
    *   [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)
    * - `call-center`: Call center work noise.
    *   [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)
-   *   Set to `null` to remove ambient sound from this agent.
+   * - `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped
+   *   for the call. Set to `null` to remove ambient sound from this agent.
    */
   ambient_sound?:
     | 'coffee-shop'
@@ -5515,6 +5536,7 @@ export interface AgentUpdateParams {
     | 'mountain-outdoor'
     | 'static-noise'
     | 'call-center'
+    | 'custom'
     | null;
 
   /**
@@ -5573,6 +5595,15 @@ export interface AgentUpdateParams {
    * cleared. Existing agents without this configuration have both disabled.
    */
   contact_memory_config?: AgentUpdateParams.ContactMemoryConfig;
+
+  /**
+   * Body param: Asset ID of the uploaded background audio. Required when
+   * `ambient_sound` is `custom`. Must reference an audio asset owned by the
+   * organization, uploaded through create-asset. Omitted fields preserve the
+   * existing selection. Switching to a preset or setting `ambient_sound` to null
+   * clears this reference.
+   */
+  custom_ambient_sound_asset_id?: string | null;
 
   /**
    * Body param: Custom STT configuration. Only used when stt_mode is set to custom.
