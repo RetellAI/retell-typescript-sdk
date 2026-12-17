@@ -50,7 +50,7 @@ export interface VoiceResponse {
   /**
    * Gender of voice.
    */
-  gender: 'male' | 'female';
+  gender: 'male' | 'female' | 'neutral';
 
   /**
    * Indicates the provider of voice. `xai` voices can only be used with the
@@ -160,6 +160,11 @@ export interface VoiceCloneParams {
    * Voice provider to use for cloning.
    */
   voice_provider: 'elevenlabs' | 'cartesia' | 'minimax' | 'fish_audio' | 'platform' | 'inworld';
+
+  /**
+   * Gender of voice.
+   */
+  gender?: 'male' | 'female' | 'neutral';
 }
 
 export interface VoiceSearchParams {
