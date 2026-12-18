@@ -54,7 +54,8 @@ export interface VoiceResponse {
 
   /**
    * Indicates the provider of voice. `xai` voices can only be used with the
-   * `grok-voice-3.0` speech-to-speech model.
+   * `grok-voice-3.0` speech-to-speech model. `openai` custom voices can only be used
+   * with GPT Live models.
    */
   provider: 'elevenlabs' | 'openai' | 'cartesia' | 'minimax' | 'fish_audio' | 'inworld' | 'platform' | 'xai';
 
@@ -146,8 +147,9 @@ export interface VoiceAddResourceParams {
 
 export interface VoiceCloneParams {
   /**
-   * Audio files to use for voice cloning. Up to 25 files allowed. For Cartesia and
-   * MiniMax, only 1 file is supported. For Inworld, up to 3 files are supported.
+   * Audio files to use for voice cloning. Up to 25 files allowed. For Cartesia,
+   * MiniMax, OpenAI and xAI, only 1 file is supported. For Inworld, up to 3 files
+   * are supported.
    */
   files: Array<Uploadable>;
 
@@ -157,12 +159,30 @@ export interface VoiceCloneParams {
   voice_name: string;
 
   /**
-   * Voice provider to use for cloning.
+   * Voice provider to use for cloning. `openai` and `xai` are available to
+   * Enterprise customers; other customers can contact support to enable them. An
+   * `openai` clone works only with GPT Live models, and an `xai` clone only with
+   * Grok speech-to-speech models.
    */
-  voice_provider: 'elevenlabs' | 'cartesia' | 'minimax' | 'fish_audio' | 'platform' | 'inworld';
+  voice_provider:
+    | 'elevenlabs'
+    | 'cartesia'
+    | 'minimax'
+    | 'fish_audio'
+    | 'platform'
+    | 'inworld'
+    | 'openai'
+    | 'xai';
 
   /**
-   * Gender of voice.
+   * Required for OpenAI. A recording of the same speaker reading, word for word, "I
+   * am the owner of this voice and I consent to OpenAI using this voice to create a
+   * synthetic voice model."
+   */
+  consent_recording?: Uploadable;
+
+  /**
+   * Gender of voice. Required for `openai` and `xai`.
    */
   gender?: 'male' | 'female' | 'neutral';
 }

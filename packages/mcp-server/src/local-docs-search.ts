@@ -81,14 +81,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst phoneCallResponse = await client.call.createPhoneCall({\n  from_number: '+14157774444',\n  to_number: '+12137774445',\n});\n\nconsole.log(phoneCallResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/create-phone-call \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --retry 0 \\\n    --max-time 120 \\\n    -d \'{\n          "from_number": "+14157774444",\n          "to_number": "+12137774445",\n          "custom_sip_headers": {\n            "X-Custom-Header": "Custom Value"\n          },\n          "honor_internal_dnc": true,\n          "ignore_e164_validation": true,\n          "override_agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "retell_llm_dynamic_variables": {\n            "customer_name": "John Doe"\n          }\n        }\'',
+      },
       python: {
         method: 'call.create_phone_call',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nphone_call_response = client.call.create_phone_call(\n    from_number="+14157774444",\n    to_number="+12137774445",\n)\nprint(phone_call_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/create-phone-call \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --retry 0 \\\n    --max-time 120 \\\n    -d \'{\n          "from_number": "+14157774444",\n          "to_number": "+12137774445",\n          "custom_sip_headers": {\n            "X-Custom-Header": "Custom Value"\n          },\n          "honor_internal_dnc": true,\n          "ignore_e164_validation": true,\n          "override_agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "retell_llm_dynamic_variables": {\n            "customer_name": "John Doe"\n          }\n        }\'',
       },
     },
   },
@@ -120,14 +120,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst phoneCallResponse = await client.call.registerPhoneCall({\n  agent_id: 'oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD',\n});\n\nconsole.log(phoneCallResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/register-phone-call \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "direction": "inbound",\n          "from_number": "+14157774444",\n          "retell_llm_dynamic_variables": {\n            "customer_name": "John Doe"\n          },\n          "to_number": "+12137774445"\n        }\'',
+      },
       python: {
         method: 'call.register_phone_call',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nphone_call_response = client.call.register_phone_call(\n    agent_id="oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n)\nprint(phone_call_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/register-phone-call \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "direction": "inbound",\n          "from_number": "+14157774444",\n          "retell_llm_dynamic_variables": {\n            "customer_name": "John Doe"\n          },\n          "to_number": "+12137774445"\n        }\'',
       },
     },
   },
@@ -158,14 +158,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst createWebCallResponse = await client.call.createWebCall({\n  agent_id: 'oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD',\n});\n\nconsole.log(createWebCallResponse.call_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v3/create-web-call \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "current_node_id": "collect_info",\n          "current_state": "information_collection",\n          "retell_llm_dynamic_variables": {\n            "customer_name": "John Doe"\n          }\n        }\'',
+      },
       python: {
         method: 'call.create_web_call',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncreate_web_call_response = client.call.create_web_call(\n    agent_id="oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n)\nprint(create_web_call_response.call_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v3/create-web-call \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "current_node_id": "collect_info",\n          "current_state": "information_collection",\n          "retell_llm_dynamic_variables": {\n            "customer_name": "John Doe"\n          }\n        }\'',
       },
     },
   },
@@ -187,14 +187,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst callResponse = await client.call.retrieve('119c3f8e47135a29e65947eeb34cf12d');\n\nconsole.log(callResponse);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/get-call/$CALL_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'call.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncall_response = client.call.retrieve(\n    "119c3f8e47135a29e65947eeb34cf12d",\n)\nprint(call_response)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/get-call/$CALL_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -223,14 +223,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst calls = await client.call.list();\n\nconsole.log(calls.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v3/list-calls \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --max-time 300',
+      },
       python: {
         method: 'call.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncalls = client.call.list()\nprint(calls.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v3/list-calls \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --max-time 300',
       },
     },
   },
@@ -252,14 +252,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst callResponse = await client.call.rerunAnalysis('call_119c3f8e47135a29e65947eeb34cf12d');\n\nconsole.log(callResponse);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/rerun-call-analysis/$CALL_ID \\\n    -X PUT \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'call.rerun_analysis',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncall_response = client.call.rerun_analysis(\n    "call_119c3f8e47135a29e65947eeb34cf12d",\n)\nprint(call_response)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/rerun-call-analysis/$CALL_ID \\\n    -X PUT \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -286,14 +286,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst callResponse = await client.call.update('call_a4441234567890777c4a4a123e6', {\n  data_storage_setting: 'everything_except_pii',\n  metadata: { customer_id: 'cust_123', notes: 'Follow-up required' },\n});\n\nconsole.log(callResponse);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/update-call/$CALL_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "custom_attributes": {\n            "custom_attribute_1": "value1",\n            "custom_attribute_2": "value2"\n          },\n          "data_storage_setting": "everything_except_pii",\n          "metadata": {\n            "customer_id": "cust_123",\n            "notes": "Follow-up required"\n          }\n        }\'',
+      },
       python: {
         method: 'call.update',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncall_response = client.call.update(\n    call_id="call_a4441234567890777c4a4a123e6",\n    data_storage_setting="everything_except_pii",\n    metadata={\n        "customer_id": "cust_123",\n        "notes": "Follow-up required",\n    },\n)\nprint(call_response)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/update-call/$CALL_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "custom_attributes": {\n            "custom_attribute_1": "value1",\n            "custom_attribute_2": "value2"\n          },\n          "data_storage_setting": "everything_except_pii",\n          "metadata": {\n            "customer_id": "cust_123",\n            "notes": "Follow-up required"\n          }\n        }\'',
       },
     },
   },
@@ -320,14 +320,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.call.updateLive('call_a4441234567890777c4a4a123e6', {\n  call_control: {\n    additional_context: 'Customer just opened a support ticket about billing.',\n    trigger_response: true,\n  },\n  fields_to_override: { override_dynamic_variables: { additional_discount: '15%' } },\n});\n\nconsole.log(response.success);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/update-live-call/$CALL_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "call_control": {\n            "additional_context": "Customer just opened a support ticket about billing.",\n            "trigger_response": true\n          },\n          "fields_to_override": {\n            "override_dynamic_variables": {\n              "additional_discount": "15%"\n            }\n          }\n        }\'',
+      },
       python: {
         method: 'call.update_live',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.call.update_live(\n    call_id="call_a4441234567890777c4a4a123e6",\n    call_control={\n        "additional_context": "Customer just opened a support ticket about billing.",\n        "trigger_response": True,\n    },\n    fields_to_override={\n        "override_dynamic_variables": {\n            "additional_discount": "15%"\n        }\n    },\n)\nprint(response.success)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/update-live-call/$CALL_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "call_control": {\n            "additional_context": "Customer just opened a support ticket about billing.",\n            "trigger_response": true\n          },\n          "fields_to_override": {\n            "override_dynamic_variables": {\n              "additional_discount": "15%"\n            }\n          }\n        }\'',
       },
     },
   },
@@ -348,14 +348,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.call.stop('call_a4441234567890777c4a4a123e6');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/stop-call/$CALL_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'call.stop',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.call.stop(\n    "call_a4441234567890777c4a4a123e6",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/stop-call/$CALL_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -377,14 +377,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.call.delete('119c3f8e47135a29e65947eeb34cf12d');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/delete-call/$CALL_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'call.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.call.delete(\n    "119c3f8e47135a29e65947eeb34cf12d",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/delete-call/$CALL_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -408,14 +408,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.call.listenLive('119c3f8e47135a29e65947eeb34cf12d');\n\nconsole.log(response.participant_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/listen-live-call/$CALL_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'call.listen_live',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.call.listen_live(\n    "119c3f8e47135a29e65947eeb34cf12d",\n)\nprint(response.participant_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/listen-live-call/$CALL_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -438,14 +438,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.call.takeOverLive('119c3f8e47135a29e65947eeb34cf12d', {\n  participant_id: 'listener_a1b2c3d4e5f6g7h8i9j0',\n});\n\nconsole.log(response.success);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/take-over-live-call/$CALL_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "participant_id": "listener_a1b2c3d4e5f6g7h8i9j0"\n        }\'',
+      },
       python: {
         method: 'call.take_over_live',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.call.take_over_live(\n    call_id="119c3f8e47135a29e65947eeb34cf12d",\n    participant_id="listener_a1b2c3d4e5f6g7h8i9j0",\n)\nprint(response.success)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/take-over-live-call/$CALL_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "participant_id": "listener_a1b2c3d4e5f6g7h8i9j0"\n        }\'',
       },
     },
   },
@@ -474,14 +474,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst chatResponse = await client.chat.create({ agent_id: 'oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD' });\n\nconsole.log(chatResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-chat \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "retell_llm_dynamic_variables": {\n            "customer_name": "John Doe"\n          }\n        }\'',
+      },
       python: {
         method: 'chat.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nchat_response = client.chat.create(\n    agent_id="oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n)\nprint(chat_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-chat \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "retell_llm_dynamic_variables": {\n            "customer_name": "John Doe"\n          }\n        }\'',
       },
     },
   },
@@ -513,14 +513,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst chatResponse = await client.chat.createSMSChat({\n  from_number: '+12137771234',\n  to_number: '+14155551234',\n});\n\nconsole.log(chatResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-sms-chat \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --retry 0 \\\n    -d \'{\n          "from_number": "+12137771234",\n          "to_number": "+14155551234",\n          "honor_internal_dnc": true,\n          "override_agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "retell_llm_dynamic_variables": {\n            "customer_name": "John Doe"\n          }\n        }\'',
+      },
       python: {
         method: 'chat.create_sms_chat',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nchat_response = client.chat.create_sms_chat(\n    from_number="+12137771234",\n    to_number="+14155551234",\n)\nprint(chat_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-sms-chat \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --retry 0 \\\n    -d \'{\n          "from_number": "+12137771234",\n          "to_number": "+14155551234",\n          "honor_internal_dnc": true,\n          "override_agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "retell_llm_dynamic_variables": {\n            "customer_name": "John Doe"\n          }\n        }\'',
       },
     },
   },
@@ -541,14 +541,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.chat.end('16b980523634a6dc504898cda492e939');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/end-chat/$CHAT_ID \\\n    -X PATCH \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'chat.end',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.chat.end(\n    "16b980523634a6dc504898cda492e939",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/end-chat/$CHAT_ID \\\n    -X PATCH \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -571,14 +571,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst chatResponse = await client.chat.retrieve('16b980523634a6dc504898cda492e939');\n\nconsole.log(chatResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-chat/$CHAT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'chat.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nchat_response = client.chat.retrieve(\n    "16b980523634a6dc504898cda492e939",\n)\nprint(chat_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-chat/$CHAT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -602,14 +602,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.chat.createChatCompletion({\n  chat_id: 'oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD',\n  content: 'hi how are you doing?',\n});\n\nconsole.log(response.messages);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-chat-completion \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --max-time 300 \\\n    -d \'{\n          "chat_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "content": "hi how are you doing?"\n        }\'',
+      },
       python: {
         method: 'chat.create_chat_completion',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.chat.create_chat_completion(\n    chat_id="oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n    content="hi how are you doing?",\n)\nprint(response.messages)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-chat-completion \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --max-time 300 \\\n    -d \'{\n          "chat_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n          "content": "hi how are you doing?"\n        }\'',
       },
     },
   },
@@ -639,14 +639,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst chats = await client.chat.list();\n\nconsole.log(chats.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v3/list-chats \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --max-time 300',
+      },
       python: {
         method: 'chat.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nchats = client.chat.list()\nprint(chats.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v3/list-chats \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --max-time 300',
       },
     },
   },
@@ -669,14 +669,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst chatResponse = await client.chat.rerunAnalysis('chat_16b980523634a6dc504898cda492e939');\n\nconsole.log(chatResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/rerun-chat-analysis/$CHAT_ID \\\n    -X PUT \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'chat.rerun_analysis',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nchat_response = client.chat.rerun_analysis(\n    "chat_16b980523634a6dc504898cda492e939",\n)\nprint(chat_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/rerun-chat-analysis/$CHAT_ID \\\n    -X PUT \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -705,14 +705,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst chatResponse = await client.chat.update('chat_98c1a2157aa0559144d67bb0729', {\n  data_storage_setting: 'everything',\n  metadata: { customer_id: 'cust_123', notes: 'Follow-up required' },\n  override_dynamic_variables: { additional_discount: '15%' },\n});\n\nconsole.log(chatResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/update-chat/$CHAT_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "custom_attributes": {\n            "custom_attribute_1": "value1",\n            "custom_attribute_2": "value2"\n          },\n          "data_storage_setting": "everything",\n          "metadata": {\n            "customer_id": "cust_123",\n            "notes": "Follow-up required"\n          },\n          "override_dynamic_variables": {\n            "additional_discount": "15%"\n          }\n        }\'',
+      },
       python: {
         method: 'chat.update',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nchat_response = client.chat.update(\n    chat_id="chat_98c1a2157aa0559144d67bb0729",\n    data_storage_setting="everything",\n    metadata={\n        "customer_id": "cust_123",\n        "notes": "Follow-up required",\n    },\n    override_dynamic_variables={\n        "additional_discount": "15%"\n    },\n)\nprint(chat_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/update-chat/$CHAT_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "custom_attributes": {\n            "custom_attribute_1": "value1",\n            "custom_attribute_2": "value2"\n          },\n          "data_storage_setting": "everything",\n          "metadata": {\n            "customer_id": "cust_123",\n            "notes": "Follow-up required"\n          },\n          "override_dynamic_variables": {\n            "additional_discount": "15%"\n          }\n        }\'',
       },
     },
   },
@@ -734,14 +734,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.chat.delete('16b980523634a6dc504898cda492e939');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-chat/$CHAT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'chat.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.chat.delete(\n    "16b980523634a6dc504898cda492e939",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-chat/$CHAT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -765,14 +765,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.chat.recordMessage('chat_id', {\n  idempotency_key: 'x',\n  message: 'x',\n  role: 'user',\n});\n\nconsole.log(response.message_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/record-chat-message/$CHAT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "idempotency_key": "x",\n          "message": "x",\n          "role": "user"\n        }\'',
+      },
       python: {
         method: 'chat.record_message',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.chat.record_message(\n    chat_id="chat_id",\n    idempotency_key="x",\n    message="x",\n    role="user",\n)\nprint(response.message_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/record-chat-message/$CHAT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "idempotency_key": "x",\n          "message": "x",\n          "role": "user"\n        }\'',
       },
     },
   },
@@ -810,14 +810,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst phoneNumberResponse = await client.phoneNumber.create();\n\nconsole.log(phoneNumberResponse.custom_sms_enabled);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-phone-number \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "allowed_inbound_country_list": [\n            "US",\n            "CA",\n            "GB"\n          ],\n          "allowed_outbound_country_list": [\n            "US",\n            "CA"\n          ],\n          "area_code": 415,\n          "country_code": "US",\n          "fallback_number": "+14155551234",\n          "inbound_webhook_url": "https://example.com/inbound-webhook",\n          "nickname": "Frontdesk Number",\n          "number_provider": "twilio",\n          "phone_number": "+14157774444",\n          "transport": "TCP"\n        }\'',
+      },
       python: {
         method: 'phone_number.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nphone_number_response = client.phone_number.create()\nprint(phone_number_response.custom_sms_enabled)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-phone-number \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "allowed_inbound_country_list": [\n            "US",\n            "CA",\n            "GB"\n          ],\n          "allowed_outbound_country_list": [\n            "US",\n            "CA"\n          ],\n          "area_code": 415,\n          "country_code": "US",\n          "fallback_number": "+14155551234",\n          "inbound_webhook_url": "https://example.com/inbound-webhook",\n          "nickname": "Frontdesk Number",\n          "number_provider": "twilio",\n          "phone_number": "+14157774444",\n          "transport": "TCP"\n        }\'',
       },
     },
   },
@@ -855,14 +855,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst phoneNumberResponse = await client.phoneNumber.import({\n  phone_number: '+14157774444',\n  termination_uri: 'someuri.pstn.twilio.com',\n});\n\nconsole.log(phoneNumberResponse.custom_sms_enabled);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/import-phone-number \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "phone_number": "+14157774444",\n          "termination_uri": "someuri.pstn.twilio.com",\n          "allowed_inbound_country_list": [\n            "US",\n            "CA",\n            "GB"\n          ],\n          "allowed_outbound_country_list": [\n            "US",\n            "CA"\n          ],\n          "codecs": [\n            "PCMU",\n            "PCMA",\n            "G.722"\n          ],\n          "ignore_e164_validation": true,\n          "inbound_webhook_url": "https://example.com/inbound-webhook",\n          "nickname": "Frontdesk Number",\n          "sip_trunk_auth_password": "123456",\n          "sip_trunk_auth_username": "username",\n          "transport": "TCP"\n        }\'',
+      },
       python: {
         method: 'phone_number.import_',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nphone_number_response = client.phone_number.import_(\n    phone_number="+14157774444",\n    termination_uri="someuri.pstn.twilio.com",\n)\nprint(phone_number_response.custom_sms_enabled)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/import-phone-number \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "phone_number": "+14157774444",\n          "termination_uri": "someuri.pstn.twilio.com",\n          "allowed_inbound_country_list": [\n            "US",\n            "CA",\n            "GB"\n          ],\n          "allowed_outbound_country_list": [\n            "US",\n            "CA"\n          ],\n          "codecs": [\n            "PCMU",\n            "PCMA",\n            "G.722"\n          ],\n          "ignore_e164_validation": true,\n          "inbound_webhook_url": "https://example.com/inbound-webhook",\n          "nickname": "Frontdesk Number",\n          "sip_trunk_auth_password": "123456",\n          "sip_trunk_auth_username": "username",\n          "transport": "TCP"\n        }\'',
       },
     },
   },
@@ -885,14 +885,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst phoneNumberResponse = await client.phoneNumber.retrieve('+14157774444');\n\nconsole.log(phoneNumberResponse.custom_sms_enabled);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-phone-number/$PHONE_NUMBER \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'phone_number.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nphone_number_response = client.phone_number.retrieve(\n    "+14157774444",\n)\nprint(phone_number_response.custom_sms_enabled)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-phone-number/$PHONE_NUMBER \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -915,14 +915,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst phoneNumbers = await client.phoneNumber.list();\n\nconsole.log(phoneNumbers.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/list-phone-numbers \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'phone_number.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nphone_numbers = client.phone_number.list()\nprint(phone_numbers.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/list-phone-numbers \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -964,14 +964,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst phoneNumberResponse = await client.phoneNumber.update('+14157774444', {\n  inbound_agents: [\n    {\n      agent_id: 'oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD',\n      agent_version: 1,\n      weight: 1,\n    },\n  ],\n  nickname: 'Frontdesk Number',\n  outbound_agents: [\n    {\n      agent_id: 'oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD',\n      agent_version: 1,\n      weight: 1,\n    },\n  ],\n});\n\nconsole.log(phoneNumberResponse.custom_sms_enabled);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/update-phone-number/$PHONE_NUMBER \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "allowed_inbound_country_list": [\n            "US",\n            "CA",\n            "GB"\n          ],\n          "allowed_outbound_country_list": [\n            "US",\n            "CA"\n          ],\n          "auth_password": "123456",\n          "auth_username": "username",\n          "codecs": [\n            "PCMU",\n            "PCMA",\n            "G.722"\n          ],\n          "fallback_number": "+14155551234",\n          "inbound_agents": [\n            {\n              "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n              "weight": 1,\n              "agent_version": 1\n            }\n          ],\n          "inbound_fallback_enabled": true,\n          "inbound_sms_webhook_url": "https://example.com/inbound-sms-webhook",\n          "inbound_webhook_url": "https://example.com/inbound-webhook",\n          "nickname": "Frontdesk Number",\n          "outbound_agents": [\n            {\n              "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n              "weight": 1,\n              "agent_version": 1\n            }\n          ],\n          "termination_uri": "someuri.pstn.twilio.com",\n          "transport": "TCP"\n        }\'',
+      },
       python: {
         method: 'phone_number.update',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nphone_number_response = client.phone_number.update(\n    phone_number="+14157774444",\n    inbound_agents=[{\n        "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n        "agent_version": 1,\n        "weight": 1,\n    }],\n    nickname="Frontdesk Number",\n    outbound_agents=[{\n        "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n        "agent_version": 1,\n        "weight": 1,\n    }],\n)\nprint(phone_number_response.custom_sms_enabled)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/update-phone-number/$PHONE_NUMBER \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "allowed_inbound_country_list": [\n            "US",\n            "CA",\n            "GB"\n          ],\n          "allowed_outbound_country_list": [\n            "US",\n            "CA"\n          ],\n          "auth_password": "123456",\n          "auth_username": "username",\n          "codecs": [\n            "PCMU",\n            "PCMA",\n            "G.722"\n          ],\n          "fallback_number": "+14155551234",\n          "inbound_agents": [\n            {\n              "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n              "weight": 1,\n              "agent_version": 1\n            }\n          ],\n          "inbound_fallback_enabled": true,\n          "inbound_sms_webhook_url": "https://example.com/inbound-sms-webhook",\n          "inbound_webhook_url": "https://example.com/inbound-webhook",\n          "nickname": "Frontdesk Number",\n          "outbound_agents": [\n            {\n              "agent_id": "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n              "weight": 1,\n              "agent_version": 1\n            }\n          ],\n          "termination_uri": "someuri.pstn.twilio.com",\n          "transport": "TCP"\n        }\'',
       },
     },
   },
@@ -993,14 +993,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.phoneNumber.delete('+14157774444');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-phone-number/$PHONE_NUMBER \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'phone_number.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.phone_number.delete(\n    "+14157774444",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-phone-number/$PHONE_NUMBER \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1028,14 +1028,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.phoneNumber.search();\n\nconsole.log(response.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/list-phone-numbers \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'phone_number.search',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.phone_number.search()\nprint(response.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/list-phone-numbers \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1114,21 +1114,21 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     ],
     response: 'object',
     markdown:
-      "## create\n\n`client.agent.create(response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }, voice_id: string, agent_name?: string, allow_dtmf_interruption?: boolean, allow_user_dtmf?: boolean, ambient_sound?: string, ambient_sound_volume?: number, backchannel_frequency?: number, backchannel_words?: string[], begin_message_delay_ms?: number, boosted_keywords?: string[], call_screening_option?: { agent_identity: string; call_purpose: string; }, contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }, custom_ambient_sound_asset_id?: string, custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }, data_storage_retention_days?: number, data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only', denoising_enhancement_level?: number, denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation', enable_backchannel?: boolean, enable_colloquial_model?: boolean, enable_dnc_detection?: boolean, enable_dynamic_responsiveness?: boolean, enable_dynamic_voice_speed?: boolean, enable_expressive_mode?: boolean, end_call_after_silence_ms?: number, expressive_emotion_tags?: string[], expressive_mode_prompt?: string, fallback_voice_ids?: string[], guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }, handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }, interruption_sensitivity?: number, is_transfer_agent?: boolean, ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }, language?: string | string[], max_call_duration_ms?: number, opt_in_signed_url?: boolean, pii_config?: { categories: string[]; mode: 'post_call'; }, post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[], post_call_analysis_model?: string, post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[], pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[], pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[], reminder_max_count?: number, reminder_trigger_ms?: number, responsiveness?: number, ring_duration_ms?: number, signed_url_expiration_ms?: number, stt_mode?: 'fast' | 'accurate' | 'custom', timezone?: string, user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }, version_description?: string, version_title?: string, vocab_specialization?: 'general' | 'medical', voice_model?: string, voice_speed?: number, voice_temperature?: number, voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }, volume?: number, webhook_events?: string[], webhook_timeout_ms?: number, webhook_url?: string): { agent_id: string; last_modification_timestamp: number; response_engine: object | object | object; version: number; voice_id: string; agent_name?: string; allow_dtmf_interruption?: boolean; allow_user_dtmf?: boolean; ambient_sound?: string; ambient_sound_volume?: number; assigned_tags?: string[]; backchannel_frequency?: number; backchannel_words?: string[]; base_version?: number; begin_message_delay_ms?: number; boosted_keywords?: string[]; call_screening_option?: object; contact_memory_config?: object; custom_ambient_sound_asset_id?: string; custom_stt_config?: object; data_storage_retention_days?: number; data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'; denoising_enhancement_level?: number; denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'; enable_backchannel?: boolean; enable_colloquial_model?: boolean; enable_dnc_detection?: boolean; enable_dynamic_responsiveness?: boolean; enable_dynamic_voice_speed?: boolean; enable_expressive_mode?: boolean; end_call_after_silence_ms?: number; expressive_emotion_tags?: string[]; expressive_mode_prompt?: string; fallback_voice_ids?: string[]; guardrail_config?: object; handbook_config?: object; interruption_sensitivity?: number; is_published?: boolean; is_transfer_agent?: boolean; ivr_option?: object; language?: string | string[]; max_call_duration_ms?: number; opt_in_signed_url?: boolean; pii_config?: object; post_call_analysis_data?: object | object | object | object | object[]; post_call_analysis_model?: string; post_session_tools?: object | object | object | object[]; pre_session_tools?: object | object | object[]; pronunciation_dictionary?: object[]; reminder_max_count?: number; reminder_trigger_ms?: number; responsiveness?: number; ring_duration_ms?: number; signed_url_expiration_ms?: number; stt_mode?: 'fast' | 'accurate' | 'custom'; timezone?: string; user_dtmf_options?: object; version_description?: string; version_title?: string; vocab_specialization?: 'general' | 'medical'; voice_model?: string; voice_speed?: number; voice_temperature?: number; voicemail_option?: object; volume?: number; webhook_events?: string[]; webhook_timeout_ms?: number; webhook_url?: string; }`\n\n**post** `/create-agent`\n\nCreate a voice agent, for phone and web calls; for chat or SMS use create-chat-agent. Create its response engine first, usually a Retell LLM (create-retell-llm) or conversation flow (create-conversation-flow), and pass its id in `response_engine`. The prompt and the tools used during the conversation live on the response engine; the voice (`voice_id`) and call settings live on the agent.\n\n### Parameters\n\n- `response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }`\n  The Response Engine to attach to the agent. It is used to generate responses for the agent. You need to create a Response Engine first before attaching it to an agent.\n\n- `voice_id: string`\n  Unique voice id used for the agent. Use a `voice_id` from list-voices, or one returned by clone-voice or add-community-voice.\n\n- `agent_name?: string`\n  The name of the agent. Only used for your own reference.\n\n- `allow_dtmf_interruption?: boolean`\n  If set to true, DTMF input will interrupt the agent even when interruption_sensitivity is 0. Can be overridden per conversation or subagent node. Default to false.\n\n- `allow_user_dtmf?: boolean`\n  If set to true, DTMF input will be accepted and processed. If false, any DTMF input will be ignored. Default to true.\n\n- `ambient_sound?: string`\n  If set, will add ambient environment sound to the call to make experience more realistic. Currently supports the following options:\n\n- `coffee-shop`: Coffee shop ambience with people chatting in background. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/coffee-shop.wav)\n- `convention-hall`: Convention hall ambience, with some echo and people chatting in background. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/convention-hall.wav)\n- `summer-outdoor`: Summer outdoor ambience with cicada chirping. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/summer-outdoor.wav)\n- `mountain-outdoor`: Mountain outdoor ambience with birds singing. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/mountain-outdoor.wav)\n- `static-noise`: Constant static noise. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)\n- `call-center`: Call center work noise. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)\n- `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped for the call.\nSet to `null` to remove ambient sound from this agent.\n\n- `ambient_sound_volume?: number`\n  If set, will control the volume of the ambient sound. Value ranging from [0,2]. Lower value means quieter ambient sound, while higher value means louder ambient sound. If unset, default value 1 will apply.\n\n- `backchannel_frequency?: number`\n  Only applicable when enable_backchannel is true. Controls how often the agent would backchannel when a backchannel is possible. Value ranging from [0,1]. Lower value means less frequent backchannel, while higher value means more frequent backchannel. If unset, default value 0.8 will apply.\n\n- `backchannel_words?: string[]`\n  Only applicable when enable_backchannel is true. A list of words that the agent would use as backchannel. If not set, default backchannel words will apply. Check out [backchannel default words](/agent/interaction-configuration#backchannel) for more details. Note that certain voices do not work too well with certain words, so it's recommended to experiment before adding any words.\n\n- `begin_message_delay_ms?: number`\n  If set, will delay the first message by the specified amount of milliseconds, so that it gives user more time to prepare to take the call. Valid range is [0, 5000]. If not set or set to 0, agent will speak immediately. Only applicable when agent speaks first.\n\n- `boosted_keywords?: string[]`\n  Provide a customized list of keywords to bias the transcriber model, so that these words are more likely to get transcribed. Commonly used for names, brands, street, etc. Entries may reference dynamic variables with `{{variable}}` syntax.\n\n- `call_screening_option?: { agent_identity: string; call_purpose: string; }`\n  If this option is set, the agent prompt will include call screen handling instructions for identity and call purpose questions. Set this to null to disable call screen prompt instructions.\n  - `agent_identity: string`\n    Identity the agent should provide when a call screen asks who is calling. Dynamic variables are supported.\n  - `call_purpose: string`\n    Purpose the agent should provide when a call screen asks why it is calling. Dynamic variables are supported.\n\n- `contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }`\n  Contact memory settings for phone calls and SMS chats. Creating an agent defaults enable_update to false and enable_read to true. Updates only change the supplied flags; omitted flags stay unchanged and an empty object has no effect. Set a flag to false to disable it. The configuration cannot be cleared. Existing agents without this configuration have both disabled.\n  - `enable_read?: boolean`\n    Automatically add saved contact memory to the agent prompt. Skippable nodes can use answers from the current conversation even when this setting is disabled. Contact dynamic variables, including contact_memory, remain available regardless of this setting.\n  - `enable_update?: boolean`\n    Rewrite the contact memory after each conversation. Cannot be enabled for payment agents. Requires storing conversation data. Chat agents must also have end_chat_after_silence_ms set.\n\n- `custom_ambient_sound_asset_id?: string`\n  Asset ID of the uploaded background audio. Required when `ambient_sound` is `custom`. Must reference an audio asset owned by the organization, uploaded through create-asset. Omitted fields preserve the existing selection. Switching to a preset or setting `ambient_sound` to null clears this reference.\n\n- `custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }`\n  Custom STT configuration. Only used when stt_mode is set to custom.\n  - `endpointing_ms: number`\n    Endpointing timeout in milliseconds. Minimum is 100 for Azure, 10 for Deepgram, 500 for Soniox, 100 for AssemblyAI, 100 for Muse. For AssemblyAI, this sets min_turn_silence (100-3000 ms). max_turn_silence adds half of this value, rounded to the nearest millisecond and bounded to 500-1000 ms, with a total cap of 3000 ms. Muse detects turn ends itself and ignores this value.\n  - `provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'`\n    ASR provider name.\n  - `model?: string`\n    STT model to pin for the custom provider. Deepgram offers nova-3 (Nova 3); vocab_specialization medical still selects Deepgram's medical model for English. Soniox offers stt-rt-v6 (Soniox v6) and stt-rt-v5 (Soniox v5). AssemblyAI offers universal-3-6-pro (Universal 3.6 Pro) and assemblyai-stt-3-7-realtime-agent (AssemblyAI 3.7 Agent). Azure offers azure-speech (Azure AI Speech). Omit to use the provider's default model.\n\n- `data_storage_retention_days?: number`\n  Number of days to retain call/chat data before automatic deletion. Must be between 1 and 730 days. If not set, data is retained forever (no automatic deletion).\n\n- `data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'`\n  Granular setting to manage how Retell stores sensitive data (transcripts, recordings, logs, etc.).\nThis replaces the deprecated `opt_out_sensitive_data_storage` field.\n- `everything`: Store all data including transcripts, recordings, and logs.\n- `everything_except_pii`: Store data without PII when PII is detected.\n- `basic_attributes_only`: Store only basic attributes; no transcripts/recordings/logs.\nIf not set, default value of \"everything\" will apply.\n\n- `denoising_enhancement_level?: number`\n  Controls the enhancement level for background voice cancellation. Set to 0 to bypass background voice cancellation without BVC charges. Value ranging from [0,1]. Only applicable when denoising_mode is noise-and-background-speech-cancellation. Defaults to 0.8 if no value is configured. Set to null to clear the configured value. Omitting this field preserves the existing value.\n\n- `denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'`\n  If set, determines what denoising mode to use. Use \"no-denoise\" to bypass all audio denoising. Default to noise-cancellation.\n\n- `enable_backchannel?: boolean`\n  Controls whether the agent would backchannel (agent interjects the speaker with phrases like \"yeah\", \"uh-huh\" to signify interest and engagement). Backchannel when enabled tends to show up more in longer user utterances. If not set, agent will not backchannel.\n\n- `enable_colloquial_model?: boolean`\n  Whether to rewrite generated responses with the separately billed colloquial model. This setting is independent of handbook selection and is not supported for speech-to-speech response engines. Defaults to false.\n\n- `enable_dnc_detection?: boolean`\n  If set to true, the agent recognizes requests to stop calling or contacting the user, confirms once, and on a clear yes ends the call with disconnection reason user_requested_dnc and sets do_not_call to true on the contact for the user's phone number. If unset, default value false will apply.\n\n- `enable_dynamic_responsiveness?: boolean`\n  If set to true, the agent will dynamically adjust how quickly it responds based on the user's speech rate and past turn-taking behavior in the call. If unset, default value false will apply.\n\n- `enable_dynamic_voice_speed?: boolean`\n  If set to true, will enable dynamic voice speed adjustment based on the user's speech rate and conversation context. If unset, default value false will apply.\n\n- `enable_expressive_mode?: boolean`\n  Master toggle for expressive mode. When true, the agent may add expressive voice tags to the audio it generates. Only applicable for platform voices. If unset, defaults to false.\n\n- `end_call_after_silence_ms?: number`\n  If users stay silent for a period after agent speech, end the call. The minimum value allowed is 10,000 ms (10 s). By default, this is set to 600000 (10 min).\n\n- `expressive_emotion_tags?: string[]`\n  The expressive voice tags Retell pre-teaches the model to use when enable_expressive_mode is true. Custom tags defined in the system prompt are still allowed. If empty, the agent follows general expressive guidance without a fixed tag set.\n\n- `expressive_mode_prompt?: string`\n  Custom expressive voice guidance to use instead of the default Retell expressive prompt when enable_expressive_mode is true. If omitted or blank, the default expressive prompt will be used.\n\n- `fallback_voice_ids?: string[]`\n  When TTS provider for the selected voice is experiencing outages, we would use fallback voices listed here for the agent. Voice id and the fallback voice ids must be from different TTS providers. The system would go through the list in order, if the first one in the list is also having outage, it would use the next one. Set to null to remove voice fallback for the agent.\n\n- `guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }`\n  Configuration for guardrail checks to detect and prevent prohibited topics in agent output and user input.\n  - `input_topics?: 'platform_integrity_jailbreaking'[]`\n    Selected prohibited user topic categories to check. When user messages contain these topics, the agent will respond with a placeholder message instead of processing the request.\n  - `output_topics?: string[]`\n    Selected prohibited agent topic categories to check. When agent messages contain these topics, they will be replaced with a placeholder message.\n\n- `handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }`\n  Enable and customize handbook prompts. Sending this field replaces the complete handbook configuration.\n  - `ai_disclosure?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `conversational?: { custom_prompt?: string; }`\n    Conversational handbook.\n  - `customer_support?: { custom_prompt?: string; }`\n    Customer Support handbook.\n  - `echo_verification?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `high_empathy?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `nato_phonetic_alphabet?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `natural_filler_words?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `scope_boundaries?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `smart_matching?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `speech_normalization?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n\n- `interruption_sensitivity?: number`\n  Controls how sensitive the agent is to user interruptions. Value ranging from [0,1]. Lower value means it will take longer / more words for user to interrupt agent, while higher value means it's easier for user to interrupt agent. If unset, default value 1 will apply. When this is set to 0, agent would never be interrupted.\n\n- `is_transfer_agent?: boolean`\n  Whether to create the agent as a transfer agent for agentic warm transfer. You can only set this field when creating the agent. The response engine must also be configured for transfer use with is_transfer_llm or is_transfer_cf. Custom LLM agents cannot be transfer agents.\n\n- `ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }`\n  If this option is set, the call will try to detect IVR in the first 3 minutes of the call. Actions defined will be applied when the IVR is detected. Set this to null to disable IVR detection.\n  - `action: { type: 'hangup'; }`\n  - `detection_prompt?: string`\n    Optionally describe what should be treated as an IVR. Leave as null to use the default definition.\n\n- `language?: string | string[]`\n  Specifies what language(s) the agent will operate in. Accepts either a single locale (e.g. `en-US`) or an array of locales for multilingual agents (e.g. `[\"en-US\",\"es-ES\"]`). If unset, defaults to `en-US`.\n\n- `max_call_duration_ms?: number`\n  Maximum allowed length for the call, will force end the call if reached. The minimum value allowed is 60,000 ms (1 min), and maximum value allowed is 7,200,000 (2 hours). By default, this is set to 3,600,000 (1 hour).\n\n- `opt_in_signed_url?: boolean`\n  Whether this agent opts in for signed URLs for public logs and recordings. When enabled, the generated URLs will include security signatures that restrict access and automatically expire after 24 hours.\n\n- `pii_config?: { categories: string[]; mode: 'post_call'; }`\n  Configuration for PII scrubbing from transcripts and recordings.\n  - `categories: string[]`\n    List of PII categories to scrub from transcripts and recordings. PII redaction is only active when this list is non-empty; an empty array means no PII scrubbing is performed.\n  - `mode: 'post_call'`\n    The processing mode for PII scrubbing. Currently only post-call is supported.\n\n- `post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]`\n  Post call analysis data to extract from the call. This data will augment the pre-defined variables extracted in the call analysis. This will be available after the call ends.\n\n- `post_call_analysis_model?: string`\n  The model to use for post call analysis. Defaults to tell-1 when the agent is created without one.\n\n- `post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]`\n  Integration (Agent Functions) tools run as a dependency graph during teardown, after post-call analysis. Each tool can be gated by a condition. On calls the graph is stopped after five minutes so teardown can finish. Set to null to clear.\n\n- `pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]`\n  Integration (Agent Functions) tools run as a dependency graph during session setup, before the agent's first message. Outputs are injected as dynamic variables. On calls the graph gets one minute unless an outbound caller will be dialed after setup, in which case it gets five minutes. Past that session initialization continues and any remaining tools finish in the background, so their outputs no longer reach the agent's prompt. Set to null to clear.\n\n- `pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]`\n  A list of words / phrases and their pronunciation to be used to guide the audio synthesize for consistent pronunciation. Check the dashboard to see what provider supports this feature. Set to null to remove pronunciation dictionary from this agent.\n\n- `reminder_max_count?: number`\n  If set, controls how many times agent would remind user when user is unresponsive. Must be a non negative integer. If unset, default value of 1 will apply (remind once). Set to 0 to disable agent from reminding.\n\n- `reminder_trigger_ms?: number`\n  If set (in milliseconds), will trigger a reminder to the agent to speak if the user has been silent for the specified duration after some agent speech. Must be a positive number. If unset, default value of 10000 ms (10 s) will apply.\n\n- `responsiveness?: number`\n  Controls how responsive is the agent. Value ranging from [0,1]. Lower value means less responsive agent (wait more, respond slower), while higher value means faster exchanges (respond when it can). If unset, default value 1 will apply.\n\n- `ring_duration_ms?: number`\n  If set, the phone ringing will last for the specified amount of milliseconds. This applies for both outbound call ringtime, and call transfer ringtime. Default to 30000 (30 s). Valid range is [5000, 300000].\n\n- `signed_url_expiration_ms?: number`\n  The expiration time for the signed url in milliseconds. Only applicable when opt_in_signed_url is true. If not set, default value of 86400000 (24 hours) will apply.\n\n- `stt_mode?: 'fast' | 'accurate' | 'custom'`\n  If set, determines whether speech to text should focus on latency or accuracy. Default to fast mode. When set to custom, custom_stt_config must be provided.\n\n- `timezone?: string`\n  IANA timezone for the agent (e.g. America/New_York). Defaults to America/Los_Angeles if not set.\n\n- `user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }`\n  - `digit_limit?: number`\n    The maximum number of digits allowed in the user's DTMF (Dual-Tone Multi-Frequency) input per turn. Once this limit is reached, the input is considered complete and a response will be generated immediately.\n  - `termination_key?: string`\n    A single key that signals the end of DTMF input. Acceptable values include any digit (0-9), the pound/hash symbol (#), or the asterisk (*).\n  - `timeout_ms?: number`\n    The time (in milliseconds) to wait for user DTMF input before timing out. The timer resets with each digit received.\n\n- `version_description?: string`\n  Optional description of the agent version. Used for your own reference and documentation.\n\n- `version_title?: string`\n  Optional title of the agent version. Used for your own reference.\n\n- `vocab_specialization?: 'general' | 'medical'`\n  If set, determines the vocabulary set to use for transcription. This setting only applies for English agents, for non English agent, this setting is a no-op. Default to general.\n\n- `voice_model?: string`\n  Select the voice model used for the selected voice. Each provider has a set of available voice models. Set to null to remove voice model selection, and default ones will apply. Check out dashboard for more details of each voice model.\n\n- `voice_speed?: number`\n  Controls speed of voice. Value ranging from [0.5,2]. Lower value means slower speech, while higher value means faster speech rate. If unset, default value 1 will apply.\n\n- `voice_temperature?: number`\n  Controls how stable the voice is. Value ranging from [0,2]. Lower value means more stable, and higher value means more variant speech generation. Check the dashboard to see what provider supports this feature. If unset, default value 1 will apply.\n\n- `voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }`\n  If this option is set, the call will try to detect voicemail in the first 3 minutes of the call. Actions defined (hangup, or leave a message) will be applied when the voicemail is detected. Set this to null to disable voicemail detection.\n  - `action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }`\n  - `detection_prompt?: string`\n    Optionally describe what should be treated as voicemail. Leave as null to use the default definition.\n\n- `volume?: number`\n  If set, will control the volume of the agent. Value ranging from [0,2]. Lower value means quieter agent speech, while higher value means louder agent speech. If unset, default value 1 will apply.\n\n- `webhook_events?: string[]`\n  Which webhook events this agent should receive. If not set, defaults to call_started, call_ended, call_analyzed.\n\n- `webhook_timeout_ms?: number`\n  The timeout for the webhook in milliseconds. If not set, default value of 10000 will apply.\n\n- `webhook_url?: string`\n  The webhook for agent to listen to call events. See what events it would get at [webhook doc](/features/webhook). If set, will binds webhook events for this agent to the specified url, and will ignore the account level webhook for this agent. Set to `null` to remove webhook url from this agent.\n\n### Returns\n\n- `{ agent_id: string; last_modification_timestamp: number; response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }; version: number; voice_id: string; agent_name?: string; allow_dtmf_interruption?: boolean; allow_user_dtmf?: boolean; ambient_sound?: string; ambient_sound_volume?: number; assigned_tags?: string[]; backchannel_frequency?: number; backchannel_words?: string[]; base_version?: number; begin_message_delay_ms?: number; boosted_keywords?: string[]; call_screening_option?: { agent_identity: string; call_purpose: string; }; contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }; custom_ambient_sound_asset_id?: string; custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }; data_storage_retention_days?: number; data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'; denoising_enhancement_level?: number; denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'; enable_backchannel?: boolean; enable_colloquial_model?: boolean; enable_dnc_detection?: boolean; enable_dynamic_responsiveness?: boolean; enable_dynamic_voice_speed?: boolean; enable_expressive_mode?: boolean; end_call_after_silence_ms?: number; expressive_emotion_tags?: string[]; expressive_mode_prompt?: string; fallback_voice_ids?: string[]; guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }; handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }; interruption_sensitivity?: number; is_published?: boolean; is_transfer_agent?: boolean; ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }; language?: string | string[]; max_call_duration_ms?: number; opt_in_signed_url?: boolean; pii_config?: { categories: string[]; mode: 'post_call'; }; post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]; post_call_analysis_model?: string; post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]; pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]; pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]; reminder_max_count?: number; reminder_trigger_ms?: number; responsiveness?: number; ring_duration_ms?: number; signed_url_expiration_ms?: number; stt_mode?: 'fast' | 'accurate' | 'custom'; timezone?: string; user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }; version_description?: string; version_title?: string; vocab_specialization?: 'general' | 'medical'; voice_model?: string; voice_speed?: number; voice_temperature?: number; voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }; volume?: number; webhook_events?: string[]; webhook_timeout_ms?: number; webhook_url?: string; }`\n\n  - `agent_id: string`\n  - `last_modification_timestamp: number`\n  - `response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }`\n  - `version: number`\n  - `voice_id: string`\n  - `agent_name?: string`\n  - `allow_dtmf_interruption?: boolean`\n  - `allow_user_dtmf?: boolean`\n  - `ambient_sound?: string`\n  - `ambient_sound_volume?: number`\n  - `assigned_tags?: string[]`\n  - `backchannel_frequency?: number`\n  - `backchannel_words?: string[]`\n  - `base_version?: number`\n  - `begin_message_delay_ms?: number`\n  - `boosted_keywords?: string[]`\n  - `call_screening_option?: { agent_identity: string; call_purpose: string; }`\n  - `contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }`\n  - `custom_ambient_sound_asset_id?: string`\n  - `custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }`\n  - `data_storage_retention_days?: number`\n  - `data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'`\n  - `denoising_enhancement_level?: number`\n  - `denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'`\n  - `enable_backchannel?: boolean`\n  - `enable_colloquial_model?: boolean`\n  - `enable_dnc_detection?: boolean`\n  - `enable_dynamic_responsiveness?: boolean`\n  - `enable_dynamic_voice_speed?: boolean`\n  - `enable_expressive_mode?: boolean`\n  - `end_call_after_silence_ms?: number`\n  - `expressive_emotion_tags?: string[]`\n  - `expressive_mode_prompt?: string`\n  - `fallback_voice_ids?: string[]`\n  - `guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }`\n  - `handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }`\n  - `interruption_sensitivity?: number`\n  - `is_published?: boolean`\n  - `is_transfer_agent?: boolean`\n  - `ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }`\n  - `language?: string | string[]`\n  - `max_call_duration_ms?: number`\n  - `opt_in_signed_url?: boolean`\n  - `pii_config?: { categories: string[]; mode: 'post_call'; }`\n  - `post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]`\n  - `post_call_analysis_model?: string`\n  - `post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]`\n  - `pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]`\n  - `pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]`\n  - `reminder_max_count?: number`\n  - `reminder_trigger_ms?: number`\n  - `responsiveness?: number`\n  - `ring_duration_ms?: number`\n  - `signed_url_expiration_ms?: number`\n  - `stt_mode?: 'fast' | 'accurate' | 'custom'`\n  - `timezone?: string`\n  - `user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }`\n  - `version_description?: string`\n  - `version_title?: string`\n  - `vocab_specialization?: 'general' | 'medical'`\n  - `voice_model?: string`\n  - `voice_speed?: number`\n  - `voice_temperature?: number`\n  - `voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }`\n  - `volume?: number`\n  - `webhook_events?: string[]`\n  - `webhook_timeout_ms?: number`\n  - `webhook_url?: string`\n\n### Example\n\n```typescript\nimport Retell from 'retell-sdk';\n\nconst client = new Retell();\n\nconst agentResponse = await client.agent.create({\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n  voice_id: 'retell-Cimo',\n});\n\nconsole.log(agentResponse);\n```",
+      "## create\n\n`client.agent.create(response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }, voice_id: string, agent_name?: string, allow_dtmf_interruption?: boolean, allow_user_dtmf?: boolean, ambient_sound?: string, ambient_sound_volume?: number, backchannel_frequency?: number, backchannel_words?: string[], begin_message_delay_ms?: number, boosted_keywords?: string[], call_screening_option?: { agent_identity: string; call_purpose: string; }, contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }, custom_ambient_sound_asset_id?: string, custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }, data_storage_retention_days?: number, data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only', denoising_enhancement_level?: number, denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation', enable_backchannel?: boolean, enable_colloquial_model?: boolean, enable_dnc_detection?: boolean, enable_dynamic_responsiveness?: boolean, enable_dynamic_voice_speed?: boolean, enable_expressive_mode?: boolean, end_call_after_silence_ms?: number, expressive_emotion_tags?: string[], expressive_mode_prompt?: string, fallback_voice_ids?: string[], guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }, handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }, interruption_sensitivity?: number, is_transfer_agent?: boolean, ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }, language?: string | string[], max_call_duration_ms?: number, opt_in_signed_url?: boolean, pii_config?: { categories: string[]; mode: 'post_call'; }, post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[], post_call_analysis_model?: string, post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[], pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[], pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[], reminder_max_count?: number, reminder_trigger_ms?: number, responsiveness?: number, ring_duration_ms?: number, signed_url_expiration_ms?: number, stt_mode?: 'fast' | 'accurate' | 'custom', timezone?: string, user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }, version_description?: string, version_title?: string, vocab_specialization?: 'general' | 'medical', voice_model?: string, voice_speed?: number, voice_temperature?: number, voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }, volume?: number, webhook_events?: string[], webhook_timeout_ms?: number, webhook_url?: string): { agent_id: string; last_modification_timestamp: number; response_engine: object | object | object; version: number; voice_id: string; agent_name?: string; allow_dtmf_interruption?: boolean; allow_user_dtmf?: boolean; ambient_sound?: string; ambient_sound_volume?: number; assigned_tags?: string[]; backchannel_frequency?: number; backchannel_words?: string[]; base_version?: number; begin_message_delay_ms?: number; boosted_keywords?: string[]; call_screening_option?: object; contact_memory_config?: object; custom_ambient_sound_asset_id?: string; custom_stt_config?: object; data_storage_retention_days?: number; data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'; denoising_enhancement_level?: number; denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'; enable_backchannel?: boolean; enable_colloquial_model?: boolean; enable_dnc_detection?: boolean; enable_dynamic_responsiveness?: boolean; enable_dynamic_voice_speed?: boolean; enable_expressive_mode?: boolean; end_call_after_silence_ms?: number; expressive_emotion_tags?: string[]; expressive_mode_prompt?: string; fallback_voice_ids?: string[]; guardrail_config?: object; handbook_config?: object; interruption_sensitivity?: number; is_published?: boolean; is_transfer_agent?: boolean; ivr_option?: object; language?: string | string[]; max_call_duration_ms?: number; opt_in_signed_url?: boolean; pii_config?: object; post_call_analysis_data?: object | object | object | object | object[]; post_call_analysis_model?: string; post_session_tools?: object | object | object | object[]; pre_session_tools?: object | object | object[]; pronunciation_dictionary?: object[]; reminder_max_count?: number; reminder_trigger_ms?: number; responsiveness?: number; ring_duration_ms?: number; signed_url_expiration_ms?: number; stt_mode?: 'fast' | 'accurate' | 'custom'; timezone?: string; user_dtmf_options?: object; version_description?: string; version_title?: string; vocab_specialization?: 'general' | 'medical'; voice_model?: string; voice_speed?: number; voice_temperature?: number; voicemail_option?: object; volume?: number; webhook_events?: string[]; webhook_timeout_ms?: number; webhook_url?: string; }`\n\n**post** `/create-agent`\n\nCreate a voice agent, for phone and web calls; for chat or SMS use create-chat-agent. Create its response engine first, usually a Retell LLM (create-retell-llm) or conversation flow (create-conversation-flow), and pass its id in `response_engine`. The prompt and the tools used during the conversation live on the response engine; the voice (`voice_id`) and call settings live on the agent.\n\n### Parameters\n\n- `response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }`\n  The Response Engine to attach to the agent. It is used to generate responses for the agent. You need to create a Response Engine first before attaching it to an agent.\n\n- `voice_id: string`\n  Unique voice id used for the agent. Use a `voice_id` from list-voices, or one returned by clone-voice or add-community-voice.\n\n- `agent_name?: string`\n  The name of the agent. Only used for your own reference.\n\n- `allow_dtmf_interruption?: boolean`\n  If set to true, DTMF input will interrupt the agent even when interruption_sensitivity is 0. Can be overridden per conversation or subagent node. Default to false.\n\n- `allow_user_dtmf?: boolean`\n  If set to true, DTMF input will be accepted and processed. If false, any DTMF input will be ignored. Default to true.\n\n- `ambient_sound?: string`\n  If set, will add ambient environment sound to the call to make experience more realistic. Currently supports the following options:\n\n- `coffee-shop`: Coffee shop ambience with people chatting in background. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/coffee-shop.wav)\n- `convention-hall`: Convention hall ambience, with some echo and people chatting in background. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/convention-hall.wav)\n- `summer-outdoor`: Summer outdoor ambience with cicada chirping. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/summer-outdoor.wav)\n- `mountain-outdoor`: Mountain outdoor ambience with birds singing. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/mountain-outdoor.wav)\n- `static-noise`: Constant static noise. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)\n- `call-center`: Call center work noise. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)\n- `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped for the call.\nSet to `null` to remove ambient sound from this agent.\n\n\n- `ambient_sound_volume?: number`\n  If set, will control the volume of the ambient sound. Value ranging from [0,2]. Lower value means quieter ambient sound, while higher value means louder ambient sound. If unset, default value 1 will apply.\n\n- `backchannel_frequency?: number`\n  Only applicable when enable_backchannel is true. Controls how often the agent would backchannel when a backchannel is possible. Value ranging from [0,1]. Lower value means less frequent backchannel, while higher value means more frequent backchannel. If unset, default value 0.8 will apply.\n\n- `backchannel_words?: string[]`\n  Only applicable when enable_backchannel is true. A list of words that the agent would use as backchannel. If not set, default backchannel words will apply. Check out [backchannel default words](/agent/interaction-configuration#backchannel) for more details. Note that certain voices do not work too well with certain words, so it's recommended to experiment before adding any words.\n\n- `begin_message_delay_ms?: number`\n  If set, will delay the first message by the specified amount of milliseconds, so that it gives user more time to prepare to take the call. Valid range is [0, 5000]. If not set or set to 0, agent will speak immediately. Only applicable when agent speaks first.\n\n- `boosted_keywords?: string[]`\n  Provide a customized list of keywords to bias the transcriber model, so that these words are more likely to get transcribed. Commonly used for names, brands, street, etc. Entries may reference dynamic variables with `{{variable}}` syntax.\n\n- `call_screening_option?: { agent_identity: string; call_purpose: string; }`\n  If this option is set, the agent prompt will include call screen handling instructions for identity and call purpose questions. Set this to null to disable call screen prompt instructions.\n  - `agent_identity: string`\n    Identity the agent should provide when a call screen asks who is calling. Dynamic variables are supported.\n  - `call_purpose: string`\n    Purpose the agent should provide when a call screen asks why it is calling. Dynamic variables are supported.\n\n- `contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }`\n  Contact memory settings for phone calls and SMS chats. Creating an agent defaults enable_update to false and enable_read to true. Updates only change the supplied flags; omitted flags stay unchanged and an empty object has no effect. Set a flag to false to disable it. The configuration cannot be cleared. Existing agents without this configuration have both disabled.\n  - `enable_read?: boolean`\n    Automatically add saved contact memory to the agent prompt. Skippable nodes can use answers from the current conversation even when this setting is disabled. Contact dynamic variables, including contact_memory, remain available regardless of this setting.\n  - `enable_update?: boolean`\n    Rewrite the contact memory after each conversation. Cannot be enabled for payment agents. Requires storing conversation data. Chat agents must also have end_chat_after_silence_ms set.\n\n- `custom_ambient_sound_asset_id?: string`\n  Asset ID of the uploaded background audio. Required when `ambient_sound` is `custom`. Must reference an audio asset owned by the organization, uploaded through create-asset. Omitted fields preserve the existing selection. Switching to a preset or setting `ambient_sound` to null clears this reference.\n\n- `custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }`\n  Custom STT configuration. Only used when stt_mode is set to custom.\n  - `endpointing_ms: number`\n    Endpointing timeout in milliseconds. Minimum is 100 for Azure, 10 for Deepgram, 500 for Soniox, 100 for AssemblyAI, 100 for Muse. For AssemblyAI, this sets min_turn_silence (100-3000 ms). max_turn_silence adds half of this value, rounded to the nearest millisecond and bounded to 500-1000 ms, with a total cap of 3000 ms. Muse detects turn ends itself and ignores this value.\n  - `provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'`\n    ASR provider name.\n  - `model?: string`\n    STT model to pin for the custom provider. Deepgram offers nova-3 (Nova 3); vocab_specialization medical still selects Deepgram's medical model for English. Soniox offers stt-rt-v6 (Soniox v6) and stt-rt-v5 (Soniox v5). AssemblyAI offers universal-3-6-pro (Universal 3.6 Pro) and assemblyai-stt-3-7-realtime-agent (AssemblyAI 3.7 Agent). Azure offers azure-speech (Azure AI Speech). Omit to use the provider's default model.\n\n- `data_storage_retention_days?: number`\n  Number of days to retain call/chat data before automatic deletion. Must be between 1 and 730 days. If not set, data is retained forever (no automatic deletion).\n\n- `data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'`\n  Granular setting to manage how Retell stores sensitive data (transcripts, recordings, logs, etc.).\nThis replaces the deprecated `opt_out_sensitive_data_storage` field.\n- `everything`: Store all data including transcripts, recordings, and logs.\n- `everything_except_pii`: Store data without PII when PII is detected.\n- `basic_attributes_only`: Store only basic attributes; no transcripts/recordings/logs.\nIf not set, default value of \"everything\" will apply.\n\n\n- `denoising_enhancement_level?: number`\n  Controls the enhancement level for background voice cancellation. Set to 0 to bypass background voice cancellation without BVC charges. Value ranging from [0,1]. Only applicable when denoising_mode is noise-and-background-speech-cancellation. Defaults to 0.8 if no value is configured. Set to null to clear the configured value. Omitting this field preserves the existing value.\n\n- `denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'`\n  If set, determines what denoising mode to use. Use \"no-denoise\" to bypass all audio denoising. Default to noise-cancellation.\n\n- `enable_backchannel?: boolean`\n  Controls whether the agent would backchannel (agent interjects the speaker with phrases like \"yeah\", \"uh-huh\" to signify interest and engagement). Backchannel when enabled tends to show up more in longer user utterances. If not set, agent will not backchannel.\n\n- `enable_colloquial_model?: boolean`\n  Whether to rewrite generated responses with the separately billed colloquial model. This setting is independent of handbook selection and is not supported for speech-to-speech response engines. Defaults to false.\n\n- `enable_dnc_detection?: boolean`\n  If set to true, the agent recognizes requests to stop calling or contacting the user, confirms once, and on a clear yes ends the call with disconnection reason user_requested_dnc and sets do_not_call to true on the contact for the user's phone number. If unset, default value false will apply.\n\n- `enable_dynamic_responsiveness?: boolean`\n  If set to true, the agent will dynamically adjust how quickly it responds based on the user's speech rate and past turn-taking behavior in the call. If unset, default value false will apply.\n\n- `enable_dynamic_voice_speed?: boolean`\n  If set to true, will enable dynamic voice speed adjustment based on the user's speech rate and conversation context. If unset, default value false will apply.\n\n- `enable_expressive_mode?: boolean`\n  Master toggle for expressive mode. When true, the agent may add expressive voice tags to the audio it generates. Only applicable for platform voices. If unset, defaults to false.\n\n- `end_call_after_silence_ms?: number`\n  If users stay silent for a period after agent speech, end the call. The minimum value allowed is 10,000 ms (10 s). By default, this is set to 600000 (10 min).\n\n- `expressive_emotion_tags?: string[]`\n  The expressive voice tags Retell pre-teaches the model to use when enable_expressive_mode is true. Custom tags defined in the system prompt are still allowed. If empty, the agent follows general expressive guidance without a fixed tag set.\n\n- `expressive_mode_prompt?: string`\n  Custom expressive voice guidance to use instead of the default Retell expressive prompt when enable_expressive_mode is true. If omitted or blank, the default expressive prompt will be used.\n\n- `fallback_voice_ids?: string[]`\n  When TTS provider for the selected voice is experiencing outages, we would use fallback voices listed here for the agent. Voice id and the fallback voice ids must be from different TTS providers. The system would go through the list in order, if the first one in the list is also having outage, it would use the next one. Set to null to remove voice fallback for the agent.\n\n- `guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }`\n  Configuration for guardrail checks to detect and prevent prohibited topics in agent output and user input.\n  - `input_topics?: 'platform_integrity_jailbreaking'[]`\n    Selected prohibited user topic categories to check. When user messages contain these topics, the agent will respond with a placeholder message instead of processing the request.\n  - `output_topics?: string[]`\n    Selected prohibited agent topic categories to check. When agent messages contain these topics, they will be replaced with a placeholder message.\n\n- `handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }`\n  Enable and customize handbook prompts. Sending this field replaces the complete handbook configuration.\n  - `ai_disclosure?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `conversational?: { custom_prompt?: string; }`\n    Conversational handbook.\n  - `customer_support?: { custom_prompt?: string; }`\n    Customer Support handbook.\n  - `echo_verification?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `high_empathy?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `nato_phonetic_alphabet?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `natural_filler_words?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `scope_boundaries?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `smart_matching?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `speech_normalization?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n\n- `interruption_sensitivity?: number`\n  Controls how sensitive the agent is to user interruptions. Value ranging from [0,1]. Lower value means it will take longer / more words for user to interrupt agent, while higher value means it's easier for user to interrupt agent. If unset, default value 1 will apply. When this is set to 0, agent would never be interrupted.\n\n- `is_transfer_agent?: boolean`\n  Whether to create the agent as a transfer agent for agentic warm transfer. You can only set this field when creating the agent. The response engine must also be configured for transfer use with is_transfer_llm or is_transfer_cf. Custom LLM agents cannot be transfer agents.\n\n- `ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }`\n  If this option is set, the call will try to detect IVR in the first 3 minutes of the call. Actions defined will be applied when the IVR is detected. Set this to null to disable IVR detection.\n  - `action: { type: 'hangup'; }`\n  - `detection_prompt?: string`\n    Optionally describe what should be treated as an IVR. Leave as null to use the default definition.\n\n- `language?: string | string[]`\n  Specifies what language(s) the agent will operate in. Accepts either a single locale (e.g. `en-US`) or an array of locales for multilingual agents (e.g. `[\"en-US\",\"es-ES\"]`). If unset, defaults to `en-US`.\n\n- `max_call_duration_ms?: number`\n  Maximum allowed length for the call, will force end the call if reached. The minimum value allowed is 60,000 ms (1 min), and maximum value allowed is 7,200,000 (2 hours). By default, this is set to 3,600,000 (1 hour).\n\n- `opt_in_signed_url?: boolean`\n  Whether this agent opts in for signed URLs for public logs and recordings. When enabled, the generated URLs will include security signatures that restrict access and automatically expire after 24 hours.\n\n- `pii_config?: { categories: string[]; mode: 'post_call'; }`\n  Configuration for PII scrubbing from transcripts and recordings.\n  - `categories: string[]`\n    List of PII categories to scrub from transcripts and recordings. PII redaction is only active when this list is non-empty; an empty array means no PII scrubbing is performed.\n  - `mode: 'post_call'`\n    The processing mode for PII scrubbing. Currently only post-call is supported.\n\n- `post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]`\n  Post call analysis data to extract from the call. This data will augment the pre-defined variables extracted in the call analysis. This will be available after the call ends.\n\n- `post_call_analysis_model?: string`\n  The model to use for post call analysis. Defaults to tell-1 when the agent is created without one.\n\n- `post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]`\n  Integration (Agent Functions) tools run as a dependency graph during teardown, after post-call analysis. Each tool can be gated by a condition. On calls the graph is stopped after five minutes so teardown can finish. Set to null to clear.\n\n- `pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]`\n  Integration (Agent Functions) tools run as a dependency graph during session setup, before the agent's first message. Outputs are injected as dynamic variables. On calls the graph gets one minute unless an outbound caller will be dialed after setup, in which case it gets five minutes. Past that session initialization continues and any remaining tools finish in the background, so their outputs no longer reach the agent's prompt. Set to null to clear.\n\n- `pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]`\n  A list of words / phrases and their pronunciation to be used to guide the audio synthesize for consistent pronunciation. Check the dashboard to see what provider supports this feature. Set to null to remove pronunciation dictionary from this agent.\n\n- `reminder_max_count?: number`\n  If set, controls how many times agent would remind user when user is unresponsive. Must be a non negative integer. If unset, default value of 1 will apply (remind once). Set to 0 to disable agent from reminding.\n\n- `reminder_trigger_ms?: number`\n  If set (in milliseconds), will trigger a reminder to the agent to speak if the user has been silent for the specified duration after some agent speech. Must be a positive number. If unset, default value of 10000 ms (10 s) will apply.\n\n- `responsiveness?: number`\n  Controls how responsive is the agent. Value ranging from [0,1]. Lower value means less responsive agent (wait more, respond slower), while higher value means faster exchanges (respond when it can). If unset, default value 1 will apply.\n\n- `ring_duration_ms?: number`\n  If set, the phone ringing will last for the specified amount of milliseconds. This applies for both outbound call ringtime, and call transfer ringtime. Default to 30000 (30 s). Valid range is [5000, 300000].\n\n- `signed_url_expiration_ms?: number`\n  The expiration time for the signed url in milliseconds. Only applicable when opt_in_signed_url is true. If not set, default value of 86400000 (24 hours) will apply.\n\n- `stt_mode?: 'fast' | 'accurate' | 'custom'`\n  If set, determines whether speech to text should focus on latency or accuracy. Default to fast mode. When set to custom, custom_stt_config must be provided.\n\n- `timezone?: string`\n  IANA timezone for the agent (e.g. America/New_York). Defaults to America/Los_Angeles if not set.\n\n- `user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }`\n  - `digit_limit?: number`\n    The maximum number of digits allowed in the user's DTMF (Dual-Tone Multi-Frequency) input per turn. Once this limit is reached, the input is considered complete and a response will be generated immediately.\n  - `termination_key?: string`\n    A single key that signals the end of DTMF input. Acceptable values include any digit (0-9), the pound/hash symbol (#), or the asterisk (*).\n  - `timeout_ms?: number`\n    The time (in milliseconds) to wait for user DTMF input before timing out. The timer resets with each digit received.\n\n- `version_description?: string`\n  Optional description of the agent version. Used for your own reference and documentation.\n\n- `version_title?: string`\n  Optional title of the agent version. Used for your own reference.\n\n- `vocab_specialization?: 'general' | 'medical'`\n  If set, determines the vocabulary set to use for transcription. This setting only applies for English agents, for non English agent, this setting is a no-op. Default to general.\n\n- `voice_model?: string`\n  Select the voice model used for the selected voice. Each provider has a set of available voice models. Set to null to remove voice model selection, and default ones will apply. Check out dashboard for more details of each voice model.\n\n- `voice_speed?: number`\n  Controls speed of voice. Value ranging from [0.5,2]. Lower value means slower speech, while higher value means faster speech rate. If unset, default value 1 will apply.\n\n- `voice_temperature?: number`\n  Controls how stable the voice is. Value ranging from [0,2]. Lower value means more stable, and higher value means more variant speech generation. Check the dashboard to see what provider supports this feature. If unset, default value 1 will apply.\n\n- `voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }`\n  If this option is set, the call will try to detect voicemail in the first 3 minutes of the call. Actions defined (hangup, or leave a message) will be applied when the voicemail is detected. Set this to null to disable voicemail detection.\n  - `action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }`\n  - `detection_prompt?: string`\n    Optionally describe what should be treated as voicemail. Leave as null to use the default definition.\n\n- `volume?: number`\n  If set, will control the volume of the agent. Value ranging from [0,2]. Lower value means quieter agent speech, while higher value means louder agent speech. If unset, default value 1 will apply.\n\n- `webhook_events?: string[]`\n  Which webhook events this agent should receive. If not set, defaults to call_started, call_ended, call_analyzed.\n\n- `webhook_timeout_ms?: number`\n  The timeout for the webhook in milliseconds. If not set, default value of 10000 will apply.\n\n- `webhook_url?: string`\n  The webhook for agent to listen to call events. See what events it would get at [webhook doc](/features/webhook). If set, will binds webhook events for this agent to the specified url, and will ignore the account level webhook for this agent. Set to `null` to remove webhook url from this agent.\n\n### Returns\n\n- `{ agent_id: string; last_modification_timestamp: number; response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }; version: number; voice_id: string; agent_name?: string; allow_dtmf_interruption?: boolean; allow_user_dtmf?: boolean; ambient_sound?: string; ambient_sound_volume?: number; assigned_tags?: string[]; backchannel_frequency?: number; backchannel_words?: string[]; base_version?: number; begin_message_delay_ms?: number; boosted_keywords?: string[]; call_screening_option?: { agent_identity: string; call_purpose: string; }; contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }; custom_ambient_sound_asset_id?: string; custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }; data_storage_retention_days?: number; data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'; denoising_enhancement_level?: number; denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'; enable_backchannel?: boolean; enable_colloquial_model?: boolean; enable_dnc_detection?: boolean; enable_dynamic_responsiveness?: boolean; enable_dynamic_voice_speed?: boolean; enable_expressive_mode?: boolean; end_call_after_silence_ms?: number; expressive_emotion_tags?: string[]; expressive_mode_prompt?: string; fallback_voice_ids?: string[]; guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }; handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }; interruption_sensitivity?: number; is_published?: boolean; is_transfer_agent?: boolean; ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }; language?: string | string[]; max_call_duration_ms?: number; opt_in_signed_url?: boolean; pii_config?: { categories: string[]; mode: 'post_call'; }; post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]; post_call_analysis_model?: string; post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]; pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]; pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]; reminder_max_count?: number; reminder_trigger_ms?: number; responsiveness?: number; ring_duration_ms?: number; signed_url_expiration_ms?: number; stt_mode?: 'fast' | 'accurate' | 'custom'; timezone?: string; user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }; version_description?: string; version_title?: string; vocab_specialization?: 'general' | 'medical'; voice_model?: string; voice_speed?: number; voice_temperature?: number; voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }; volume?: number; webhook_events?: string[]; webhook_timeout_ms?: number; webhook_url?: string; }`\n\n  - `agent_id: string`\n  - `last_modification_timestamp: number`\n  - `response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }`\n  - `version: number`\n  - `voice_id: string`\n  - `agent_name?: string`\n  - `allow_dtmf_interruption?: boolean`\n  - `allow_user_dtmf?: boolean`\n  - `ambient_sound?: string`\n  - `ambient_sound_volume?: number`\n  - `assigned_tags?: string[]`\n  - `backchannel_frequency?: number`\n  - `backchannel_words?: string[]`\n  - `base_version?: number`\n  - `begin_message_delay_ms?: number`\n  - `boosted_keywords?: string[]`\n  - `call_screening_option?: { agent_identity: string; call_purpose: string; }`\n  - `contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }`\n  - `custom_ambient_sound_asset_id?: string`\n  - `custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }`\n  - `data_storage_retention_days?: number`\n  - `data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'`\n  - `denoising_enhancement_level?: number`\n  - `denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'`\n  - `enable_backchannel?: boolean`\n  - `enable_colloquial_model?: boolean`\n  - `enable_dnc_detection?: boolean`\n  - `enable_dynamic_responsiveness?: boolean`\n  - `enable_dynamic_voice_speed?: boolean`\n  - `enable_expressive_mode?: boolean`\n  - `end_call_after_silence_ms?: number`\n  - `expressive_emotion_tags?: string[]`\n  - `expressive_mode_prompt?: string`\n  - `fallback_voice_ids?: string[]`\n  - `guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }`\n  - `handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }`\n  - `interruption_sensitivity?: number`\n  - `is_published?: boolean`\n  - `is_transfer_agent?: boolean`\n  - `ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }`\n  - `language?: string | string[]`\n  - `max_call_duration_ms?: number`\n  - `opt_in_signed_url?: boolean`\n  - `pii_config?: { categories: string[]; mode: 'post_call'; }`\n  - `post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]`\n  - `post_call_analysis_model?: string`\n  - `post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]`\n  - `pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]`\n  - `pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]`\n  - `reminder_max_count?: number`\n  - `reminder_trigger_ms?: number`\n  - `responsiveness?: number`\n  - `ring_duration_ms?: number`\n  - `signed_url_expiration_ms?: number`\n  - `stt_mode?: 'fast' | 'accurate' | 'custom'`\n  - `timezone?: string`\n  - `user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }`\n  - `version_description?: string`\n  - `version_title?: string`\n  - `vocab_specialization?: 'general' | 'medical'`\n  - `voice_model?: string`\n  - `voice_speed?: number`\n  - `voice_temperature?: number`\n  - `voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }`\n  - `volume?: number`\n  - `webhook_events?: string[]`\n  - `webhook_timeout_ms?: number`\n  - `webhook_url?: string`\n\n### Example\n\n```typescript\nimport Retell from 'retell-sdk';\n\nconst client = new Retell();\n\nconst agentResponse = await client.agent.create({\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n  voice_id: 'retell-Cimo',\n});\n\nconsole.log(agentResponse);\n```",
     perLanguage: {
       typescript: {
         method: 'client.agent.create',
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst agentResponse = await client.agent.create({\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n  voice_id: 'retell-Cimo',\n});\n\nconsole.log(agentResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-agent \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "response_engine": {\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n            "version": 0\n          },\n          "voice_id": "retell-Cimo",\n          "agent_name": "Jarvis",\n          "allow_dtmf_interruption": false,\n          "allow_user_dtmf": true,\n          "ambient_sound_volume": 1,\n          "backchannel_frequency": 0.9,\n          "backchannel_words": [\n            "yeah",\n            "uh-huh"\n          ],\n          "begin_message_delay_ms": 1000,\n          "boosted_keywords": [\n            "retell",\n            "kroger"\n          ],\n          "custom_ambient_sound_asset_id": "asset_abc123def456",\n          "data_storage_retention_days": 30,\n          "data_storage_setting": "everything",\n          "denoising_enhancement_level": 0.8,\n          "denoising_mode": "noise-cancellation",\n          "enable_backchannel": true,\n          "enable_dnc_detection": false,\n          "enable_dynamic_responsiveness": true,\n          "enable_dynamic_voice_speed": true,\n          "enable_expressive_mode": true,\n          "end_call_after_silence_ms": 600000,\n          "expressive_emotion_tags": [\n            "empathetic",\n            "excited",\n            "sigh",\n            "clear throat",\n            "emphasis"\n          ],\n          "expressive_mode_prompt": "Use [sigh] for thoughtful pauses and [excited] for good news.",\n          "fallback_voice_ids": [\n            "cartesia-Cimo",\n            "minimax-Cimo"\n          ],\n          "interruption_sensitivity": 1,\n          "ivr_option": {\n            "action": {\n              "type": "hangup"\n            }\n          },\n          "max_call_duration_ms": 3600000,\n          "opt_in_signed_url": true,\n          "post_call_analysis_model": "gpt-4.1-mini",\n          "reminder_max_count": 2,\n          "reminder_trigger_ms": 10000,\n          "responsiveness": 1,\n          "ring_duration_ms": 30000,\n          "signed_url_expiration_ms": 86400000,\n          "stt_mode": "fast",\n          "timezone": "America/New_York",\n          "version_description": "Customer support agent for handling product inquiries",\n          "version_title": "Production hotfix",\n          "vocab_specialization": "general",\n          "voice_speed": 1,\n          "voice_temperature": 1,\n          "voicemail_option": {\n            "action": {\n              "text": "Please give us a callback tomorrow at 10am.",\n              "type": "static_text"\n            }\n          },\n          "volume": 1,\n          "webhook_timeout_ms": 10000,\n          "webhook_url": "https://webhook-url-here"\n        }\'',
+      },
       python: {
         method: 'agent.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nagent_response = client.agent.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n)\nprint(agent_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-agent \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "response_engine": {\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n            "version": 0\n          },\n          "voice_id": "retell-Cimo",\n          "agent_name": "Jarvis",\n          "allow_dtmf_interruption": false,\n          "allow_user_dtmf": true,\n          "ambient_sound_volume": 1,\n          "backchannel_frequency": 0.9,\n          "backchannel_words": [\n            "yeah",\n            "uh-huh"\n          ],\n          "begin_message_delay_ms": 1000,\n          "boosted_keywords": [\n            "retell",\n            "kroger"\n          ],\n          "custom_ambient_sound_asset_id": "asset_abc123def456",\n          "data_storage_retention_days": 30,\n          "data_storage_setting": "everything",\n          "denoising_enhancement_level": 0.8,\n          "denoising_mode": "noise-cancellation",\n          "enable_backchannel": true,\n          "enable_dnc_detection": false,\n          "enable_dynamic_responsiveness": true,\n          "enable_dynamic_voice_speed": true,\n          "enable_expressive_mode": true,\n          "end_call_after_silence_ms": 600000,\n          "expressive_emotion_tags": [\n            "empathetic",\n            "excited",\n            "sigh",\n            "clear throat",\n            "emphasis"\n          ],\n          "expressive_mode_prompt": "Use [sigh] for thoughtful pauses and [excited] for good news.",\n          "fallback_voice_ids": [\n            "cartesia-Cimo",\n            "minimax-Cimo"\n          ],\n          "interruption_sensitivity": 1,\n          "ivr_option": {\n            "action": {\n              "type": "hangup"\n            }\n          },\n          "max_call_duration_ms": 3600000,\n          "opt_in_signed_url": true,\n          "post_call_analysis_model": "gpt-4.1-mini",\n          "reminder_max_count": 2,\n          "reminder_trigger_ms": 10000,\n          "responsiveness": 1,\n          "ring_duration_ms": 30000,\n          "signed_url_expiration_ms": 86400000,\n          "stt_mode": "fast",\n          "timezone": "America/New_York",\n          "version_description": "Customer support agent for handling product inquiries",\n          "version_title": "Production hotfix",\n          "vocab_specialization": "general",\n          "voice_speed": 1,\n          "voice_temperature": 1,\n          "voicemail_option": {\n            "action": {\n              "text": "Please give us a callback tomorrow at 10am.",\n              "type": "static_text"\n            }\n          },\n          "volume": 1,\n          "webhook_timeout_ms": 10000,\n          "webhook_url": "https://webhook-url-here"\n        }\'',
       },
     },
   },
@@ -1151,14 +1151,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst agentResponse = await client.agent.retrieve('16b980523634a6dc504898cda492e939');\n\nconsole.log(agentResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-agent/$AGENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'agent.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nagent_response = client.agent.retrieve(\n    agent_id="16b980523634a6dc504898cda492e939",\n)\nprint(agent_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-agent/$AGENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1186,14 +1186,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst agents = await client.agent.list({\n  filter_criteria: {\n    channel: {\n      type: 'string',\n      op: 'eq',\n      value: 'voice',\n    },\n  },\n});\n\nconsole.log(agents.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/list-agents \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'agent.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nagents = client.agent.list(\n    filter_criteria={\n        "channel": {\n            "type": "string",\n            "op": "eq",\n            "value": "voice",\n        }\n    },\n)\nprint(agents.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/list-agents \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1273,21 +1273,21 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     ],
     response: 'object',
     markdown:
-      "## update\n\n`client.agent.update(agent_id: string, version?: string | number, agent_name?: string, allow_dtmf_interruption?: boolean, allow_user_dtmf?: boolean, ambient_sound?: string, ambient_sound_volume?: number, backchannel_frequency?: number, backchannel_words?: string[], begin_message_delay_ms?: number, boosted_keywords?: string[], call_screening_option?: { agent_identity: string; call_purpose: string; }, contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }, custom_ambient_sound_asset_id?: string, custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }, data_storage_retention_days?: number, data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only', denoising_enhancement_level?: number, denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation', enable_backchannel?: boolean, enable_colloquial_model?: boolean, enable_dnc_detection?: boolean, enable_dynamic_responsiveness?: boolean, enable_dynamic_voice_speed?: boolean, enable_expressive_mode?: boolean, end_call_after_silence_ms?: number, expressive_emotion_tags?: string[], expressive_mode_prompt?: string, fallback_voice_ids?: string[], guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }, handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }, interruption_sensitivity?: number, ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }, language?: string | string[], max_call_duration_ms?: number, opt_in_signed_url?: boolean, pii_config?: { categories: string[]; mode: 'post_call'; }, post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[], post_call_analysis_model?: string, post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[], pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[], pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[], reminder_max_count?: number, reminder_trigger_ms?: number, response_engine?: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }, responsiveness?: number, ring_duration_ms?: number, signed_url_expiration_ms?: number, stt_mode?: 'fast' | 'accurate' | 'custom', timezone?: string, user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }, version_description?: string, version_title?: string, vocab_specialization?: 'general' | 'medical', voice_id?: string, voice_model?: string, voice_speed?: number, voice_temperature?: number, voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }, volume?: number, webhook_events?: string[], webhook_timeout_ms?: number, webhook_url?: string): { agent_id: string; last_modification_timestamp: number; response_engine: object | object | object; version: number; voice_id: string; agent_name?: string; allow_dtmf_interruption?: boolean; allow_user_dtmf?: boolean; ambient_sound?: string; ambient_sound_volume?: number; assigned_tags?: string[]; backchannel_frequency?: number; backchannel_words?: string[]; base_version?: number; begin_message_delay_ms?: number; boosted_keywords?: string[]; call_screening_option?: object; contact_memory_config?: object; custom_ambient_sound_asset_id?: string; custom_stt_config?: object; data_storage_retention_days?: number; data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'; denoising_enhancement_level?: number; denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'; enable_backchannel?: boolean; enable_colloquial_model?: boolean; enable_dnc_detection?: boolean; enable_dynamic_responsiveness?: boolean; enable_dynamic_voice_speed?: boolean; enable_expressive_mode?: boolean; end_call_after_silence_ms?: number; expressive_emotion_tags?: string[]; expressive_mode_prompt?: string; fallback_voice_ids?: string[]; guardrail_config?: object; handbook_config?: object; interruption_sensitivity?: number; is_published?: boolean; is_transfer_agent?: boolean; ivr_option?: object; language?: string | string[]; max_call_duration_ms?: number; opt_in_signed_url?: boolean; pii_config?: object; post_call_analysis_data?: object | object | object | object | object[]; post_call_analysis_model?: string; post_session_tools?: object | object | object | object[]; pre_session_tools?: object | object | object[]; pronunciation_dictionary?: object[]; reminder_max_count?: number; reminder_trigger_ms?: number; responsiveness?: number; ring_duration_ms?: number; signed_url_expiration_ms?: number; stt_mode?: 'fast' | 'accurate' | 'custom'; timezone?: string; user_dtmf_options?: object; version_description?: string; version_title?: string; vocab_specialization?: 'general' | 'medical'; voice_model?: string; voice_speed?: number; voice_temperature?: number; voicemail_option?: object; volume?: number; webhook_events?: string[]; webhook_timeout_ms?: number; webhook_url?: string; }`\n\n**patch** `/update-agent/{agent_id}`\n\nUpdate a voice agent's own settings, such as voice, language and webhook; for chat agents use update-chat-agent. The prompt and the tools used during the conversation live on its response engine; change them with update-retell-llm or update-conversation-flow. Without `version` it edits the latest version. A published version cannot be edited, so create a new draft with create-agent-version first. New calls run the latest version unless the call or its number names an agent version, so they pick up the change; calls in progress keep the old settings.\n\n### Parameters\n\n- `agent_id: string`\n\n- `version?: string | number`\n  Agent version to update. Defaults to the latest version.\n\n- `agent_name?: string`\n  The name of the agent. Only used for your own reference.\n\n- `allow_dtmf_interruption?: boolean`\n  If set to true, DTMF input will interrupt the agent even when interruption_sensitivity is 0. Can be overridden per conversation or subagent node. Default to false.\n\n- `allow_user_dtmf?: boolean`\n  If set to true, DTMF input will be accepted and processed. If false, any DTMF input will be ignored. Default to true.\n\n- `ambient_sound?: string`\n  If set, will add ambient environment sound to the call to make experience more realistic. Currently supports the following options:\n\n- `coffee-shop`: Coffee shop ambience with people chatting in background. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/coffee-shop.wav)\n- `convention-hall`: Convention hall ambience, with some echo and people chatting in background. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/convention-hall.wav)\n- `summer-outdoor`: Summer outdoor ambience with cicada chirping. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/summer-outdoor.wav)\n- `mountain-outdoor`: Mountain outdoor ambience with birds singing. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/mountain-outdoor.wav)\n- `static-noise`: Constant static noise. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)\n- `call-center`: Call center work noise. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)\n- `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped for the call.\nSet to `null` to remove ambient sound from this agent.\n\n- `ambient_sound_volume?: number`\n  If set, will control the volume of the ambient sound. Value ranging from [0,2]. Lower value means quieter ambient sound, while higher value means louder ambient sound. If unset, default value 1 will apply.\n\n- `backchannel_frequency?: number`\n  Only applicable when enable_backchannel is true. Controls how often the agent would backchannel when a backchannel is possible. Value ranging from [0,1]. Lower value means less frequent backchannel, while higher value means more frequent backchannel. If unset, default value 0.8 will apply.\n\n- `backchannel_words?: string[]`\n  Only applicable when enable_backchannel is true. A list of words that the agent would use as backchannel. If not set, default backchannel words will apply. Check out [backchannel default words](/agent/interaction-configuration#backchannel) for more details. Note that certain voices do not work too well with certain words, so it's recommended to experiment before adding any words.\n\n- `begin_message_delay_ms?: number`\n  If set, will delay the first message by the specified amount of milliseconds, so that it gives user more time to prepare to take the call. Valid range is [0, 5000]. If not set or set to 0, agent will speak immediately. Only applicable when agent speaks first.\n\n- `boosted_keywords?: string[]`\n  Provide a customized list of keywords to bias the transcriber model, so that these words are more likely to get transcribed. Commonly used for names, brands, street, etc. Entries may reference dynamic variables with `{{variable}}` syntax.\n\n- `call_screening_option?: { agent_identity: string; call_purpose: string; }`\n  If this option is set, the agent prompt will include call screen handling instructions for identity and call purpose questions. Set this to null to disable call screen prompt instructions.\n  - `agent_identity: string`\n    Identity the agent should provide when a call screen asks who is calling. Dynamic variables are supported.\n  - `call_purpose: string`\n    Purpose the agent should provide when a call screen asks why it is calling. Dynamic variables are supported.\n\n- `contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }`\n  Contact memory settings for phone calls and SMS chats. Creating an agent defaults enable_update to false and enable_read to true. Updates only change the supplied flags; omitted flags stay unchanged and an empty object has no effect. Set a flag to false to disable it. The configuration cannot be cleared. Existing agents without this configuration have both disabled.\n  - `enable_read?: boolean`\n    Automatically add saved contact memory to the agent prompt. Skippable nodes can use answers from the current conversation even when this setting is disabled. Contact dynamic variables, including contact_memory, remain available regardless of this setting.\n  - `enable_update?: boolean`\n    Rewrite the contact memory after each conversation. Cannot be enabled for payment agents. Requires storing conversation data. Chat agents must also have end_chat_after_silence_ms set.\n\n- `custom_ambient_sound_asset_id?: string`\n  Asset ID of the uploaded background audio. Required when `ambient_sound` is `custom`. Must reference an audio asset owned by the organization, uploaded through create-asset. Omitted fields preserve the existing selection. Switching to a preset or setting `ambient_sound` to null clears this reference.\n\n- `custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }`\n  Custom STT configuration. Only used when stt_mode is set to custom.\n  - `endpointing_ms: number`\n    Endpointing timeout in milliseconds. Minimum is 100 for Azure, 10 for Deepgram, 500 for Soniox, 100 for AssemblyAI, 100 for Muse. For AssemblyAI, this sets min_turn_silence (100-3000 ms). max_turn_silence adds half of this value, rounded to the nearest millisecond and bounded to 500-1000 ms, with a total cap of 3000 ms. Muse detects turn ends itself and ignores this value.\n  - `provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'`\n    ASR provider name.\n  - `model?: string`\n    STT model to pin for the custom provider. Deepgram offers nova-3 (Nova 3); vocab_specialization medical still selects Deepgram's medical model for English. Soniox offers stt-rt-v6 (Soniox v6) and stt-rt-v5 (Soniox v5). AssemblyAI offers universal-3-6-pro (Universal 3.6 Pro) and assemblyai-stt-3-7-realtime-agent (AssemblyAI 3.7 Agent). Azure offers azure-speech (Azure AI Speech). Omit to use the provider's default model.\n\n- `data_storage_retention_days?: number`\n  Number of days to retain call/chat data before automatic deletion. Must be between 1 and 730 days. If not set, data is retained forever (no automatic deletion).\n\n- `data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'`\n  Granular setting to manage how Retell stores sensitive data (transcripts, recordings, logs, etc.).\nThis replaces the deprecated `opt_out_sensitive_data_storage` field.\n- `everything`: Store all data including transcripts, recordings, and logs.\n- `everything_except_pii`: Store data without PII when PII is detected.\n- `basic_attributes_only`: Store only basic attributes; no transcripts/recordings/logs.\nIf not set, default value of \"everything\" will apply.\n\n- `denoising_enhancement_level?: number`\n  Controls the enhancement level for background voice cancellation. Set to 0 to bypass background voice cancellation without BVC charges. Value ranging from [0,1]. Only applicable when denoising_mode is noise-and-background-speech-cancellation. Defaults to 0.8 if no value is configured. Set to null to clear the configured value. Omitting this field preserves the existing value.\n\n- `denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'`\n  If set, determines what denoising mode to use. Use \"no-denoise\" to bypass all audio denoising. Default to noise-cancellation.\n\n- `enable_backchannel?: boolean`\n  Controls whether the agent would backchannel (agent interjects the speaker with phrases like \"yeah\", \"uh-huh\" to signify interest and engagement). Backchannel when enabled tends to show up more in longer user utterances. If not set, agent will not backchannel.\n\n- `enable_colloquial_model?: boolean`\n  Whether to rewrite generated responses with the separately billed colloquial model. This setting is independent of handbook selection and is not supported for speech-to-speech response engines. Defaults to false.\n\n- `enable_dnc_detection?: boolean`\n  If set to true, the agent recognizes requests to stop calling or contacting the user, confirms once, and on a clear yes ends the call with disconnection reason user_requested_dnc and sets do_not_call to true on the contact for the user's phone number. If unset, default value false will apply.\n\n- `enable_dynamic_responsiveness?: boolean`\n  If set to true, the agent will dynamically adjust how quickly it responds based on the user's speech rate and past turn-taking behavior in the call. If unset, default value false will apply.\n\n- `enable_dynamic_voice_speed?: boolean`\n  If set to true, will enable dynamic voice speed adjustment based on the user's speech rate and conversation context. If unset, default value false will apply.\n\n- `enable_expressive_mode?: boolean`\n  Master toggle for expressive mode. When true, the agent may add expressive voice tags to the audio it generates. Only applicable for platform voices. If unset, defaults to false.\n\n- `end_call_after_silence_ms?: number`\n  If users stay silent for a period after agent speech, end the call. The minimum value allowed is 10,000 ms (10 s). By default, this is set to 600000 (10 min).\n\n- `expressive_emotion_tags?: string[]`\n  The expressive voice tags Retell pre-teaches the model to use when enable_expressive_mode is true. Custom tags defined in the system prompt are still allowed. If empty, the agent follows general expressive guidance without a fixed tag set.\n\n- `expressive_mode_prompt?: string`\n  Custom expressive voice guidance to use instead of the default Retell expressive prompt when enable_expressive_mode is true. If omitted or blank, the default expressive prompt will be used.\n\n- `fallback_voice_ids?: string[]`\n  When TTS provider for the selected voice is experiencing outages, we would use fallback voices listed here for the agent. Voice id and the fallback voice ids must be from different TTS providers. The system would go through the list in order, if the first one in the list is also having outage, it would use the next one. Set to null to remove voice fallback for the agent.\n\n- `guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }`\n  Configuration for guardrail checks to detect and prevent prohibited topics in agent output and user input.\n  - `input_topics?: 'platform_integrity_jailbreaking'[]`\n    Selected prohibited user topic categories to check. When user messages contain these topics, the agent will respond with a placeholder message instead of processing the request.\n  - `output_topics?: string[]`\n    Selected prohibited agent topic categories to check. When agent messages contain these topics, they will be replaced with a placeholder message.\n\n- `handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }`\n  Enable and customize handbook prompts. Sending this field replaces the complete handbook configuration.\n  - `ai_disclosure?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `conversational?: { custom_prompt?: string; }`\n    Conversational handbook.\n  - `customer_support?: { custom_prompt?: string; }`\n    Customer Support handbook.\n  - `echo_verification?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `high_empathy?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `nato_phonetic_alphabet?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `natural_filler_words?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `scope_boundaries?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `smart_matching?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `speech_normalization?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n\n- `interruption_sensitivity?: number`\n  Controls how sensitive the agent is to user interruptions. Value ranging from [0,1]. Lower value means it will take longer / more words for user to interrupt agent, while higher value means it's easier for user to interrupt agent. If unset, default value 1 will apply. When this is set to 0, agent would never be interrupted.\n\n- `ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }`\n  If this option is set, the call will try to detect IVR in the first 3 minutes of the call. Actions defined will be applied when the IVR is detected. Set this to null to disable IVR detection.\n  - `action: { type: 'hangup'; }`\n  - `detection_prompt?: string`\n    Optionally describe what should be treated as an IVR. Leave as null to use the default definition.\n\n- `language?: string | string[]`\n  Specifies what language(s) the agent will operate in. Accepts either a single locale (e.g. `en-US`) or an array of locales for multilingual agents (e.g. `[\"en-US\",\"es-ES\"]`). If unset, defaults to `en-US`.\n\n- `max_call_duration_ms?: number`\n  Maximum allowed length for the call, will force end the call if reached. The minimum value allowed is 60,000 ms (1 min), and maximum value allowed is 7,200,000 (2 hours). By default, this is set to 3,600,000 (1 hour).\n\n- `opt_in_signed_url?: boolean`\n  Whether this agent opts in for signed URLs for public logs and recordings. When enabled, the generated URLs will include security signatures that restrict access and automatically expire after 24 hours.\n\n- `pii_config?: { categories: string[]; mode: 'post_call'; }`\n  Configuration for PII scrubbing from transcripts and recordings.\n  - `categories: string[]`\n    List of PII categories to scrub from transcripts and recordings. PII redaction is only active when this list is non-empty; an empty array means no PII scrubbing is performed.\n  - `mode: 'post_call'`\n    The processing mode for PII scrubbing. Currently only post-call is supported.\n\n- `post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]`\n  Post call analysis data to extract from the call. This data will augment the pre-defined variables extracted in the call analysis. This will be available after the call ends.\n\n- `post_call_analysis_model?: string`\n  The model to use for post call analysis. Defaults to tell-1 when the agent is created without one.\n\n- `post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]`\n  Integration (Agent Functions) tools run as a dependency graph during teardown, after post-call analysis. Each tool can be gated by a condition. On calls the graph is stopped after five minutes so teardown can finish. Set to null to clear.\n\n- `pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]`\n  Integration (Agent Functions) tools run as a dependency graph during session setup, before the agent's first message. Outputs are injected as dynamic variables. On calls the graph gets one minute unless an outbound caller will be dialed after setup, in which case it gets five minutes. Past that session initialization continues and any remaining tools finish in the background, so their outputs no longer reach the agent's prompt. Set to null to clear.\n\n- `pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]`\n  A list of words / phrases and their pronunciation to be used to guide the audio synthesize for consistent pronunciation. Check the dashboard to see what provider supports this feature. Set to null to remove pronunciation dictionary from this agent.\n\n- `reminder_max_count?: number`\n  If set, controls how many times agent would remind user when user is unresponsive. Must be a non negative integer. If unset, default value of 1 will apply (remind once). Set to 0 to disable agent from reminding.\n\n- `reminder_trigger_ms?: number`\n  If set (in milliseconds), will trigger a reminder to the agent to speak if the user has been silent for the specified duration after some agent speech. Must be a positive number. If unset, default value of 10000 ms (10 s) will apply.\n\n- `response_engine?: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }`\n  The Response Engine to attach to the agent. It is used to generate responses for the agent. You need to create a Response Engine first before attaching it to an agent.\n\n- `responsiveness?: number`\n  Controls how responsive is the agent. Value ranging from [0,1]. Lower value means less responsive agent (wait more, respond slower), while higher value means faster exchanges (respond when it can). If unset, default value 1 will apply.\n\n- `ring_duration_ms?: number`\n  If set, the phone ringing will last for the specified amount of milliseconds. This applies for both outbound call ringtime, and call transfer ringtime. Default to 30000 (30 s). Valid range is [5000, 300000].\n\n- `signed_url_expiration_ms?: number`\n  The expiration time for the signed url in milliseconds. Only applicable when opt_in_signed_url is true. If not set, default value of 86400000 (24 hours) will apply.\n\n- `stt_mode?: 'fast' | 'accurate' | 'custom'`\n  If set, determines whether speech to text should focus on latency or accuracy. Default to fast mode. When set to custom, custom_stt_config must be provided.\n\n- `timezone?: string`\n  IANA timezone for the agent (e.g. America/New_York). Defaults to America/Los_Angeles if not set.\n\n- `user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }`\n  - `digit_limit?: number`\n    The maximum number of digits allowed in the user's DTMF (Dual-Tone Multi-Frequency) input per turn. Once this limit is reached, the input is considered complete and a response will be generated immediately.\n  - `termination_key?: string`\n    A single key that signals the end of DTMF input. Acceptable values include any digit (0-9), the pound/hash symbol (#), or the asterisk (*).\n  - `timeout_ms?: number`\n    The time (in milliseconds) to wait for user DTMF input before timing out. The timer resets with each digit received.\n\n- `version_description?: string`\n  Optional description of the agent version. Used for your own reference and documentation.\n\n- `version_title?: string`\n  Optional title of the agent version. Used for your own reference.\n\n- `vocab_specialization?: 'general' | 'medical'`\n  If set, determines the vocabulary set to use for transcription. This setting only applies for English agents, for non English agent, this setting is a no-op. Default to general.\n\n- `voice_id?: string`\n  Unique voice id used for the agent. Use a `voice_id` from list-voices, or one returned by clone-voice or add-community-voice.\n\n- `voice_model?: string`\n  Select the voice model used for the selected voice. Each provider has a set of available voice models. Set to null to remove voice model selection, and default ones will apply. Check out dashboard for more details of each voice model.\n\n- `voice_speed?: number`\n  Controls speed of voice. Value ranging from [0.5,2]. Lower value means slower speech, while higher value means faster speech rate. If unset, default value 1 will apply.\n\n- `voice_temperature?: number`\n  Controls how stable the voice is. Value ranging from [0,2]. Lower value means more stable, and higher value means more variant speech generation. Check the dashboard to see what provider supports this feature. If unset, default value 1 will apply.\n\n- `voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }`\n  If this option is set, the call will try to detect voicemail in the first 3 minutes of the call. Actions defined (hangup, or leave a message) will be applied when the voicemail is detected. Set this to null to disable voicemail detection.\n  - `action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }`\n  - `detection_prompt?: string`\n    Optionally describe what should be treated as voicemail. Leave as null to use the default definition.\n\n- `volume?: number`\n  If set, will control the volume of the agent. Value ranging from [0,2]. Lower value means quieter agent speech, while higher value means louder agent speech. If unset, default value 1 will apply.\n\n- `webhook_events?: string[]`\n  Which webhook events this agent should receive. If not set, defaults to call_started, call_ended, call_analyzed.\n\n- `webhook_timeout_ms?: number`\n  The timeout for the webhook in milliseconds. If not set, default value of 10000 will apply.\n\n- `webhook_url?: string`\n  The webhook for agent to listen to call events. See what events it would get at [webhook doc](/features/webhook). If set, will binds webhook events for this agent to the specified url, and will ignore the account level webhook for this agent. Set to `null` to remove webhook url from this agent.\n\n### Returns\n\n- `{ agent_id: string; last_modification_timestamp: number; response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }; version: number; voice_id: string; agent_name?: string; allow_dtmf_interruption?: boolean; allow_user_dtmf?: boolean; ambient_sound?: string; ambient_sound_volume?: number; assigned_tags?: string[]; backchannel_frequency?: number; backchannel_words?: string[]; base_version?: number; begin_message_delay_ms?: number; boosted_keywords?: string[]; call_screening_option?: { agent_identity: string; call_purpose: string; }; contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }; custom_ambient_sound_asset_id?: string; custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }; data_storage_retention_days?: number; data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'; denoising_enhancement_level?: number; denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'; enable_backchannel?: boolean; enable_colloquial_model?: boolean; enable_dnc_detection?: boolean; enable_dynamic_responsiveness?: boolean; enable_dynamic_voice_speed?: boolean; enable_expressive_mode?: boolean; end_call_after_silence_ms?: number; expressive_emotion_tags?: string[]; expressive_mode_prompt?: string; fallback_voice_ids?: string[]; guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }; handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }; interruption_sensitivity?: number; is_published?: boolean; is_transfer_agent?: boolean; ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }; language?: string | string[]; max_call_duration_ms?: number; opt_in_signed_url?: boolean; pii_config?: { categories: string[]; mode: 'post_call'; }; post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]; post_call_analysis_model?: string; post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]; pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]; pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]; reminder_max_count?: number; reminder_trigger_ms?: number; responsiveness?: number; ring_duration_ms?: number; signed_url_expiration_ms?: number; stt_mode?: 'fast' | 'accurate' | 'custom'; timezone?: string; user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }; version_description?: string; version_title?: string; vocab_specialization?: 'general' | 'medical'; voice_model?: string; voice_speed?: number; voice_temperature?: number; voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }; volume?: number; webhook_events?: string[]; webhook_timeout_ms?: number; webhook_url?: string; }`\n\n  - `agent_id: string`\n  - `last_modification_timestamp: number`\n  - `response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }`\n  - `version: number`\n  - `voice_id: string`\n  - `agent_name?: string`\n  - `allow_dtmf_interruption?: boolean`\n  - `allow_user_dtmf?: boolean`\n  - `ambient_sound?: string`\n  - `ambient_sound_volume?: number`\n  - `assigned_tags?: string[]`\n  - `backchannel_frequency?: number`\n  - `backchannel_words?: string[]`\n  - `base_version?: number`\n  - `begin_message_delay_ms?: number`\n  - `boosted_keywords?: string[]`\n  - `call_screening_option?: { agent_identity: string; call_purpose: string; }`\n  - `contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }`\n  - `custom_ambient_sound_asset_id?: string`\n  - `custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }`\n  - `data_storage_retention_days?: number`\n  - `data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'`\n  - `denoising_enhancement_level?: number`\n  - `denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'`\n  - `enable_backchannel?: boolean`\n  - `enable_colloquial_model?: boolean`\n  - `enable_dnc_detection?: boolean`\n  - `enable_dynamic_responsiveness?: boolean`\n  - `enable_dynamic_voice_speed?: boolean`\n  - `enable_expressive_mode?: boolean`\n  - `end_call_after_silence_ms?: number`\n  - `expressive_emotion_tags?: string[]`\n  - `expressive_mode_prompt?: string`\n  - `fallback_voice_ids?: string[]`\n  - `guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }`\n  - `handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }`\n  - `interruption_sensitivity?: number`\n  - `is_published?: boolean`\n  - `is_transfer_agent?: boolean`\n  - `ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }`\n  - `language?: string | string[]`\n  - `max_call_duration_ms?: number`\n  - `opt_in_signed_url?: boolean`\n  - `pii_config?: { categories: string[]; mode: 'post_call'; }`\n  - `post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]`\n  - `post_call_analysis_model?: string`\n  - `post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]`\n  - `pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]`\n  - `pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]`\n  - `reminder_max_count?: number`\n  - `reminder_trigger_ms?: number`\n  - `responsiveness?: number`\n  - `ring_duration_ms?: number`\n  - `signed_url_expiration_ms?: number`\n  - `stt_mode?: 'fast' | 'accurate' | 'custom'`\n  - `timezone?: string`\n  - `user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }`\n  - `version_description?: string`\n  - `version_title?: string`\n  - `vocab_specialization?: 'general' | 'medical'`\n  - `voice_model?: string`\n  - `voice_speed?: number`\n  - `voice_temperature?: number`\n  - `voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }`\n  - `volume?: number`\n  - `webhook_events?: string[]`\n  - `webhook_timeout_ms?: number`\n  - `webhook_url?: string`\n\n### Example\n\n```typescript\nimport Retell from 'retell-sdk';\n\nconst client = new Retell();\n\nconst agentResponse = await client.agent.update('16b980523634a6dc504898cda492e939');\n\nconsole.log(agentResponse);\n```",
+      "## update\n\n`client.agent.update(agent_id: string, version?: string | number, agent_name?: string, allow_dtmf_interruption?: boolean, allow_user_dtmf?: boolean, ambient_sound?: string, ambient_sound_volume?: number, backchannel_frequency?: number, backchannel_words?: string[], begin_message_delay_ms?: number, boosted_keywords?: string[], call_screening_option?: { agent_identity: string; call_purpose: string; }, contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }, custom_ambient_sound_asset_id?: string, custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }, data_storage_retention_days?: number, data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only', denoising_enhancement_level?: number, denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation', enable_backchannel?: boolean, enable_colloquial_model?: boolean, enable_dnc_detection?: boolean, enable_dynamic_responsiveness?: boolean, enable_dynamic_voice_speed?: boolean, enable_expressive_mode?: boolean, end_call_after_silence_ms?: number, expressive_emotion_tags?: string[], expressive_mode_prompt?: string, fallback_voice_ids?: string[], guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }, handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }, interruption_sensitivity?: number, ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }, language?: string | string[], max_call_duration_ms?: number, opt_in_signed_url?: boolean, pii_config?: { categories: string[]; mode: 'post_call'; }, post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[], post_call_analysis_model?: string, post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[], pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[], pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[], reminder_max_count?: number, reminder_trigger_ms?: number, response_engine?: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }, responsiveness?: number, ring_duration_ms?: number, signed_url_expiration_ms?: number, stt_mode?: 'fast' | 'accurate' | 'custom', timezone?: string, user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }, version_description?: string, version_title?: string, vocab_specialization?: 'general' | 'medical', voice_id?: string, voice_model?: string, voice_speed?: number, voice_temperature?: number, voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }, volume?: number, webhook_events?: string[], webhook_timeout_ms?: number, webhook_url?: string): { agent_id: string; last_modification_timestamp: number; response_engine: object | object | object; version: number; voice_id: string; agent_name?: string; allow_dtmf_interruption?: boolean; allow_user_dtmf?: boolean; ambient_sound?: string; ambient_sound_volume?: number; assigned_tags?: string[]; backchannel_frequency?: number; backchannel_words?: string[]; base_version?: number; begin_message_delay_ms?: number; boosted_keywords?: string[]; call_screening_option?: object; contact_memory_config?: object; custom_ambient_sound_asset_id?: string; custom_stt_config?: object; data_storage_retention_days?: number; data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'; denoising_enhancement_level?: number; denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'; enable_backchannel?: boolean; enable_colloquial_model?: boolean; enable_dnc_detection?: boolean; enable_dynamic_responsiveness?: boolean; enable_dynamic_voice_speed?: boolean; enable_expressive_mode?: boolean; end_call_after_silence_ms?: number; expressive_emotion_tags?: string[]; expressive_mode_prompt?: string; fallback_voice_ids?: string[]; guardrail_config?: object; handbook_config?: object; interruption_sensitivity?: number; is_published?: boolean; is_transfer_agent?: boolean; ivr_option?: object; language?: string | string[]; max_call_duration_ms?: number; opt_in_signed_url?: boolean; pii_config?: object; post_call_analysis_data?: object | object | object | object | object[]; post_call_analysis_model?: string; post_session_tools?: object | object | object | object[]; pre_session_tools?: object | object | object[]; pronunciation_dictionary?: object[]; reminder_max_count?: number; reminder_trigger_ms?: number; responsiveness?: number; ring_duration_ms?: number; signed_url_expiration_ms?: number; stt_mode?: 'fast' | 'accurate' | 'custom'; timezone?: string; user_dtmf_options?: object; version_description?: string; version_title?: string; vocab_specialization?: 'general' | 'medical'; voice_model?: string; voice_speed?: number; voice_temperature?: number; voicemail_option?: object; volume?: number; webhook_events?: string[]; webhook_timeout_ms?: number; webhook_url?: string; }`\n\n**patch** `/update-agent/{agent_id}`\n\nUpdate a voice agent's own settings, such as voice, language and webhook; for chat agents use update-chat-agent. The prompt and the tools used during the conversation live on its response engine; change them with update-retell-llm or update-conversation-flow. Without `version` it edits the latest version. A published version cannot be edited, so create a new draft with create-agent-version first. New calls run the latest version unless the call or its number names an agent version, so they pick up the change; calls in progress keep the old settings.\n\n### Parameters\n\n- `agent_id: string`\n\n- `version?: string | number`\n  Agent version to update. Defaults to the latest version.\n\n- `agent_name?: string`\n  The name of the agent. Only used for your own reference.\n\n- `allow_dtmf_interruption?: boolean`\n  If set to true, DTMF input will interrupt the agent even when interruption_sensitivity is 0. Can be overridden per conversation or subagent node. Default to false.\n\n- `allow_user_dtmf?: boolean`\n  If set to true, DTMF input will be accepted and processed. If false, any DTMF input will be ignored. Default to true.\n\n- `ambient_sound?: string`\n  If set, will add ambient environment sound to the call to make experience more realistic. Currently supports the following options:\n\n- `coffee-shop`: Coffee shop ambience with people chatting in background. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/coffee-shop.wav)\n- `convention-hall`: Convention hall ambience, with some echo and people chatting in background. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/convention-hall.wav)\n- `summer-outdoor`: Summer outdoor ambience with cicada chirping. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/summer-outdoor.wav)\n- `mountain-outdoor`: Mountain outdoor ambience with birds singing. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/mountain-outdoor.wav)\n- `static-noise`: Constant static noise. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/static-noise.wav)\n- `call-center`: Call center work noise. [Listen to Ambience](https://retell-utils-public.s3.us-west-2.amazonaws.com/call-center.wav)\n- `custom`: Uploaded audio selected by `custom_ambient_sound_asset_id`, looped for the call.\nSet to `null` to remove ambient sound from this agent.\n\n\n- `ambient_sound_volume?: number`\n  If set, will control the volume of the ambient sound. Value ranging from [0,2]. Lower value means quieter ambient sound, while higher value means louder ambient sound. If unset, default value 1 will apply.\n\n- `backchannel_frequency?: number`\n  Only applicable when enable_backchannel is true. Controls how often the agent would backchannel when a backchannel is possible. Value ranging from [0,1]. Lower value means less frequent backchannel, while higher value means more frequent backchannel. If unset, default value 0.8 will apply.\n\n- `backchannel_words?: string[]`\n  Only applicable when enable_backchannel is true. A list of words that the agent would use as backchannel. If not set, default backchannel words will apply. Check out [backchannel default words](/agent/interaction-configuration#backchannel) for more details. Note that certain voices do not work too well with certain words, so it's recommended to experiment before adding any words.\n\n- `begin_message_delay_ms?: number`\n  If set, will delay the first message by the specified amount of milliseconds, so that it gives user more time to prepare to take the call. Valid range is [0, 5000]. If not set or set to 0, agent will speak immediately. Only applicable when agent speaks first.\n\n- `boosted_keywords?: string[]`\n  Provide a customized list of keywords to bias the transcriber model, so that these words are more likely to get transcribed. Commonly used for names, brands, street, etc. Entries may reference dynamic variables with `{{variable}}` syntax.\n\n- `call_screening_option?: { agent_identity: string; call_purpose: string; }`\n  If this option is set, the agent prompt will include call screen handling instructions for identity and call purpose questions. Set this to null to disable call screen prompt instructions.\n  - `agent_identity: string`\n    Identity the agent should provide when a call screen asks who is calling. Dynamic variables are supported.\n  - `call_purpose: string`\n    Purpose the agent should provide when a call screen asks why it is calling. Dynamic variables are supported.\n\n- `contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }`\n  Contact memory settings for phone calls and SMS chats. Creating an agent defaults enable_update to false and enable_read to true. Updates only change the supplied flags; omitted flags stay unchanged and an empty object has no effect. Set a flag to false to disable it. The configuration cannot be cleared. Existing agents without this configuration have both disabled.\n  - `enable_read?: boolean`\n    Automatically add saved contact memory to the agent prompt. Skippable nodes can use answers from the current conversation even when this setting is disabled. Contact dynamic variables, including contact_memory, remain available regardless of this setting.\n  - `enable_update?: boolean`\n    Rewrite the contact memory after each conversation. Cannot be enabled for payment agents. Requires storing conversation data. Chat agents must also have end_chat_after_silence_ms set.\n\n- `custom_ambient_sound_asset_id?: string`\n  Asset ID of the uploaded background audio. Required when `ambient_sound` is `custom`. Must reference an audio asset owned by the organization, uploaded through create-asset. Omitted fields preserve the existing selection. Switching to a preset or setting `ambient_sound` to null clears this reference.\n\n- `custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }`\n  Custom STT configuration. Only used when stt_mode is set to custom.\n  - `endpointing_ms: number`\n    Endpointing timeout in milliseconds. Minimum is 100 for Azure, 10 for Deepgram, 500 for Soniox, 100 for AssemblyAI, 100 for Muse. For AssemblyAI, this sets min_turn_silence (100-3000 ms). max_turn_silence adds half of this value, rounded to the nearest millisecond and bounded to 500-1000 ms, with a total cap of 3000 ms. Muse detects turn ends itself and ignores this value.\n  - `provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'`\n    ASR provider name.\n  - `model?: string`\n    STT model to pin for the custom provider. Deepgram offers nova-3 (Nova 3); vocab_specialization medical still selects Deepgram's medical model for English. Soniox offers stt-rt-v6 (Soniox v6) and stt-rt-v5 (Soniox v5). AssemblyAI offers universal-3-6-pro (Universal 3.6 Pro) and assemblyai-stt-3-7-realtime-agent (AssemblyAI 3.7 Agent). Azure offers azure-speech (Azure AI Speech). Omit to use the provider's default model.\n\n- `data_storage_retention_days?: number`\n  Number of days to retain call/chat data before automatic deletion. Must be between 1 and 730 days. If not set, data is retained forever (no automatic deletion).\n\n- `data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'`\n  Granular setting to manage how Retell stores sensitive data (transcripts, recordings, logs, etc.).\nThis replaces the deprecated `opt_out_sensitive_data_storage` field.\n- `everything`: Store all data including transcripts, recordings, and logs.\n- `everything_except_pii`: Store data without PII when PII is detected.\n- `basic_attributes_only`: Store only basic attributes; no transcripts/recordings/logs.\nIf not set, default value of \"everything\" will apply.\n\n\n- `denoising_enhancement_level?: number`\n  Controls the enhancement level for background voice cancellation. Set to 0 to bypass background voice cancellation without BVC charges. Value ranging from [0,1]. Only applicable when denoising_mode is noise-and-background-speech-cancellation. Defaults to 0.8 if no value is configured. Set to null to clear the configured value. Omitting this field preserves the existing value.\n\n- `denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'`\n  If set, determines what denoising mode to use. Use \"no-denoise\" to bypass all audio denoising. Default to noise-cancellation.\n\n- `enable_backchannel?: boolean`\n  Controls whether the agent would backchannel (agent interjects the speaker with phrases like \"yeah\", \"uh-huh\" to signify interest and engagement). Backchannel when enabled tends to show up more in longer user utterances. If not set, agent will not backchannel.\n\n- `enable_colloquial_model?: boolean`\n  Whether to rewrite generated responses with the separately billed colloquial model. This setting is independent of handbook selection and is not supported for speech-to-speech response engines. Defaults to false.\n\n- `enable_dnc_detection?: boolean`\n  If set to true, the agent recognizes requests to stop calling or contacting the user, confirms once, and on a clear yes ends the call with disconnection reason user_requested_dnc and sets do_not_call to true on the contact for the user's phone number. If unset, default value false will apply.\n\n- `enable_dynamic_responsiveness?: boolean`\n  If set to true, the agent will dynamically adjust how quickly it responds based on the user's speech rate and past turn-taking behavior in the call. If unset, default value false will apply.\n\n- `enable_dynamic_voice_speed?: boolean`\n  If set to true, will enable dynamic voice speed adjustment based on the user's speech rate and conversation context. If unset, default value false will apply.\n\n- `enable_expressive_mode?: boolean`\n  Master toggle for expressive mode. When true, the agent may add expressive voice tags to the audio it generates. Only applicable for platform voices. If unset, defaults to false.\n\n- `end_call_after_silence_ms?: number`\n  If users stay silent for a period after agent speech, end the call. The minimum value allowed is 10,000 ms (10 s). By default, this is set to 600000 (10 min).\n\n- `expressive_emotion_tags?: string[]`\n  The expressive voice tags Retell pre-teaches the model to use when enable_expressive_mode is true. Custom tags defined in the system prompt are still allowed. If empty, the agent follows general expressive guidance without a fixed tag set.\n\n- `expressive_mode_prompt?: string`\n  Custom expressive voice guidance to use instead of the default Retell expressive prompt when enable_expressive_mode is true. If omitted or blank, the default expressive prompt will be used.\n\n- `fallback_voice_ids?: string[]`\n  When TTS provider for the selected voice is experiencing outages, we would use fallback voices listed here for the agent. Voice id and the fallback voice ids must be from different TTS providers. The system would go through the list in order, if the first one in the list is also having outage, it would use the next one. Set to null to remove voice fallback for the agent.\n\n- `guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }`\n  Configuration for guardrail checks to detect and prevent prohibited topics in agent output and user input.\n  - `input_topics?: 'platform_integrity_jailbreaking'[]`\n    Selected prohibited user topic categories to check. When user messages contain these topics, the agent will respond with a placeholder message instead of processing the request.\n  - `output_topics?: string[]`\n    Selected prohibited agent topic categories to check. When agent messages contain these topics, they will be replaced with a placeholder message.\n\n- `handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }`\n  Enable and customize handbook prompts. Sending this field replaces the complete handbook configuration.\n  - `ai_disclosure?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `conversational?: { custom_prompt?: string; }`\n    Conversational handbook.\n  - `customer_support?: { custom_prompt?: string; }`\n    Customer Support handbook.\n  - `echo_verification?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `high_empathy?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `nato_phonetic_alphabet?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `natural_filler_words?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `scope_boundaries?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `smart_matching?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n  - `speech_normalization?: { custom_prompt?: string; }`\n    Configuration for an enabled handbook. Omit custom_prompt or set it to null to use the Retell-provided prompt. An empty string intentionally injects no prompt for this handbook.\n\n- `interruption_sensitivity?: number`\n  Controls how sensitive the agent is to user interruptions. Value ranging from [0,1]. Lower value means it will take longer / more words for user to interrupt agent, while higher value means it's easier for user to interrupt agent. If unset, default value 1 will apply. When this is set to 0, agent would never be interrupted.\n\n- `ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }`\n  If this option is set, the call will try to detect IVR in the first 3 minutes of the call. Actions defined will be applied when the IVR is detected. Set this to null to disable IVR detection.\n  - `action: { type: 'hangup'; }`\n  - `detection_prompt?: string`\n    Optionally describe what should be treated as an IVR. Leave as null to use the default definition.\n\n- `language?: string | string[]`\n  Specifies what language(s) the agent will operate in. Accepts either a single locale (e.g. `en-US`) or an array of locales for multilingual agents (e.g. `[\"en-US\",\"es-ES\"]`). If unset, defaults to `en-US`.\n\n- `max_call_duration_ms?: number`\n  Maximum allowed length for the call, will force end the call if reached. The minimum value allowed is 60,000 ms (1 min), and maximum value allowed is 7,200,000 (2 hours). By default, this is set to 3,600,000 (1 hour).\n\n- `opt_in_signed_url?: boolean`\n  Whether this agent opts in for signed URLs for public logs and recordings. When enabled, the generated URLs will include security signatures that restrict access and automatically expire after 24 hours.\n\n- `pii_config?: { categories: string[]; mode: 'post_call'; }`\n  Configuration for PII scrubbing from transcripts and recordings.\n  - `categories: string[]`\n    List of PII categories to scrub from transcripts and recordings. PII redaction is only active when this list is non-empty; an empty array means no PII scrubbing is performed.\n  - `mode: 'post_call'`\n    The processing mode for PII scrubbing. Currently only post-call is supported.\n\n- `post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]`\n  Post call analysis data to extract from the call. This data will augment the pre-defined variables extracted in the call analysis. This will be available after the call ends.\n\n- `post_call_analysis_model?: string`\n  The model to use for post call analysis. Defaults to tell-1 when the agent is created without one.\n\n- `post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]`\n  Integration (Agent Functions) tools run as a dependency graph during teardown, after post-call analysis. Each tool can be gated by a condition. On calls the graph is stopped after five minutes so teardown can finish. Set to null to clear.\n\n- `pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]`\n  Integration (Agent Functions) tools run as a dependency graph during session setup, before the agent's first message. Outputs are injected as dynamic variables. On calls the graph gets one minute unless an outbound caller will be dialed after setup, in which case it gets five minutes. Past that session initialization continues and any remaining tools finish in the background, so their outputs no longer reach the agent's prompt. Set to null to clear.\n\n- `pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]`\n  A list of words / phrases and their pronunciation to be used to guide the audio synthesize for consistent pronunciation. Check the dashboard to see what provider supports this feature. Set to null to remove pronunciation dictionary from this agent.\n\n- `reminder_max_count?: number`\n  If set, controls how many times agent would remind user when user is unresponsive. Must be a non negative integer. If unset, default value of 1 will apply (remind once). Set to 0 to disable agent from reminding.\n\n- `reminder_trigger_ms?: number`\n  If set (in milliseconds), will trigger a reminder to the agent to speak if the user has been silent for the specified duration after some agent speech. Must be a positive number. If unset, default value of 10000 ms (10 s) will apply.\n\n- `response_engine?: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }`\n  The Response Engine to attach to the agent. It is used to generate responses for the agent. You need to create a Response Engine first before attaching it to an agent.\n\n- `responsiveness?: number`\n  Controls how responsive is the agent. Value ranging from [0,1]. Lower value means less responsive agent (wait more, respond slower), while higher value means faster exchanges (respond when it can). If unset, default value 1 will apply.\n\n- `ring_duration_ms?: number`\n  If set, the phone ringing will last for the specified amount of milliseconds. This applies for both outbound call ringtime, and call transfer ringtime. Default to 30000 (30 s). Valid range is [5000, 300000].\n\n- `signed_url_expiration_ms?: number`\n  The expiration time for the signed url in milliseconds. Only applicable when opt_in_signed_url is true. If not set, default value of 86400000 (24 hours) will apply.\n\n- `stt_mode?: 'fast' | 'accurate' | 'custom'`\n  If set, determines whether speech to text should focus on latency or accuracy. Default to fast mode. When set to custom, custom_stt_config must be provided.\n\n- `timezone?: string`\n  IANA timezone for the agent (e.g. America/New_York). Defaults to America/Los_Angeles if not set.\n\n- `user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }`\n  - `digit_limit?: number`\n    The maximum number of digits allowed in the user's DTMF (Dual-Tone Multi-Frequency) input per turn. Once this limit is reached, the input is considered complete and a response will be generated immediately.\n  - `termination_key?: string`\n    A single key that signals the end of DTMF input. Acceptable values include any digit (0-9), the pound/hash symbol (#), or the asterisk (*).\n  - `timeout_ms?: number`\n    The time (in milliseconds) to wait for user DTMF input before timing out. The timer resets with each digit received.\n\n- `version_description?: string`\n  Optional description of the agent version. Used for your own reference and documentation.\n\n- `version_title?: string`\n  Optional title of the agent version. Used for your own reference.\n\n- `vocab_specialization?: 'general' | 'medical'`\n  If set, determines the vocabulary set to use for transcription. This setting only applies for English agents, for non English agent, this setting is a no-op. Default to general.\n\n- `voice_id?: string`\n  Unique voice id used for the agent. Use a `voice_id` from list-voices, or one returned by clone-voice or add-community-voice.\n\n- `voice_model?: string`\n  Select the voice model used for the selected voice. Each provider has a set of available voice models. Set to null to remove voice model selection, and default ones will apply. Check out dashboard for more details of each voice model.\n\n- `voice_speed?: number`\n  Controls speed of voice. Value ranging from [0.5,2]. Lower value means slower speech, while higher value means faster speech rate. If unset, default value 1 will apply.\n\n- `voice_temperature?: number`\n  Controls how stable the voice is. Value ranging from [0,2]. Lower value means more stable, and higher value means more variant speech generation. Check the dashboard to see what provider supports this feature. If unset, default value 1 will apply.\n\n- `voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }`\n  If this option is set, the call will try to detect voicemail in the first 3 minutes of the call. Actions defined (hangup, or leave a message) will be applied when the voicemail is detected. Set this to null to disable voicemail detection.\n  - `action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }`\n  - `detection_prompt?: string`\n    Optionally describe what should be treated as voicemail. Leave as null to use the default definition.\n\n- `volume?: number`\n  If set, will control the volume of the agent. Value ranging from [0,2]. Lower value means quieter agent speech, while higher value means louder agent speech. If unset, default value 1 will apply.\n\n- `webhook_events?: string[]`\n  Which webhook events this agent should receive. If not set, defaults to call_started, call_ended, call_analyzed.\n\n- `webhook_timeout_ms?: number`\n  The timeout for the webhook in milliseconds. If not set, default value of 10000 will apply.\n\n- `webhook_url?: string`\n  The webhook for agent to listen to call events. See what events it would get at [webhook doc](/features/webhook). If set, will binds webhook events for this agent to the specified url, and will ignore the account level webhook for this agent. Set to `null` to remove webhook url from this agent.\n\n### Returns\n\n- `{ agent_id: string; last_modification_timestamp: number; response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }; version: number; voice_id: string; agent_name?: string; allow_dtmf_interruption?: boolean; allow_user_dtmf?: boolean; ambient_sound?: string; ambient_sound_volume?: number; assigned_tags?: string[]; backchannel_frequency?: number; backchannel_words?: string[]; base_version?: number; begin_message_delay_ms?: number; boosted_keywords?: string[]; call_screening_option?: { agent_identity: string; call_purpose: string; }; contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }; custom_ambient_sound_asset_id?: string; custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }; data_storage_retention_days?: number; data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'; denoising_enhancement_level?: number; denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'; enable_backchannel?: boolean; enable_colloquial_model?: boolean; enable_dnc_detection?: boolean; enable_dynamic_responsiveness?: boolean; enable_dynamic_voice_speed?: boolean; enable_expressive_mode?: boolean; end_call_after_silence_ms?: number; expressive_emotion_tags?: string[]; expressive_mode_prompt?: string; fallback_voice_ids?: string[]; guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }; handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }; interruption_sensitivity?: number; is_published?: boolean; is_transfer_agent?: boolean; ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }; language?: string | string[]; max_call_duration_ms?: number; opt_in_signed_url?: boolean; pii_config?: { categories: string[]; mode: 'post_call'; }; post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]; post_call_analysis_model?: string; post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: object[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]; pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]; pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]; reminder_max_count?: number; reminder_trigger_ms?: number; responsiveness?: number; ring_duration_ms?: number; signed_url_expiration_ms?: number; stt_mode?: 'fast' | 'accurate' | 'custom'; timezone?: string; user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }; version_description?: string; version_title?: string; vocab_specialization?: 'general' | 'medical'; voice_model?: string; voice_speed?: number; voice_temperature?: number; voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }; volume?: number; webhook_events?: string[]; webhook_timeout_ms?: number; webhook_url?: string; }`\n\n  - `agent_id: string`\n  - `last_modification_timestamp: number`\n  - `response_engine: { llm_id: string; type: 'retell-llm'; version?: number; } | { llm_websocket_url: string; type: 'custom-llm'; } | { conversation_flow_id: string; type: 'conversation-flow'; version?: number; }`\n  - `version: number`\n  - `voice_id: string`\n  - `agent_name?: string`\n  - `allow_dtmf_interruption?: boolean`\n  - `allow_user_dtmf?: boolean`\n  - `ambient_sound?: string`\n  - `ambient_sound_volume?: number`\n  - `assigned_tags?: string[]`\n  - `backchannel_frequency?: number`\n  - `backchannel_words?: string[]`\n  - `base_version?: number`\n  - `begin_message_delay_ms?: number`\n  - `boosted_keywords?: string[]`\n  - `call_screening_option?: { agent_identity: string; call_purpose: string; }`\n  - `contact_memory_config?: { enable_read?: boolean; enable_update?: boolean; }`\n  - `custom_ambient_sound_asset_id?: string`\n  - `custom_stt_config?: { endpointing_ms: number; provider: 'azure' | 'deepgram' | 'soniox' | 'assemblyai' | 'muse'; model?: string; }`\n  - `data_storage_retention_days?: number`\n  - `data_storage_setting?: 'everything' | 'everything_except_pii' | 'basic_attributes_only'`\n  - `denoising_enhancement_level?: number`\n  - `denoising_mode?: 'no-denoise' | 'noise-cancellation' | 'noise-and-background-speech-cancellation'`\n  - `enable_backchannel?: boolean`\n  - `enable_colloquial_model?: boolean`\n  - `enable_dnc_detection?: boolean`\n  - `enable_dynamic_responsiveness?: boolean`\n  - `enable_dynamic_voice_speed?: boolean`\n  - `enable_expressive_mode?: boolean`\n  - `end_call_after_silence_ms?: number`\n  - `expressive_emotion_tags?: string[]`\n  - `expressive_mode_prompt?: string`\n  - `fallback_voice_ids?: string[]`\n  - `guardrail_config?: { input_topics?: 'platform_integrity_jailbreaking'[]; output_topics?: string[]; }`\n  - `handbook_config?: { ai_disclosure?: { custom_prompt?: string; }; conversational?: { custom_prompt?: string; }; customer_support?: { custom_prompt?: string; }; echo_verification?: { custom_prompt?: string; }; high_empathy?: { custom_prompt?: string; }; nato_phonetic_alphabet?: { custom_prompt?: string; }; natural_filler_words?: { custom_prompt?: string; }; scope_boundaries?: { custom_prompt?: string; }; smart_matching?: { custom_prompt?: string; }; speech_normalization?: { custom_prompt?: string; }; }`\n  - `interruption_sensitivity?: number`\n  - `is_published?: boolean`\n  - `is_transfer_agent?: boolean`\n  - `ivr_option?: { action: { type: 'hangup'; }; detection_prompt?: string; }`\n  - `language?: string | string[]`\n  - `max_call_duration_ms?: number`\n  - `opt_in_signed_url?: boolean`\n  - `pii_config?: { categories: string[]; mode: 'post_call'; }`\n  - `post_call_analysis_data?: { description: string; name: string; type: 'string'; conditional_prompt?: string; examples?: string[]; required?: boolean; } | { choices: string[]; description: string; name: string; type: 'enum'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'boolean'; conditional_prompt?: string; required?: boolean; } | { description: string; name: string; type: 'number'; conditional_prompt?: string; required?: boolean; } | { name: 'call_summary' | 'call_successful' | 'user_sentiment'; type: 'system-presets'; conditional_prompt?: string; description?: string; required?: boolean; }[]`\n  - `post_call_analysis_model?: string`\n  - `post_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { name: string; sms_content: { text?: string; type?: 'predefined'; } | { prompt?: string; type?: 'inferred'; } | { template: 'info_collection'; type: 'template'; }; type: 'send_sms'; condition?: { equations: { left: string; operator: '==' | '!=' | '>' | '>=' | '<' | '<=' | 'contains' | 'not_contains' | 'exists' | 'not_exist'; right?: string; }[]; operator: '||' | '&&'; type: 'equation'; }; depends_on?: string[]; description?: string; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; sms_destination?: { type: 'customer_number'; } | { phone_number: string; type: 'phone_number'; ignore_e164_validation?: boolean; } | object; sms_sender?: { type: 'current_number'; } | { type: 'retell_long_code'; } | object; speak_after_execution?: boolean; speak_during_execution?: boolean; }[]`\n  - `pre_session_tools?: { app_id: string; app_tool_template_name: string; name: string; provider: string; type: 'integration_app'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; output_selection?: { mode: 'all'; fields?: string[]; } | { fields: string[]; mode: 'subset'; }; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }[]; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; } | { name: string; type: 'custom'; url: string; args_at_root?: boolean; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; headers?: object; max_retry?: number; method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; parameter_type?: 'json' | 'form'; parameters?: { properties: object; type: 'object'; additionalProperties?: boolean; required?: string[]; }; query_params?: object; response_variables?: object; speak_after_execution?: boolean; speak_before_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; } | { code: string; name: string; type: 'code'; depends_on?: string[]; description?: string; enable_typing_sound?: boolean; execution_message_description?: string; execution_message_type?: 'prompt' | 'static_text'; execution_status_variable?: string; response_variables?: object; speak_after_execution?: boolean; speak_during_execution?: boolean; timeout_ms?: number; }[]`\n  - `pronunciation_dictionary?: { alphabet: 'ipa' | 'cmu' | 'pinyin' | 'jyutping'; phoneme: string; word: string; }[]`\n  - `reminder_max_count?: number`\n  - `reminder_trigger_ms?: number`\n  - `responsiveness?: number`\n  - `ring_duration_ms?: number`\n  - `signed_url_expiration_ms?: number`\n  - `stt_mode?: 'fast' | 'accurate' | 'custom'`\n  - `timezone?: string`\n  - `user_dtmf_options?: { digit_limit?: number; termination_key?: string; timeout_ms?: number; }`\n  - `version_description?: string`\n  - `version_title?: string`\n  - `vocab_specialization?: 'general' | 'medical'`\n  - `voice_model?: string`\n  - `voice_speed?: number`\n  - `voice_temperature?: number`\n  - `voicemail_option?: { action: { text: string; type: 'prompt'; } | { text: string; type: 'static_text'; } | { type: 'hangup'; } | { type: 'bridge_transfer'; }; detection_prompt?: string; }`\n  - `volume?: number`\n  - `webhook_events?: string[]`\n  - `webhook_timeout_ms?: number`\n  - `webhook_url?: string`\n\n### Example\n\n```typescript\nimport Retell from 'retell-sdk';\n\nconst client = new Retell();\n\nconst agentResponse = await client.agent.update('16b980523634a6dc504898cda492e939');\n\nconsole.log(agentResponse);\n```",
     perLanguage: {
       typescript: {
         method: 'client.agent.update',
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst agentResponse = await client.agent.update('16b980523634a6dc504898cda492e939', {\n  agent_name: 'Jarvis',\n});\n\nconsole.log(agentResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/update-agent/$AGENT_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "agent_name": "Jarvis",\n          "allow_dtmf_interruption": false,\n          "allow_user_dtmf": true,\n          "ambient_sound_volume": 1,\n          "backchannel_frequency": 0.9,\n          "backchannel_words": [\n            "yeah",\n            "uh-huh"\n          ],\n          "begin_message_delay_ms": 1000,\n          "boosted_keywords": [\n            "retell",\n            "kroger"\n          ],\n          "custom_ambient_sound_asset_id": "asset_abc123def456",\n          "data_storage_retention_days": 30,\n          "data_storage_setting": "everything",\n          "denoising_enhancement_level": 0.8,\n          "denoising_mode": "noise-cancellation",\n          "enable_backchannel": true,\n          "enable_dnc_detection": false,\n          "enable_dynamic_responsiveness": true,\n          "enable_dynamic_voice_speed": true,\n          "enable_expressive_mode": true,\n          "end_call_after_silence_ms": 600000,\n          "expressive_emotion_tags": [\n            "empathetic",\n            "excited",\n            "sigh",\n            "clear throat",\n            "emphasis"\n          ],\n          "expressive_mode_prompt": "Use [sigh] for thoughtful pauses and [excited] for good news.",\n          "fallback_voice_ids": [\n            "cartesia-Cimo",\n            "minimax-Cimo"\n          ],\n          "interruption_sensitivity": 1,\n          "ivr_option": {\n            "action": {\n              "type": "hangup"\n            }\n          },\n          "max_call_duration_ms": 3600000,\n          "opt_in_signed_url": true,\n          "post_call_analysis_model": "gpt-4.1-mini",\n          "reminder_max_count": 2,\n          "reminder_trigger_ms": 10000,\n          "response_engine": {\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n            "version": 0\n          },\n          "responsiveness": 1,\n          "ring_duration_ms": 30000,\n          "signed_url_expiration_ms": 86400000,\n          "stt_mode": "fast",\n          "timezone": "America/New_York",\n          "version_description": "Customer support agent for handling product inquiries",\n          "version_title": "Production hotfix",\n          "vocab_specialization": "general",\n          "voice_id": "retell-Cimo",\n          "voice_speed": 1,\n          "voice_temperature": 1,\n          "voicemail_option": {\n            "action": {\n              "text": "Please give us a callback tomorrow at 10am.",\n              "type": "static_text"\n            }\n          },\n          "volume": 1,\n          "webhook_timeout_ms": 10000,\n          "webhook_url": "https://webhook-url-here"\n        }\'',
+      },
       python: {
         method: 'agent.update',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nagent_response = client.agent.update(\n    agent_id="16b980523634a6dc504898cda492e939",\n    agent_name="Jarvis",\n)\nprint(agent_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/update-agent/$AGENT_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "agent_name": "Jarvis",\n          "allow_dtmf_interruption": false,\n          "allow_user_dtmf": true,\n          "ambient_sound_volume": 1,\n          "backchannel_frequency": 0.9,\n          "backchannel_words": [\n            "yeah",\n            "uh-huh"\n          ],\n          "begin_message_delay_ms": 1000,\n          "boosted_keywords": [\n            "retell",\n            "kroger"\n          ],\n          "custom_ambient_sound_asset_id": "asset_abc123def456",\n          "data_storage_retention_days": 30,\n          "data_storage_setting": "everything",\n          "denoising_enhancement_level": 0.8,\n          "denoising_mode": "noise-cancellation",\n          "enable_backchannel": true,\n          "enable_dnc_detection": false,\n          "enable_dynamic_responsiveness": true,\n          "enable_dynamic_voice_speed": true,\n          "enable_expressive_mode": true,\n          "end_call_after_silence_ms": 600000,\n          "expressive_emotion_tags": [\n            "empathetic",\n            "excited",\n            "sigh",\n            "clear throat",\n            "emphasis"\n          ],\n          "expressive_mode_prompt": "Use [sigh] for thoughtful pauses and [excited] for good news.",\n          "fallback_voice_ids": [\n            "cartesia-Cimo",\n            "minimax-Cimo"\n          ],\n          "interruption_sensitivity": 1,\n          "ivr_option": {\n            "action": {\n              "type": "hangup"\n            }\n          },\n          "max_call_duration_ms": 3600000,\n          "opt_in_signed_url": true,\n          "post_call_analysis_model": "gpt-4.1-mini",\n          "reminder_max_count": 2,\n          "reminder_trigger_ms": 10000,\n          "response_engine": {\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n            "version": 0\n          },\n          "responsiveness": 1,\n          "ring_duration_ms": 30000,\n          "signed_url_expiration_ms": 86400000,\n          "stt_mode": "fast",\n          "timezone": "America/New_York",\n          "version_description": "Customer support agent for handling product inquiries",\n          "version_title": "Production hotfix",\n          "vocab_specialization": "general",\n          "voice_id": "retell-Cimo",\n          "voice_speed": 1,\n          "voice_temperature": 1,\n          "voicemail_option": {\n            "action": {\n              "text": "Please give us a callback tomorrow at 10am.",\n              "type": "static_text"\n            }\n          },\n          "volume": 1,\n          "webhook_timeout_ms": 10000,\n          "webhook_url": "https://webhook-url-here"\n        }\'',
       },
     },
   },
@@ -1308,14 +1308,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.agent.delete('oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-agent/$AGENT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'agent.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.agent.delete(\n    "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-agent/$AGENT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1342,14 +1342,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.agent.publish('agent_xxx', { version: 15 });",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/publish-agent-version/$AGENT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "version": 15,\n          "version_description": "Hotfix for transfer timeout",\n          "version_title": "Hotfix"\n        }\'',
+      },
       python: {
         method: 'agent.publish',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.agent.publish(\n    agent_id="agent_xxx",\n    version=15,\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/publish-agent-version/$AGENT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "version": 15,\n          "version_description": "Hotfix for transfer timeout",\n          "version_title": "Hotfix"\n        }\'',
       },
     },
   },
@@ -1372,14 +1372,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.agent.createVersion('agent_xxx', { base_version: 12 });\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-agent-version/$AGENT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "base_version": 12\n        }\'',
+      },
       python: {
         method: 'agent.create_version',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.agent.create_version(\n    agent_id="agent_xxx",\n    base_version=12,\n)\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-agent-version/$AGENT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "base_version": 12\n        }\'',
       },
     },
   },
@@ -1400,14 +1400,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.agent.deleteVersion('agent_xxx', { version: 1 });",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-agent-version/$AGENT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'agent.delete_version',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.agent.delete_version(\n    agent_id="agent_xxx",\n    version=1,\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-agent-version/$AGENT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1435,14 +1435,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.agent.listVersions('16b980523634a6dc504898cda492e939');\n\nconsole.log(response.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/list-agent-versions/$AGENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'agent.list_versions',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.agent.list_versions(\n    agent_id="16b980523634a6dc504898cda492e939",\n)\nprint(response.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/list-agent-versions/$AGENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1465,14 +1465,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.agent.repair('16b980523634a6dc504898cda492e939');\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/repair-agent/$AGENT_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'agent.repair',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.agent.repair(\n    agent_id="16b980523634a6dc504898cda492e939",\n)\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/repair-agent/$AGENT_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1494,14 +1494,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.agent.getHandbookPresets();\n\nconsole.log(response.ai_disclosure);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-handbook-presets \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'agent.get_handbook_presets',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.agent.get_handbook_presets()\nprint(response.ai_disclosure)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-handbook-presets \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1524,14 +1524,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst agentRootResponse = await client.agent.getRoot('agent_xxx');\n\nconsole.log(agentRootResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-agent-root/$AGENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'agent.get_root',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nagent_root_response = client.agent.get_root(\n    "agent_xxx",\n)\nprint(agent_root_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-agent-root/$AGENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1557,14 +1557,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst agentRootResponse = await client.agent.updateRoot('agent_xxx');\n\nconsole.log(agentRootResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/update-agent-root/$AGENT_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "tags": {\n            "prod": {\n              "version": 3\n            }\n          }\n        }\'',
+      },
       python: {
         method: 'agent.update_root',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nagent_root_response = client.agent.update_root(\n    agent_id="agent_xxx",\n)\nprint(agent_root_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/update-agent-root/$AGENT_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "tags": {\n            "prod": {\n              "version": 3\n            }\n          }\n        }\'',
       },
     },
   },
@@ -1611,14 +1611,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst chatAgentResponse = await client.chatAgent.create({\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n});\n\nconsole.log(chatAgentResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-chat-agent \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "response_engine": {\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n            "version": 0\n          },\n          "agent_name": "Jarvis",\n          "auto_close_message": "Thank you for chatting. The conversation has ended.",\n          "data_storage_retention_days": 30,\n          "data_storage_setting": "everything",\n          "end_chat_after_silence_ms": 3600000,\n          "opt_in_signed_url": true,\n          "post_chat_analysis_model": "gpt-4.1-mini",\n          "signed_url_expiration_ms": 86400000,\n          "timezone": "America/New_York",\n          "version_title": "Production hotfix",\n          "webhook_timeout_ms": 10000,\n          "webhook_url": "https://webhook-url-here"\n        }\'',
+      },
       python: {
         method: 'chat_agent.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nchat_agent_response = client.chat_agent.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n)\nprint(chat_agent_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-chat-agent \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "response_engine": {\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n            "version": 0\n          },\n          "agent_name": "Jarvis",\n          "auto_close_message": "Thank you for chatting. The conversation has ended.",\n          "data_storage_retention_days": 30,\n          "data_storage_setting": "everything",\n          "end_chat_after_silence_ms": 3600000,\n          "opt_in_signed_url": true,\n          "post_chat_analysis_model": "gpt-4.1-mini",\n          "signed_url_expiration_ms": 86400000,\n          "timezone": "America/New_York",\n          "version_title": "Production hotfix",\n          "webhook_timeout_ms": 10000,\n          "webhook_url": "https://webhook-url-here"\n        }\'',
       },
     },
   },
@@ -1642,14 +1642,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst chatAgentResponse = await client.chatAgent.retrieve('16b980523634a6dc504898cda492e939');\n\nconsole.log(chatAgentResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-chat-agent/$AGENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'chat_agent.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nchat_agent_response = client.chat_agent.retrieve(\n    agent_id="16b980523634a6dc504898cda492e939",\n)\nprint(chat_agent_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-chat-agent/$AGENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1677,14 +1677,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst chatAgents = await client.chatAgent.list({\n  filter_criteria: {\n    channel: {\n      type: 'string',\n      op: 'eq',\n      value: 'voice',\n    },\n  },\n});\n\nconsole.log(chatAgents.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/list-agents \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'chat_agent.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nchat_agents = client.chat_agent.list(\n    filter_criteria={\n        "channel": {\n            "type": "string",\n            "op": "eq",\n            "value": "voice",\n        }\n    },\n)\nprint(chat_agents.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/list-agents \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1733,14 +1733,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst chatAgentResponse = await client.chatAgent.update('16b980523634a6dc504898cda492e939');\n\nconsole.log(chatAgentResponse.agent_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/update-chat-agent/$AGENT_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "agent_name": "Jarvis",\n          "auto_close_message": "Thank you for chatting. The conversation has ended.",\n          "data_storage_retention_days": 30,\n          "data_storage_setting": "everything",\n          "end_chat_after_silence_ms": 3600000,\n          "opt_in_signed_url": true,\n          "post_chat_analysis_model": "gpt-4.1-mini",\n          "response_engine": {\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n            "version": 0\n          },\n          "signed_url_expiration_ms": 86400000,\n          "timezone": "America/New_York",\n          "version_title": "Production hotfix",\n          "webhook_timeout_ms": 10000,\n          "webhook_url": "https://webhook-url-here"\n        }\'',
+      },
       python: {
         method: 'chat_agent.update',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nchat_agent_response = client.chat_agent.update(\n    agent_id="16b980523634a6dc504898cda492e939",\n)\nprint(chat_agent_response.agent_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/update-chat-agent/$AGENT_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "agent_name": "Jarvis",\n          "auto_close_message": "Thank you for chatting. The conversation has ended.",\n          "data_storage_retention_days": 30,\n          "data_storage_setting": "everything",\n          "end_chat_after_silence_ms": 3600000,\n          "opt_in_signed_url": true,\n          "post_chat_analysis_model": "gpt-4.1-mini",\n          "response_engine": {\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n            "version": 0\n          },\n          "signed_url_expiration_ms": 86400000,\n          "timezone": "America/New_York",\n          "version_title": "Production hotfix",\n          "webhook_timeout_ms": 10000,\n          "webhook_url": "https://webhook-url-here"\n        }\'',
       },
     },
   },
@@ -1761,14 +1761,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.chatAgent.delete('oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-chat-agent/$AGENT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'chat_agent.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.chat_agent.delete(\n    "oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-chat-agent/$AGENT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1795,14 +1795,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.chatAgent.publish('agent_xxx', { version: 15 });",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/publish-agent-version/$AGENT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "version": 15,\n          "version_description": "Hotfix for transfer timeout",\n          "version_title": "Hotfix"\n        }\'',
+      },
       python: {
         method: 'chat_agent.publish',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.chat_agent.publish(\n    agent_id="agent_xxx",\n    version=15,\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/publish-agent-version/$AGENT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "version": 15,\n          "version_description": "Hotfix for transfer timeout",\n          "version_title": "Hotfix"\n        }\'',
       },
     },
   },
@@ -1825,14 +1825,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.chatAgent.createVersion('agent_xxx', { base_version: 12 });\n\nconsole.log(response);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-agent-version/$AGENT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "base_version": 12\n        }\'',
+      },
       python: {
         method: 'chat_agent.create_version',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.chat_agent.create_version(\n    agent_id="agent_xxx",\n    base_version=12,\n)\nprint(response)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-agent-version/$AGENT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "base_version": 12\n        }\'',
       },
     },
   },
@@ -1853,14 +1853,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.chatAgent.deleteVersion('agent_xxx', { version: 1 });",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-agent-version/$AGENT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'chat_agent.delete_version',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.chat_agent.delete_version(\n    agent_id="agent_xxx",\n    version=1,\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-agent-version/$AGENT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1899,14 +1899,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst llmResponse = await client.llm.create();\n\nconsole.log(llmResponse.llm_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-retell-llm \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "allow_begin_message_interruption": false,\n          "begin_after_user_silence_ms": 2000,\n          "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",\n          "default_dynamic_variables": {\n            "customer_name": "John Doe"\n          },\n          "general_prompt": "You are ...",\n          "general_tools": [\n            {\n              "name": "end_call",\n              "type": "end_call",\n              "description": "End the call with user."\n            }\n          ],\n          "is_transfer_llm": false,\n          "starting_state": "information_collection",\n          "voice_prompt": "You are a friendly voice assistant for ..."\n        }\'',
+      },
       python: {
         method: 'llm.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nllm_response = client.llm.create()\nprint(llm_response.llm_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-retell-llm \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "allow_begin_message_interruption": false,\n          "begin_after_user_silence_ms": 2000,\n          "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",\n          "default_dynamic_variables": {\n            "customer_name": "John Doe"\n          },\n          "general_prompt": "You are ...",\n          "general_tools": [\n            {\n              "name": "end_call",\n              "type": "end_call",\n              "description": "End the call with user."\n            }\n          ],\n          "is_transfer_llm": false,\n          "starting_state": "information_collection",\n          "voice_prompt": "You are a friendly voice assistant for ..."\n        }\'',
       },
     },
   },
@@ -1929,14 +1929,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst llmResponse = await client.llm.retrieve('16b980523634a6dc504898cda492e939');\n\nconsole.log(llmResponse.llm_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-retell-llm/$LLM_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'llm.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nllm_response = client.llm.retrieve(\n    llm_id="16b980523634a6dc504898cda492e939",\n)\nprint(llm_response.llm_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-retell-llm/$LLM_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -1959,14 +1959,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst llms = await client.llm.list();\n\nconsole.log(llms.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/list-retell-llms \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'llm.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nllms = client.llm.list()\nprint(llms.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/list-retell-llms \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2007,14 +2007,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst llmResponse = await client.llm.update('16b980523634a6dc504898cda492e939', {\n  begin_message: 'Hey I am a virtual assistant calling from Retell Hospital.',\n});\n\nconsole.log(llmResponse.llm_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/update-retell-llm/$LLM_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "allow_begin_message_interruption": false,\n          "begin_after_user_silence_ms": 2000,\n          "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",\n          "default_dynamic_variables": {\n            "customer_name": "John Doe"\n          },\n          "general_prompt": "You are ...",\n          "general_tools": [\n            {\n              "name": "end_call",\n              "type": "end_call",\n              "description": "End the call with user."\n            }\n          ],\n          "is_transfer_llm": false,\n          "starting_state": "information_collection",\n          "voice_prompt": "You are a friendly voice assistant for ..."\n        }\'',
+      },
       python: {
         method: 'llm.update',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nllm_response = client.llm.update(\n    llm_id="16b980523634a6dc504898cda492e939",\n    begin_message="Hey I am a virtual assistant calling from Retell Hospital.",\n)\nprint(llm_response.llm_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/update-retell-llm/$LLM_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "allow_begin_message_interruption": false,\n          "begin_after_user_silence_ms": 2000,\n          "begin_message": "Hey I am a virtual assistant calling from Retell Hospital.",\n          "default_dynamic_variables": {\n            "customer_name": "John Doe"\n          },\n          "general_prompt": "You are ...",\n          "general_tools": [\n            {\n              "name": "end_call",\n              "type": "end_call",\n              "description": "End the call with user."\n            }\n          ],\n          "is_transfer_llm": false,\n          "starting_state": "information_collection",\n          "voice_prompt": "You are a friendly voice assistant for ..."\n        }\'',
       },
     },
   },
@@ -2035,14 +2035,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.llm.delete('oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-retell-llm/$LLM_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'llm.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.llm.delete(\n    llm_id="oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-retell-llm/$LLM_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2083,14 +2083,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst conversationFlowResponse = await client.conversationFlow.create({\n  nodes: [\n    {\n      id: 'start',\n      instruction: { text: 'Greet the customer and ask how you can help them.', type: 'prompt' },\n      type: 'conversation',\n    },\n  ],\n  start_speaker: 'agent',\n});\n\nconsole.log(conversationFlowResponse.conversation_flow_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-conversation-flow \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "nodes": [\n            {\n              "id": "start",\n              "instruction": {\n                "text": "Greet the customer and ask how you can help them.",\n                "type": "prompt"\n              },\n              "type": "conversation",\n              "edges": [\n                {\n                  "id": "edge_1",\n                  "transition_condition": {\n                    "prompt": "Customer wants to book appointment",\n                    "type": "prompt"\n                  },\n                  "destination_node_id": "book_appointment"\n                }\n              ]\n            }\n          ],\n          "start_speaker": "agent",\n          "begin_after_user_silence_ms": 2000,\n          "default_dynamic_variables": {\n            "company_name": "Retell Inc",\n            "support_hours": "9 AM - 5 PM"\n          },\n          "flex_mode": false,\n          "global_prompt": "You are a helpful customer service agent.",\n          "is_transfer_cf": false,\n          "knowledge_base_ids": [\n            "kb_001",\n            "kb_002"\n          ],\n          "start_node_id": "start",\n          "tools": [\n            {\n              "name": "get_customer_info",\n              "type": "custom",\n              "url": "https://api.example.com/customer",\n              "description": "Get customer information from database",\n              "method": "GET",\n              "tool_id": "tool_001"\n            }\n          ]\n        }\'',
+      },
       python: {
         method: 'conversation_flow.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nconversation_flow_response = client.conversation_flow.create(\n    nodes=[{\n        "id": "start",\n        "instruction": {\n            "text": "Greet the customer and ask how you can help them.",\n            "type": "prompt",\n        },\n        "type": "conversation",\n    }],\n    start_speaker="agent",\n)\nprint(conversation_flow_response.conversation_flow_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-conversation-flow \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "nodes": [\n            {\n              "id": "start",\n              "instruction": {\n                "text": "Greet the customer and ask how you can help them.",\n                "type": "prompt"\n              },\n              "type": "conversation",\n              "edges": [\n                {\n                  "id": "edge_1",\n                  "transition_condition": {\n                    "prompt": "Customer wants to book appointment",\n                    "type": "prompt"\n                  },\n                  "destination_node_id": "book_appointment"\n                }\n              ]\n            }\n          ],\n          "start_speaker": "agent",\n          "begin_after_user_silence_ms": 2000,\n          "default_dynamic_variables": {\n            "company_name": "Retell Inc",\n            "support_hours": "9 AM - 5 PM"\n          },\n          "flex_mode": false,\n          "global_prompt": "You are a helpful customer service agent.",\n          "is_transfer_cf": false,\n          "knowledge_base_ids": [\n            "kb_001",\n            "kb_002"\n          ],\n          "start_node_id": "start",\n          "tools": [\n            {\n              "name": "get_customer_info",\n              "type": "custom",\n              "url": "https://api.example.com/customer",\n              "description": "Get customer information from database",\n              "method": "GET",\n              "tool_id": "tool_001"\n            }\n          ]\n        }\'',
       },
     },
   },
@@ -2113,14 +2113,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst conversationFlowResponse = await client.conversationFlow.retrieve('conversation_flow_id');\n\nconsole.log(conversationFlowResponse.conversation_flow_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-conversation-flow/$CONVERSATION_FLOW_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'conversation_flow.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nconversation_flow_response = client.conversation_flow.retrieve(\n    conversation_flow_id="conversation_flow_id",\n)\nprint(conversation_flow_response.conversation_flow_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-conversation-flow/$CONVERSATION_FLOW_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2143,14 +2143,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst conversationFlows = await client.conversationFlow.list();\n\nconsole.log(conversationFlows.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/list-conversation-flows \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'conversation_flow.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nconversation_flows = client.conversation_flow.list()\nprint(conversation_flows.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/list-conversation-flows \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2193,14 +2193,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst conversationFlowResponse = await client.conversationFlow.update('conversation_flow_id');\n\nconsole.log(conversationFlowResponse.conversation_flow_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/update-conversation-flow/$CONVERSATION_FLOW_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "begin_after_user_silence_ms": 2000,\n          "default_dynamic_variables": {\n            "company_name": "Retell Inc",\n            "support_hours": "9 AM - 5 PM"\n          },\n          "flex_mode": false,\n          "global_prompt": "You are a helpful customer service agent.",\n          "is_transfer_cf": false,\n          "knowledge_base_ids": [\n            "kb_001",\n            "kb_002"\n          ],\n          "nodes": [\n            {\n              "id": "start",\n              "instruction": {\n                "text": "Greet the customer and ask how you can help them.",\n                "type": "prompt"\n              },\n              "type": "conversation",\n              "edges": [\n                {\n                  "id": "edge_1",\n                  "transition_condition": {\n                    "prompt": "Customer wants to book appointment",\n                    "type": "prompt"\n                  },\n                  "destination_node_id": "book_appointment"\n                }\n              ]\n            }\n          ],\n          "start_node_id": "start",\n          "start_speaker": "agent",\n          "tools": [\n            {\n              "name": "get_customer_info",\n              "type": "custom",\n              "url": "https://api.example.com/customer",\n              "description": "Get customer information from database",\n              "method": "GET",\n              "tool_id": "tool_001"\n            }\n          ]\n        }\'',
+      },
       python: {
         method: 'conversation_flow.update',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nconversation_flow_response = client.conversation_flow.update(\n    conversation_flow_id="conversation_flow_id",\n)\nprint(conversation_flow_response.conversation_flow_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/update-conversation-flow/$CONVERSATION_FLOW_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "begin_after_user_silence_ms": 2000,\n          "default_dynamic_variables": {\n            "company_name": "Retell Inc",\n            "support_hours": "9 AM - 5 PM"\n          },\n          "flex_mode": false,\n          "global_prompt": "You are a helpful customer service agent.",\n          "is_transfer_cf": false,\n          "knowledge_base_ids": [\n            "kb_001",\n            "kb_002"\n          ],\n          "nodes": [\n            {\n              "id": "start",\n              "instruction": {\n                "text": "Greet the customer and ask how you can help them.",\n                "type": "prompt"\n              },\n              "type": "conversation",\n              "edges": [\n                {\n                  "id": "edge_1",\n                  "transition_condition": {\n                    "prompt": "Customer wants to book appointment",\n                    "type": "prompt"\n                  },\n                  "destination_node_id": "book_appointment"\n                }\n              ]\n            }\n          ],\n          "start_node_id": "start",\n          "start_speaker": "agent",\n          "tools": [\n            {\n              "name": "get_customer_info",\n              "type": "custom",\n              "url": "https://api.example.com/customer",\n              "description": "Get customer information from database",\n              "method": "GET",\n              "tool_id": "tool_001"\n            }\n          ]\n        }\'',
       },
     },
   },
@@ -2221,14 +2221,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.conversationFlow.delete('conversation_flow_id');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-conversation-flow/$CONVERSATION_FLOW_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'conversation_flow.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.conversation_flow.delete(\n    conversation_flow_id="conversation_flow_id",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-conversation-flow/$CONVERSATION_FLOW_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2260,14 +2260,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst conversationFlowComponentResponse = await client.conversationFlowComponent.create({\n  name: 'Customer Information Collector',\n  nodes: [\n    {\n      id: 'collect_info',\n      instruction: {\n        text: 'Ask the customer for their name and contact information.',\n        type: 'prompt',\n      },\n      type: 'conversation',\n    },\n  ],\n});\n\nconsole.log(conversationFlowComponentResponse.conversation_flow_component_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-conversation-flow-component \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "name": "Customer Information Collector",\n          "nodes": [\n            {\n              "id": "collect_info",\n              "instruction": {\n                "text": "Ask the customer for their name and contact information.",\n                "type": "prompt"\n              },\n              "type": "conversation"\n            }\n          ],\n          "flex_mode": false,\n          "start_node_id": "collect_info",\n          "tools": [\n            {\n              "name": "get_customer_info",\n              "type": "custom",\n              "url": "https://api.example.com/customer",\n              "description": "Get customer information from database",\n              "method": "GET",\n              "tool_id": "tool_001"\n            }\n          ]\n        }\'',
+      },
       python: {
         method: 'conversation_flow_component.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nconversation_flow_component_response = client.conversation_flow_component.create(\n    name="Customer Information Collector",\n    nodes=[{\n        "id": "collect_info",\n        "instruction": {\n            "text": "Ask the customer for their name and contact information.",\n            "type": "prompt",\n        },\n        "type": "conversation",\n    }],\n)\nprint(conversation_flow_component_response.conversation_flow_component_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-conversation-flow-component \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "name": "Customer Information Collector",\n          "nodes": [\n            {\n              "id": "collect_info",\n              "instruction": {\n                "text": "Ask the customer for their name and contact information.",\n                "type": "prompt"\n              },\n              "type": "conversation"\n            }\n          ],\n          "flex_mode": false,\n          "start_node_id": "collect_info",\n          "tools": [\n            {\n              "name": "get_customer_info",\n              "type": "custom",\n              "url": "https://api.example.com/customer",\n              "description": "Get customer information from database",\n              "method": "GET",\n              "tool_id": "tool_001"\n            }\n          ]\n        }\'',
       },
     },
   },
@@ -2290,14 +2290,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst conversationFlowComponentResponse = await client.conversationFlowComponent.retrieve(\n  'conversation_flow_component_id',\n);\n\nconsole.log(conversationFlowComponentResponse.conversation_flow_component_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-conversation-flow-component/$CONVERSATION_FLOW_COMPONENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'conversation_flow_component.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nconversation_flow_component_response = client.conversation_flow_component.retrieve(\n    "conversation_flow_component_id",\n)\nprint(conversation_flow_component_response.conversation_flow_component_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-conversation-flow-component/$CONVERSATION_FLOW_COMPONENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2320,14 +2320,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst conversationFlowComponents = await client.conversationFlowComponent.list();\n\nconsole.log(conversationFlowComponents.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/list-conversation-flow-components \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'conversation_flow_component.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nconversation_flow_components = client.conversation_flow_component.list()\nprint(conversation_flow_components.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/list-conversation-flow-components \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2361,14 +2361,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst conversationFlowComponentResponse = await client.conversationFlowComponent.update(\n  'conversation_flow_component_id',\n);\n\nconsole.log(conversationFlowComponentResponse.conversation_flow_component_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/update-conversation-flow-component/$CONVERSATION_FLOW_COMPONENT_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "flex_mode": false,\n          "name": "Customer Information Collector",\n          "nodes": [\n            {\n              "id": "collect_info",\n              "instruction": {\n                "text": "Ask the customer for their name and contact information.",\n                "type": "prompt"\n              },\n              "type": "conversation"\n            }\n          ],\n          "start_node_id": "collect_info",\n          "tools": [\n            {\n              "name": "get_customer_info",\n              "type": "custom",\n              "url": "https://api.example.com/customer",\n              "description": "Get customer information from database",\n              "method": "GET",\n              "tool_id": "tool_001"\n            }\n          ]\n        }\'',
+      },
       python: {
         method: 'conversation_flow_component.update',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nconversation_flow_component_response = client.conversation_flow_component.update(\n    conversation_flow_component_id="conversation_flow_component_id",\n)\nprint(conversation_flow_component_response.conversation_flow_component_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/update-conversation-flow-component/$CONVERSATION_FLOW_COMPONENT_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "flex_mode": false,\n          "name": "Customer Information Collector",\n          "nodes": [\n            {\n              "id": "collect_info",\n              "instruction": {\n                "text": "Ask the customer for their name and contact information.",\n                "type": "prompt"\n              },\n              "type": "conversation"\n            }\n          ],\n          "start_node_id": "collect_info",\n          "tools": [\n            {\n              "name": "get_customer_info",\n              "type": "custom",\n              "url": "https://api.example.com/customer",\n              "description": "Get customer information from database",\n              "method": "GET",\n              "tool_id": "tool_001"\n            }\n          ]\n        }\'',
       },
     },
   },
@@ -2390,14 +2390,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.conversationFlowComponent.delete('conversation_flow_component_id');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-conversation-flow-component/$CONVERSATION_FLOW_COMPONENT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'conversation_flow_component.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.conversation_flow_component.delete(\n    "conversation_flow_component_id",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-conversation-flow-component/$CONVERSATION_FLOW_COMPONENT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2429,14 +2429,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst knowledgeBaseResponse = await client.knowledgeBase.create({\n  knowledge_base_name: 'Sample KB',\n});\n\nconsole.log(knowledgeBaseResponse.knowledge_base_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-knowledge-base \\\n    -H \'Content-Type: multipart/form-data\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -F knowledge_base_name=\'Sample KB\' \\\n    -F enable_auto_refresh=true \\\n    -F knowledge_base_urls=\'["https://www.example.com","https://www.retellai.com"]\' \\\n    -F max_chunk_size=2000 \\\n    -F min_chunk_size=400',
+      },
       python: {
         method: 'knowledge_base.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nknowledge_base_response = client.knowledge_base.create(\n    knowledge_base_name="Sample KB",\n)\nprint(knowledge_base_response.knowledge_base_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-knowledge-base \\\n    -H \'Content-Type: multipart/form-data\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -F knowledge_base_name=\'Sample KB\' \\\n    -F enable_auto_refresh=true \\\n    -F knowledge_base_urls=\'["https://www.example.com","https://www.retellai.com"]\' \\\n    -F max_chunk_size=2000 \\\n    -F min_chunk_size=400',
       },
     },
   },
@@ -2459,14 +2459,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst knowledgeBaseResponse = await client.knowledgeBase.retrieve('kb_1234567890');\n\nconsole.log(knowledgeBaseResponse.knowledge_base_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-knowledge-base/$KNOWLEDGE_BASE_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'knowledge_base.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nknowledge_base_response = client.knowledge_base.retrieve(\n    "kb_1234567890",\n)\nprint(knowledge_base_response.knowledge_base_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-knowledge-base/$KNOWLEDGE_BASE_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2488,14 +2488,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst knowledgeBaseResponses = await client.knowledgeBase.list();\n\nconsole.log(knowledgeBaseResponses);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/list-knowledge-bases \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'knowledge_base.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nknowledge_base_responses = client.knowledge_base.list()\nprint(knowledge_base_responses)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/list-knowledge-bases \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2516,14 +2516,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.knowledgeBase.delete('kb_1234567890');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-knowledge-base/$KNOWLEDGE_BASE_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'knowledge_base.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.knowledge_base.delete(\n    "kb_1234567890",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-knowledge-base/$KNOWLEDGE_BASE_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2551,14 +2551,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst knowledgeBaseResponse = await client.knowledgeBase.addSources('kb_1234567890');\n\nconsole.log(knowledgeBaseResponse.knowledge_base_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/add-knowledge-base-sources/$KNOWLEDGE_BASE_ID \\\n    -H \'Content-Type: multipart/form-data\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -F knowledge_base_urls=\'["https://www.example.com","https://www.retellai.com"]\'',
+      },
       python: {
         method: 'knowledge_base.add_sources',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nknowledge_base_response = client.knowledge_base.add_sources(\n    knowledge_base_id="kb_1234567890",\n)\nprint(knowledge_base_response.knowledge_base_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/add-knowledge-base-sources/$KNOWLEDGE_BASE_ID \\\n    -H \'Content-Type: multipart/form-data\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -F knowledge_base_urls=\'["https://www.example.com","https://www.retellai.com"]\'',
       },
     },
   },
@@ -2581,14 +2581,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst knowledgeBaseResponse = await client.knowledgeBase.deleteSource('source_1234567890', {\n  knowledge_base_id: 'kb_1234567890',\n});\n\nconsole.log(knowledgeBaseResponse.knowledge_base_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-knowledge-base-source/$KNOWLEDGE_BASE_ID/source/$SOURCE_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'knowledge_base.delete_source',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nknowledge_base_response = client.knowledge_base.delete_source(\n    source_id="source_1234567890",\n    knowledge_base_id="kb_1234567890",\n)\nprint(knowledge_base_response.knowledge_base_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-knowledge-base-source/$KNOWLEDGE_BASE_ID/source/$SOURCE_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2610,14 +2610,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.knowledgeBase.refresh('knowledge_base_1234567890');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/refresh-knowledge-base/$KNOWLEDGE_BASE_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'knowledge_base.refresh',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.knowledge_base.refresh(\n    "knowledge_base_1234567890",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/refresh-knowledge-base/$KNOWLEDGE_BASE_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2646,14 +2646,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst voiceResponse = await client.voice.addResource({\n  provider_voice_id: 'provider_voice_id',\n  voice_name: 'x',\n});\n\nconsole.log(voiceResponse.provider);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/add-community-voice \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "provider_voice_id": "provider_voice_id",\n          "voice_name": "x"\n        }\'',
+      },
       python: {
         method: 'voice.add_resource',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nvoice_response = client.voice.add_resource(\n    provider_voice_id="provider_voice_id",\n    voice_name="x",\n)\nprint(voice_response.provider)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/add-community-voice \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "provider_voice_id": "provider_voice_id",\n          "voice_name": "x"\n        }\'',
       },
     },
   },
@@ -2668,27 +2668,28 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     params: [
       'files: string[];',
       'voice_name: string;',
-      "voice_provider: 'elevenlabs' | 'cartesia' | 'minimax' | 'fish_audio' | 'platform' | 'inworld';",
+      "voice_provider: 'elevenlabs' | 'cartesia' | 'minimax' | 'fish_audio' | 'platform' | 'inworld' | 'openai' | 'xai';",
+      'consent_recording?: string;',
       "gender?: 'male' | 'female' | 'neutral';",
     ],
     response:
       "{ gender: 'male' | 'female' | 'neutral'; provider: 'elevenlabs' | 'openai' | 'cartesia' | 'minimax' | 'fish_audio' | 'inworld' | 'platform' | 'xai'; voice_id: string; voice_name: string; accent?: string; age?: string; avatar_url?: string; preview_audio_url?: string; }",
     markdown:
-      "## clone\n\n`client.voice.clone(files: string[], voice_name: string, voice_provider: 'elevenlabs' | 'cartesia' | 'minimax' | 'fish_audio' | 'platform' | 'inworld', gender?: 'male' | 'female' | 'neutral'): { gender: 'male' | 'female' | 'neutral'; provider: 'elevenlabs' | 'openai' | 'cartesia' | 'minimax' | 'fish_audio' | 'inworld' | 'platform' | 'xai'; voice_id: string; voice_name: string; accent?: string; age?: string; avatar_url?: string; preview_audio_url?: string; }`\n\n**post** `/clone-voice`\n\nClone a voice from audio files\n\n### Parameters\n\n- `files: string[]`\n  Audio files to use for voice cloning. Up to 25 files allowed. For Cartesia and MiniMax, only 1 file is supported. For Inworld, up to 3 files are supported.\n\n- `voice_name: string`\n  Name for the cloned voice\n\n- `voice_provider: 'elevenlabs' | 'cartesia' | 'minimax' | 'fish_audio' | 'platform' | 'inworld'`\n  Voice provider to use for cloning.\n\n- `gender?: 'male' | 'female' | 'neutral'`\n  Gender of voice.\n\n### Returns\n\n- `{ gender: 'male' | 'female' | 'neutral'; provider: 'elevenlabs' | 'openai' | 'cartesia' | 'minimax' | 'fish_audio' | 'inworld' | 'platform' | 'xai'; voice_id: string; voice_name: string; accent?: string; age?: string; avatar_url?: string; preview_audio_url?: string; }`\n\n  - `gender: 'male' | 'female' | 'neutral'`\n  - `provider: 'elevenlabs' | 'openai' | 'cartesia' | 'minimax' | 'fish_audio' | 'inworld' | 'platform' | 'xai'`\n  - `voice_id: string`\n  - `voice_name: string`\n  - `accent?: string`\n  - `age?: string`\n  - `avatar_url?: string`\n  - `preview_audio_url?: string`\n\n### Example\n\n```typescript\nimport Retell from 'retell-sdk';\n\nconst client = new Retell();\n\nconst voiceResponse = await client.voice.clone({\n  files: [fs.createReadStream('path/to/file')],\n  voice_name: 'x',\n  voice_provider: 'elevenlabs',\n});\n\nconsole.log(voiceResponse);\n```",
+      "## clone\n\n`client.voice.clone(files: string[], voice_name: string, voice_provider: 'elevenlabs' | 'cartesia' | 'minimax' | 'fish_audio' | 'platform' | 'inworld' | 'openai' | 'xai', consent_recording?: string, gender?: 'male' | 'female' | 'neutral'): { gender: 'male' | 'female' | 'neutral'; provider: 'elevenlabs' | 'openai' | 'cartesia' | 'minimax' | 'fish_audio' | 'inworld' | 'platform' | 'xai'; voice_id: string; voice_name: string; accent?: string; age?: string; avatar_url?: string; preview_audio_url?: string; }`\n\n**post** `/clone-voice`\n\nClone a voice from audio files\n\n### Parameters\n\n- `files: string[]`\n  Audio files to use for voice cloning. Up to 25 files allowed. For Cartesia, MiniMax, OpenAI and xAI, only 1 file is supported. For Inworld, up to 3 files are supported.\n\n- `voice_name: string`\n  Name for the cloned voice\n\n- `voice_provider: 'elevenlabs' | 'cartesia' | 'minimax' | 'fish_audio' | 'platform' | 'inworld' | 'openai' | 'xai'`\n  Voice provider to use for cloning. `openai` and `xai` are available to Enterprise customers; other customers can contact support to enable them. An `openai` clone works only with GPT Live models, and an `xai` clone only with Grok speech-to-speech models.\n\n- `consent_recording?: string`\n  Required for OpenAI. A recording of the same speaker reading, word for word, \"I am the owner of this voice and I consent to OpenAI using this voice to create a synthetic voice model.\"\n\n- `gender?: 'male' | 'female' | 'neutral'`\n  Gender of voice. Required for `openai` and `xai`.\n\n### Returns\n\n- `{ gender: 'male' | 'female' | 'neutral'; provider: 'elevenlabs' | 'openai' | 'cartesia' | 'minimax' | 'fish_audio' | 'inworld' | 'platform' | 'xai'; voice_id: string; voice_name: string; accent?: string; age?: string; avatar_url?: string; preview_audio_url?: string; }`\n\n  - `gender: 'male' | 'female' | 'neutral'`\n  - `provider: 'elevenlabs' | 'openai' | 'cartesia' | 'minimax' | 'fish_audio' | 'inworld' | 'platform' | 'xai'`\n  - `voice_id: string`\n  - `voice_name: string`\n  - `accent?: string`\n  - `age?: string`\n  - `avatar_url?: string`\n  - `preview_audio_url?: string`\n\n### Example\n\n```typescript\nimport Retell from 'retell-sdk';\n\nconst client = new Retell();\n\nconst voiceResponse = await client.voice.clone({\n  files: [fs.createReadStream('path/to/file')],\n  voice_name: 'x',\n  voice_provider: 'elevenlabs',\n});\n\nconsole.log(voiceResponse);\n```",
     perLanguage: {
       typescript: {
         method: 'client.voice.clone',
         example:
-          "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst voiceResponse = await client.voice.clone({\n  files: [fs.createReadStream('path/to/file')],\n  voice_name: 'x',\n  voice_provider: 'elevenlabs',\n});\n\nconsole.log(voiceResponse.provider);",
+          "import fs from 'fs';\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst voiceResponse = await client.voice.clone({\n  files: [fs.createReadStream('path/to/file')],\n  voice_name: 'x',\n  voice_provider: 'elevenlabs',\n});\n\nconsole.log(voiceResponse.provider);",
+      },
+      http: {
+        example:
+          'curl https://api.retellai.com/clone-voice \\\n    -H \'Content-Type: multipart/form-data\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -F files=\'["Example data"]\' \\\n    -F voice_name=x \\\n    -F voice_provider=elevenlabs',
       },
       python: {
         method: 'voice.clone',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nvoice_response = client.voice.clone(\n    files=[b"Example data"],\n    voice_name="x",\n    voice_provider="elevenlabs",\n)\nprint(voice_response.provider)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/clone-voice \\\n    -H \'Content-Type: multipart/form-data\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -F files=\'["Example data"]\' \\\n    -F voice_name=x \\\n    -F voice_provider=elevenlabs',
       },
     },
   },
@@ -2711,14 +2712,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst voiceResponse = await client.voice.retrieve('retell-Cimo');\n\nconsole.log(voiceResponse.provider);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-voice/$VOICE_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'voice.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nvoice_response = client.voice.retrieve(\n    "retell-Cimo",\n)\nprint(voice_response.provider)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-voice/$VOICE_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2740,14 +2741,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst voiceResponses = await client.voice.list();\n\nconsole.log(voiceResponses);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/list-voices \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'voice.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nvoice_responses = client.voice.list()\nprint(voice_responses)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/list-voices \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2773,14 +2774,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.voice.search({ search_query: 'search_query' });\n\nconsole.log(response.voices);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/search-community-voice \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "search_query": "search_query"\n        }\'',
+      },
       python: {
         method: 'voice.search',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.voice.search(\n    search_query="search_query",\n)\nprint(response.voices)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/search-community-voice \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "search_query": "search_query"\n        }\'',
       },
     },
   },
@@ -2804,14 +2805,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import fs from 'fs';\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst asset = await client.asset.create({ file: fs.createReadStream('path/to/file') });\n\nconsole.log(asset.asset_id);",
       },
+      http: {
+        example:
+          "curl https://api.retellai.com/create-asset \\\n    -H 'Content-Type: multipart/form-data' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -F 'file=@/path/to/file'",
+      },
       python: {
         method: 'asset.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nasset = client.asset.create(\n    file=b"Example data",\n)\nprint(asset.asset_id)',
-      },
-      http: {
-        example:
-          "curl https://api.retellai.com/create-asset \\\n    -H 'Content-Type: multipart/form-data' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -F 'file=@/path/to/file'",
       },
     },
   },
@@ -2833,14 +2834,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst concurrency = await client.concurrency.retrieve();\n\nconsole.log(concurrency.base_concurrency);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-concurrency \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'concurrency.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nconcurrency = client.concurrency.retrieve()\nprint(concurrency.base_concurrency)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-concurrency \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2861,14 +2862,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst identity = await client.identity.retrieve();\n\nconsole.log(identity.org_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-api-key-info \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'identity.retrieve',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nidentity = client.identity.retrieve()\nprint(identity.org_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-api-key-info \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2891,14 +2892,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst exportRequests = await client.exportRequest.list();\n\nconsole.log(exportRequests.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/list-export-requests \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'export_request.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nexport_requests = client.export_request.list()\nprint(export_requests.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/list-export-requests \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -2929,14 +2930,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst batchCallResponse = await client.batchCall.createBatchCall({\n  from_number: '+14157774444',\n  tasks: [{ to_number: '+12137774445' }],\n});\n\nconsole.log(batchCallResponse.batch_call_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-batch-call \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --retry 0 \\\n    --max-time 300 \\\n    -d \'{\n          "from_number": "+14157774444",\n          "tasks": [\n            {\n              "to_number": "+12137774445"\n            }\n          ],\n          "name": "First batch call",\n          "trigger_timestamp": 1735718400000\n        }\'',
+      },
       python: {
         method: 'batch_call.create_batch_call',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nbatch_call_response = client.batch_call.create_batch_call(\n    from_number="+14157774444",\n    tasks=[{\n        "to_number": "+12137774445"\n    }],\n)\nprint(batch_call_response.batch_call_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-batch-call \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --retry 0 \\\n    --max-time 300 \\\n    -d \'{\n          "from_number": "+14157774444",\n          "tasks": [\n            {\n              "to_number": "+12137774445"\n            }\n          ],\n          "name": "First batch call",\n          "trigger_timestamp": 1735718400000\n        }\'',
       },
     },
   },
@@ -2968,14 +2969,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst testCaseDefinitionResponse = await client.tests.createTestCaseDefinition({\n  metrics: ['string'],\n  name: 'name',\n  response_engine: { llm_id: 'llm_id', type: 'retell-llm' },\n  user_prompt: 'user_prompt',\n});\n\nconsole.log(testCaseDefinitionResponse.test_case_definition_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-test-case-definition \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "metrics": [\n            "string"\n          ],\n          "name": "name",\n          "response_engine": {\n            "llm_id": "llm_id",\n            "type": "retell-llm"\n          },\n          "user_prompt": "user_prompt"\n        }\'',
+      },
       python: {
         method: 'tests.create_test_case_definition',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ntest_case_definition_response = client.tests.create_test_case_definition(\n    metrics=["string"],\n    name="name",\n    response_engine={\n        "llm_id": "llm_id",\n        "type": "retell-llm",\n    },\n    user_prompt="user_prompt",\n)\nprint(test_case_definition_response.test_case_definition_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-test-case-definition \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "metrics": [\n            "string"\n          ],\n          "name": "name",\n          "response_engine": {\n            "llm_id": "llm_id",\n            "type": "retell-llm"\n          },\n          "user_prompt": "user_prompt"\n        }\'',
       },
     },
   },
@@ -2998,14 +2999,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst testCaseDefinitionResponse = await client.tests.getTestCaseDefinition(\n  'test_case_definition_id',\n);\n\nconsole.log(testCaseDefinitionResponse.test_case_definition_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-test-case-definition/$TEST_CASE_DEFINITION_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'tests.get_test_case_definition',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ntest_case_definition_response = client.tests.get_test_case_definition(\n    "test_case_definition_id",\n)\nprint(test_case_definition_response.test_case_definition_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-test-case-definition/$TEST_CASE_DEFINITION_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3034,14 +3035,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.tests.listTestCaseDefinitions({ type: 'retell-llm' });\n\nconsole.log(response.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/list-test-case-definitions \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'tests.list_test_case_definitions',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.tests.list_test_case_definitions(\n    type="retell-llm",\n)\nprint(response.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/list-test-case-definitions \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3073,14 +3074,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst testCaseDefinitionResponse = await client.tests.updateTestCaseDefinition(\n  'test_case_definition_id',\n);\n\nconsole.log(testCaseDefinitionResponse.test_case_definition_id);",
       },
+      http: {
+        example:
+          "curl https://api.retellai.com/update-test-case-definition/$TEST_CASE_DEFINITION_ID \\\n    -X PUT \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -d '{}'",
+      },
       python: {
         method: 'tests.update_test_case_definition',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ntest_case_definition_response = client.tests.update_test_case_definition(\n    test_case_definition_id="test_case_definition_id",\n)\nprint(test_case_definition_response.test_case_definition_id)',
-      },
-      http: {
-        example:
-          "curl https://api.retellai.com/update-test-case-definition/$TEST_CASE_DEFINITION_ID \\\n    -X PUT \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -d '{}'",
       },
     },
   },
@@ -3101,14 +3102,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.tests.deleteTestCaseDefinition('test_case_definition_id');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-test-case-definition/$TEST_CASE_DEFINITION_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'tests.delete_test_case_definition',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.tests.delete_test_case_definition(\n    "test_case_definition_id",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-test-case-definition/$TEST_CASE_DEFINITION_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3135,14 +3136,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst batchTestResponse = await client.tests.createBatchTest({\n  response_engine: { llm_id: 'llm_id', type: 'retell-llm' },\n  test_case_definition_ids: ['string'],\n});\n\nconsole.log(batchTestResponse.test_case_batch_job_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-batch-test \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "response_engine": {\n            "llm_id": "llm_id",\n            "type": "retell-llm"\n          },\n          "test_case_definition_ids": [\n            "string"\n          ]\n        }\'',
+      },
       python: {
         method: 'tests.create_batch_test',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nbatch_test_response = client.tests.create_batch_test(\n    response_engine={\n        "llm_id": "llm_id",\n        "type": "retell-llm",\n    },\n    test_case_definition_ids=["string"],\n)\nprint(batch_test_response.test_case_batch_job_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-batch-test \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "response_engine": {\n            "llm_id": "llm_id",\n            "type": "retell-llm"\n          },\n          "test_case_definition_ids": [\n            "string"\n          ]\n        }\'',
       },
     },
   },
@@ -3165,14 +3166,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst batchTestResponse = await client.tests.getBatchTest('test_case_batch_job_id');\n\nconsole.log(batchTestResponse.test_case_batch_job_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-batch-test/$TEST_CASE_BATCH_JOB_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'tests.get_batch_test',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nbatch_test_response = client.tests.get_batch_test(\n    "test_case_batch_job_id",\n)\nprint(batch_test_response.test_case_batch_job_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-batch-test/$TEST_CASE_BATCH_JOB_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3202,14 +3203,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.tests.listBatchTests({ type: 'retell-llm' });\n\nconsole.log(response.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/list-batch-tests \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'tests.list_batch_tests',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.tests.list_batch_tests(\n    type="retell-llm",\n)\nprint(response.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/list-batch-tests \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3232,14 +3233,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst testCaseJobResponse = await client.tests.getTestRun('test_case_job_id');\n\nconsole.log(testCaseJobResponse.test_case_definition_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-test-run/$TEST_CASE_JOB_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'tests.get_test_run',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ntest_case_job_response = client.tests.get_test_run(\n    "test_case_job_id",\n)\nprint(test_case_job_response.test_case_definition_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-test-run/$TEST_CASE_JOB_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3262,14 +3263,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.tests.listTestRuns('test_case_batch_job_id');\n\nconsole.log(response.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/v2/list-test-runs/$TEST_CASE_BATCH_JOB_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'tests.list_test_runs',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.tests.list_test_runs(\n    test_case_batch_job_id="test_case_batch_job_id",\n)\nprint(response.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/v2/list-test-runs/$TEST_CASE_BATCH_JOB_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3302,14 +3303,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.playground.completion('agent_id', {\n  messages: [\n    { content: \"Hi, I'd like to check my appointment.\", role: 'user' },\n    { content: 'Sure! Could you please provide your name?', role: 'agent' },\n    { content: 'My name is John Smith.', role: 'user' },\n  ],\n});\n\nconsole.log(response.current_node_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/agent-playground-completion/$AGENT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --max-time 300 \\\n    -d "{\n          \\"messages\\": [\n            {\n              \\"content\\": \\"Hi, I\'d like to check my appointment.\\",\n              \\"role\\": \\"user\\"\n            },\n            {\n              \\"content\\": \\"Sure! Could you please provide your name?\\",\n              \\"role\\": \\"agent\\"\n            },\n            {\n              \\"content\\": \\"My name is John Smith.\\",\n              \\"role\\": \\"user\\"\n            }\n          ],\n          \\"component_id\\": \\"component_xyz789\\",\n          \\"current_node_id\\": \\"start-node-abc123\\",\n          \\"current_state\\": \\"greeting\\",\n          \\"dynamic_variables\\": {\n            \\"customer_name\\": \\"John Smith\\",\n            \\"customer_phone\\": \\"444-223-3564\\"\n          }\n        }"',
+      },
       python: {
         method: 'playground.completion',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.playground.completion(\n    agent_id="agent_id",\n    messages=[{\n        "content": "Hi, I\'d like to check my appointment.",\n        "role": "user",\n    }, {\n        "content": "Sure! Could you please provide your name?",\n        "role": "agent",\n    }, {\n        "content": "My name is John Smith.",\n        "role": "user",\n    }],\n)\nprint(response.current_node_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/agent-playground-completion/$AGENT_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    --max-time 300 \\\n    -d "{\n          \\"messages\\": [\n            {\n              \\"content\\": \\"Hi, I\'d like to check my appointment.\\",\n              \\"role\\": \\"user\\"\n            },\n            {\n              \\"content\\": \\"Sure! Could you please provide your name?\\",\n              \\"role\\": \\"agent\\"\n            },\n            {\n              \\"content\\": \\"My name is John Smith.\\",\n              \\"role\\": \\"user\\"\n            }\n          ],\n          \\"component_id\\": \\"component_xyz789\\",\n          \\"current_node_id\\": \\"start-node-abc123\\",\n          \\"current_state\\": \\"greeting\\",\n          \\"dynamic_variables\\": {\n            \\"customer_name\\": \\"John Smith\\",\n            \\"customer_phone\\": \\"444-223-3564\\"\n          }\n        }"',
       },
     },
   },
@@ -3332,14 +3333,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst mcpToolDefinitions = await client.mcpTool.getMcpTools('oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD', {\n  mcp_id: 'mcp-server-1',\n});\n\nconsole.log(mcpToolDefinitions);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-mcp-tools/$AGENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'mcp_tool.get_mcp_tools',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nmcp_tool_definitions = client.mcp_tool.get_mcp_tools(\n    agent_id="oBeDLoLOeuAbiuaMFXRtDOLriTJ5tSxD",\n    mcp_id="mcp-server-1",\n)\nprint(mcp_tool_definitions)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-mcp-tools/$AGENT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3363,14 +3364,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst campaign = await client.campaign.create();\n\nconsole.log(campaign.campaign_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-campaign \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "name": "Q3 Solar Outbound",\n          "schedule_timestamp": 1735718400000\n        }\'',
+      },
       python: {
         method: 'campaign.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncampaign = client.campaign.create()\nprint(campaign.campaign_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-campaign \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "name": "Q3 Solar Outbound",\n          "schedule_timestamp": 1735718400000\n        }\'',
       },
     },
   },
@@ -3397,14 +3398,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.campaign.duplicate('campaign_id');\n\nconsole.log(response.campaign_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/duplicate-campaign/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'campaign.duplicate',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.campaign.duplicate(\n    campaign_id="campaign_id",\n)\nprint(response.campaign_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/duplicate-campaign/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3427,14 +3428,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst campaign = await client.campaign.get('campaign_id');\n\nconsole.log(campaign.campaign_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-campaign/$CAMPAIGN_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'campaign.get',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncampaign = client.campaign.get(\n    "campaign_id",\n)\nprint(campaign.campaign_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-campaign/$CAMPAIGN_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3458,14 +3459,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.campaign.launch('campaign_id');\n\nconsole.log(response.campaign_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/launch-campaign/$CAMPAIGN_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "schedule_timestamp": 1735718400000\n        }\'',
+      },
       python: {
         method: 'campaign.launch',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.campaign.launch(\n    campaign_id="campaign_id",\n)\nprint(response.campaign_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/launch-campaign/$CAMPAIGN_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "schedule_timestamp": 1735718400000\n        }\'',
       },
     },
   },
@@ -3488,14 +3489,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.campaign.validate('campaign_id');\n\nconsole.log(response.problems);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/validate-campaign/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'campaign.validate',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.campaign.validate(\n    "campaign_id",\n)\nprint(response.problems)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/validate-campaign/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3519,14 +3520,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.campaign.purchaseNumbers('campaign_id', {\n  number_provider: 'twilio',\n});\n\nconsole.log(response.campaign_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/purchase-campaign-numbers/$CAMPAIGN_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "number_provider": "twilio"\n        }\'',
+      },
       python: {
         method: 'campaign.purchase_numbers',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.campaign.purchase_numbers(\n    campaign_id="campaign_id",\n    number_provider="twilio",\n)\nprint(response.campaign_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/purchase-campaign-numbers/$CAMPAIGN_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "number_provider": "twilio"\n        }\'',
       },
     },
   },
@@ -3553,14 +3554,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import fs from 'fs';\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.campaign.uploadAndLaunch({\n  campaign: {},\n  file: fs.createReadStream('path/to/file'),\n});\n\nconsole.log(response.campaign_id);",
       },
+      http: {
+        example:
+          "curl https://api.retellai.com/upload-and-launch-campaign \\\n    -H 'Content-Type: multipart/form-data' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -F campaign='{}' \\\n    -F 'file=@/path/to/file'",
+      },
       python: {
         method: 'campaign.upload_and_launch',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.campaign.upload_and_launch(\n    campaign={},\n    file=b"Example data",\n)\nprint(response.campaign_id)',
-      },
-      http: {
-        example:
-          "curl https://api.retellai.com/upload-and-launch-campaign \\\n    -H 'Content-Type: multipart/form-data' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -F campaign='{}' \\\n    -F 'file=@/path/to/file'",
       },
     },
   },
@@ -3583,14 +3584,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.campaign.pause('campaign_id');\n\nconsole.log(response.campaign_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/pause-campaign/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'campaign.pause',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.campaign.pause(\n    "campaign_id",\n)\nprint(response.campaign_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/pause-campaign/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3613,14 +3614,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.campaign.resume('campaign_id');\n\nconsole.log(response.campaign_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/resume-campaign/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'campaign.resume',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.campaign.resume(\n    "campaign_id",\n)\nprint(response.campaign_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/resume-campaign/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3643,14 +3644,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.campaign.stop('campaign_id');\n\nconsole.log(response.campaign_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/stop-campaign/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'campaign.stop',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.campaign.stop(\n    "campaign_id",\n)\nprint(response.campaign_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/stop-campaign/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3679,14 +3680,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst campaigns = await client.campaign.list();\n\nconsole.log(campaigns.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/list-campaign \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'campaign.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncampaigns = client.campaign.list()\nprint(campaigns.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/list-campaign \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3718,14 +3719,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst campaign = await client.campaign.update('campaign_id');\n\nconsole.log(campaign.campaign_id);",
       },
+      http: {
+        example:
+          "curl https://api.retellai.com/update-campaign/$CAMPAIGN_ID \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -d '{}'",
+      },
       python: {
         method: 'campaign.update',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncampaign = client.campaign.update(\n    campaign_id="campaign_id",\n)\nprint(campaign.campaign_id)',
-      },
-      http: {
-        example:
-          "curl https://api.retellai.com/update-campaign/$CAMPAIGN_ID \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -d '{}'",
       },
     },
   },
@@ -3747,14 +3748,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.campaign.delete('campaign_id');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-campaign/$CAMPAIGN_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'campaign.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.campaign.delete(\n    "campaign_id",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-campaign/$CAMPAIGN_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3777,14 +3778,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst campaignContact = await client.campaignContact.get('campaign_contact_id', {\n  campaign_id: 'campaign_id',\n});\n\nconsole.log(campaignContact.campaign_contact_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-campaign-contact/$CAMPAIGN_ID/$CAMPAIGN_CONTACT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'campaign_contact.get',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncampaign_contact = client.campaign_contact.get(\n    campaign_contact_id="campaign_contact_id",\n    campaign_id="campaign_id",\n)\nprint(campaign_contact.campaign_contact_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-campaign-contact/$CAMPAIGN_ID/$CAMPAIGN_CONTACT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3814,14 +3815,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst campaignContacts = await client.campaignContact.list('campaign_id');\n\nconsole.log(campaignContacts.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/list-campaign-contacts/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'campaign_contact.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncampaign_contacts = client.campaign_contact.list(\n    campaign_id="campaign_id",\n)\nprint(campaign_contacts.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/list-campaign-contacts/$CAMPAIGN_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3844,14 +3845,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.campaignContact.stop('campaign_contact_id', {\n  campaign_id: 'campaign_id',\n});\n\nconsole.log(response.campaign_contact_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/stop-campaign-contact/$CAMPAIGN_ID/$CAMPAIGN_CONTACT_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'campaign_contact.stop',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.campaign_contact.stop(\n    campaign_contact_id="campaign_contact_id",\n    campaign_id="campaign_id",\n)\nprint(response.campaign_contact_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/stop-campaign-contact/$CAMPAIGN_ID/$CAMPAIGN_CONTACT_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3882,14 +3883,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst contactResponse = await client.contact.create({ phone_number: 'phone_number' });\n\nconsole.log(contactResponse.contact_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-contact \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "phone_number": "phone_number"\n        }\'',
+      },
       python: {
         method: 'contact.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncontact_response = client.contact.create(\n    phone_number="phone_number",\n)\nprint(contact_response.contact_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-contact \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "phone_number": "phone_number"\n        }\'',
       },
     },
   },
@@ -3912,14 +3913,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst contactResponse = await client.contact.get('contact_id');\n\nconsole.log(contactResponse.contact_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-contact/$CONTACT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'contact.get',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncontact_response = client.contact.get(\n    "contact_id",\n)\nprint(contact_response.contact_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-contact/$CONTACT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3943,14 +3944,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst contactResponse = await client.contact.getByPhone('phone_number');\n\nconsole.log(contactResponse.contact_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-contact-by-phone/$PHONE_NUMBER \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'contact.get_by_phone',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncontact_response = client.contact.get_by_phone(\n    "phone_number",\n)\nprint(contact_response.contact_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-contact-by-phone/$PHONE_NUMBER \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -3981,14 +3982,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst contactResponse = await client.contact.update('contact_id');\n\nconsole.log(contactResponse.contact_id);",
       },
+      http: {
+        example:
+          "curl https://api.retellai.com/update-contact/$CONTACT_ID \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -d '{}'",
+      },
       python: {
         method: 'contact.update',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncontact_response = client.contact.update(\n    contact_id="contact_id",\n)\nprint(contact_response.contact_id)',
-      },
-      http: {
-        example:
-          "curl https://api.retellai.com/update-contact/$CONTACT_ID \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -d '{}'",
       },
     },
   },
@@ -4010,14 +4011,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.contact.delete('contact_id');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-contact/$CONTACT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'contact.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.contact.delete(\n    "contact_id",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-contact/$CONTACT_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4042,21 +4043,21 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     response:
       '{ has_more: boolean; items: { contact_id: string; created_timestamp: number; org_id: string; phone_number: string; contact_memory?: string; contact_tags?: object[]; conversation_count?: number; custom_fields?: object; do_not_call?: boolean; external_id?: string; first_name?: string; last_conversation_timestamp?: number; last_name?: string; user_modified_timestamp?: number; }[]; pagination_key?: string; total?: number; }',
     markdown:
-      "## list\n\n`client.contact.list(excluded_contact_ids?: string[], filter_criteria?: { contact_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }; contact_tag_ids?: { op: 'in'; type: 'enum'; value: string[]; }; custom_fields?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; key?: string; } | { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; key?: string; } | { op: 'eq'; type: 'boolean'; value: boolean; key?: string; } | { op: 'bt'; type: 'range'; value: number[]; key?: string; } | { op: 'in'; type: 'enum'; value: string[]; key?: string; } | { op: 'pr' | 'np'; type: 'present'; key?: string; }[]; do_not_call?: { op: 'eq'; type: 'boolean'; value: boolean; }; external_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; } | { op: 'pr' | 'np'; type: 'present'; }; last_conversation_timestamp?: { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; } | { op: 'bt'; type: 'range'; value: number[]; }; phone_number?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }; }, limit?: number, pagination_key?: string, search_query?: string, skip?: number, sort_order?: 'asc' | 'desc'): { has_more: boolean; items: contact_response[]; pagination_key?: string; total?: number; }`\n\n**post** `/list-contacts`\n\nList contacts, newest created first by default, with the total count of matches alongside the page. Page through results with `pagination_key`; `skip` is available for offset-style paging but is slower on large contact sets and can repeat or miss rows as contacts are added or deleted.\n\n### Parameters\n\n- `excluded_contact_ids?: string[]`\n  Contact IDs to leave out of both the results and `total`, at most 1,000.\n\n- `filter_criteria?: { contact_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }; contact_tag_ids?: { op: 'in'; type: 'enum'; value: string[]; }; custom_fields?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; key?: string; } | { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; key?: string; } | { op: 'eq'; type: 'boolean'; value: boolean; key?: string; } | { op: 'bt'; type: 'range'; value: number[]; key?: string; } | { op: 'in'; type: 'enum'; value: string[]; key?: string; } | { op: 'pr' | 'np'; type: 'present'; key?: string; }[]; do_not_call?: { op: 'eq'; type: 'boolean'; value: boolean; }; external_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; } | { op: 'pr' | 'np'; type: 'present'; }; last_conversation_timestamp?: { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; } | { op: 'bt'; type: 'range'; value: number[]; }; phone_number?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }; }`\n  Filter criteria for contacts. All conditions are implicitly connected with AND. first_name and last_name are not filterable here; use search_query to match on those.\n  - `contact_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }`\n  - `contact_tag_ids?: { op: 'in'; type: 'enum'; value: string[]; }`\n    Match contacts that have any of the listed tag IDs.\n  - `custom_fields?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; key?: string; } | { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; key?: string; } | { op: 'eq'; type: 'boolean'; value: boolean; key?: string; } | { op: 'bt'; type: 'range'; value: number[]; key?: string; } | { op: 'in'; type: 'enum'; value: string[]; key?: string; } | { op: 'pr' | 'np'; type: 'present'; key?: string; }[]`\n    Filter by custom contact fields defined in CRM config.\n  - `do_not_call?: { op: 'eq'; type: 'boolean'; value: boolean; }`\n    Filter by whether the contact is marked do-not-call.\n  - `external_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; } | { op: 'pr' | 'np'; type: 'present'; }`\n    Filter by the record id in the connected CRM. Use a `present` filter to separate synced from unsynced contacts.\n  - `last_conversation_timestamp?: { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; } | { op: 'bt'; type: 'range'; value: number[]; }`\n    Filter by when the contact was last spoken to, in epoch milliseconds.\n  - `phone_number?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }`\n    Filter by phone number. Stored in E.164, so an `eq` filter needs the full number.\n\n- `limit?: number`\n  Maximum number of contacts to return.\n\n- `pagination_key?: string`\n  Base64url-encoded pagination key from a previous response.\n\n- `search_query?: string`\n  Case-insensitive substring match against phone number, first name, last name, external ID, and custom field values. This is the only way to match on a contact's name.\n\n\n- `skip?: number`\n  Number of records to skip for offset-based pagination.\n\n- `sort_order?: 'asc' | 'desc'`\n  Sort contacts by `created_timestamp` in ascending or descending order (newest first by default). Ties are broken by contact ID in the same direction.\n\n### Returns\n\n- `{ has_more: boolean; items: { contact_id: string; created_timestamp: number; org_id: string; phone_number: string; contact_memory?: string; contact_tags?: object[]; conversation_count?: number; custom_fields?: object; do_not_call?: boolean; external_id?: string; first_name?: string; last_conversation_timestamp?: number; last_name?: string; user_modified_timestamp?: number; }[]; pagination_key?: string; total?: number; }`\n\n  - `has_more: boolean`\n  - `items: { contact_id: string; created_timestamp: number; org_id: string; phone_number: string; contact_memory?: string; contact_tags?: { id: string; label: string; }[]; conversation_count?: number; custom_fields?: object; do_not_call?: boolean; external_id?: string; first_name?: string; last_conversation_timestamp?: number; last_name?: string; user_modified_timestamp?: number; }[]`\n  - `pagination_key?: string`\n  - `total?: number`\n\n### Example\n\n```typescript\nimport Retell from 'retell-sdk';\n\nconst client = new Retell();\n\nconst contacts = await client.contact.list();\n\nconsole.log(contacts);\n```",
+      "## list\n\n`client.contact.list(excluded_contact_ids?: string[], filter_criteria?: { contact_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }; contact_tag_ids?: { op: 'in'; type: 'enum'; value: string[]; }; custom_fields?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; key?: string; } | { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; key?: string; } | { op: 'eq'; type: 'boolean'; value: boolean; key?: string; } | { op: 'bt'; type: 'range'; value: number[]; key?: string; } | { op: 'in'; type: 'enum'; value: string[]; key?: string; } | { op: 'pr' | 'np'; type: 'present'; key?: string; }[]; do_not_call?: { op: 'eq'; type: 'boolean'; value: boolean; }; external_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; } | { op: 'pr' | 'np'; type: 'present'; }; last_conversation_timestamp?: { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; } | { op: 'bt'; type: 'range'; value: number[]; }; phone_number?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }; }, limit?: number, pagination_key?: string, search_query?: string, skip?: number, sort_order?: 'asc' | 'desc'): { has_more: boolean; items: contact_response[]; pagination_key?: string; total?: number; }`\n\n**post** `/list-contacts`\n\nList contacts, newest created first by default, with the total count of matches alongside the page. Page through results with `pagination_key`; `skip` is available for offset-style paging but is slower on large contact sets and can repeat or miss rows as contacts are added or deleted.\n\n### Parameters\n\n- `excluded_contact_ids?: string[]`\n  Contact IDs to leave out of both the results and `total`, at most 1,000.\n\n- `filter_criteria?: { contact_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }; contact_tag_ids?: { op: 'in'; type: 'enum'; value: string[]; }; custom_fields?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; key?: string; } | { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; key?: string; } | { op: 'eq'; type: 'boolean'; value: boolean; key?: string; } | { op: 'bt'; type: 'range'; value: number[]; key?: string; } | { op: 'in'; type: 'enum'; value: string[]; key?: string; } | { op: 'pr' | 'np'; type: 'present'; key?: string; }[]; do_not_call?: { op: 'eq'; type: 'boolean'; value: boolean; }; external_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; } | { op: 'pr' | 'np'; type: 'present'; }; last_conversation_timestamp?: { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; } | { op: 'bt'; type: 'range'; value: number[]; }; phone_number?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }; }`\n  Filter criteria for contacts. All conditions are implicitly connected with AND. first_name and last_name are not filterable here; use search_query to match on those.\n  - `contact_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }`\n  - `contact_tag_ids?: { op: 'in'; type: 'enum'; value: string[]; }`\n    Match contacts that have any of the listed tag IDs.\n  - `custom_fields?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; key?: string; } | { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; key?: string; } | { op: 'eq'; type: 'boolean'; value: boolean; key?: string; } | { op: 'bt'; type: 'range'; value: number[]; key?: string; } | { op: 'in'; type: 'enum'; value: string[]; key?: string; } | { op: 'pr' | 'np'; type: 'present'; key?: string; }[]`\n    Filter by custom contact fields defined in CRM config.\n  - `do_not_call?: { op: 'eq'; type: 'boolean'; value: boolean; }`\n    Filter by whether the contact is marked do-not-call.\n  - `external_id?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; } | { op: 'pr' | 'np'; type: 'present'; }`\n    Filter by the record id in the connected CRM. Use a `present` filter to separate synced from unsynced contacts.\n  - `last_conversation_timestamp?: { op: 'eq' | 'ne' | 'gt' | 'ge' | 'lt' | 'le'; type: 'number'; value: number; } | { op: 'bt'; type: 'range'; value: number[]; }`\n    Filter by when the contact was last spoken to, in epoch milliseconds.\n  - `phone_number?: { op: 'eq' | 'ne' | 'sw' | 'ew' | 'co'; type: 'string'; value: string; }`\n    Filter by phone number. Stored in E.164, so an `eq` filter needs the full number.\n\n- `limit?: number`\n  Maximum number of contacts to return.\n\n- `pagination_key?: string`\n  Base64url-encoded pagination key from a previous response.\n\n- `search_query?: string`\n  Case-insensitive substring match against phone number, first name, last name, external ID, and custom field values. This is the only way to match on a contact's name.\n\n\n- `skip?: number`\n  Number of records to skip for offset-based pagination.\n\n- `sort_order?: 'asc' | 'desc'`\n  Sort contacts by `created_timestamp` in ascending or descending order (newest first by default). Ties are broken by contact ID in the same direction.\n\n\n### Returns\n\n- `{ has_more: boolean; items: { contact_id: string; created_timestamp: number; org_id: string; phone_number: string; contact_memory?: string; contact_tags?: object[]; conversation_count?: number; custom_fields?: object; do_not_call?: boolean; external_id?: string; first_name?: string; last_conversation_timestamp?: number; last_name?: string; user_modified_timestamp?: number; }[]; pagination_key?: string; total?: number; }`\n\n  - `has_more: boolean`\n  - `items: { contact_id: string; created_timestamp: number; org_id: string; phone_number: string; contact_memory?: string; contact_tags?: { id: string; label: string; }[]; conversation_count?: number; custom_fields?: object; do_not_call?: boolean; external_id?: string; first_name?: string; last_conversation_timestamp?: number; last_name?: string; user_modified_timestamp?: number; }[]`\n  - `pagination_key?: string`\n  - `total?: number`\n\n### Example\n\n```typescript\nimport Retell from 'retell-sdk';\n\nconst client = new Retell();\n\nconst contacts = await client.contact.list();\n\nconsole.log(contacts);\n```",
     perLanguage: {
       typescript: {
         method: 'client.contact.list',
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst contacts = await client.contact.list();\n\nconsole.log(contacts.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/list-contacts \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'contact.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncontacts = client.contact.list()\nprint(contacts.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/list-contacts \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4080,14 +4081,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.contact.listConversations('contact_id');\n\nconsole.log(response.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/list-contact-conversations/$CONTACT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'contact.list_conversations',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.contact.list_conversations(\n    contact_id="contact_id",\n)\nprint(response.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/list-contact-conversations/$CONTACT_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4114,14 +4115,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.contact.backfillAnalysisData({\n  backfill_attributes: ['contact_memory'],\n});\n\nconsole.log(response.status);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/backfill-contact-analysis-data \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "backfill_attributes": [\n            "contact_memory"\n          ]\n        }\'',
+      },
       python: {
         method: 'contact.backfill_analysis_data',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.contact.backfill_analysis_data(\n    backfill_attributes=["contact_memory"],\n)\nprint(response.status)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/backfill-contact-analysis-data \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "backfill_attributes": [\n            "contact_memory"\n          ]\n        }\'',
       },
     },
   },
@@ -4143,14 +4144,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.contact.getBackfillJobStatus();\n\nconsole.log(response.status);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-backfill-contact-job-status \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'contact.get_backfill_job_status',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.contact.get_backfill_job_status()\nprint(response.status)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-backfill-contact-job-status \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4173,14 +4174,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import fs from 'fs';\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.contact.uploadImportFile({\n  file: fs.createReadStream('path/to/file'),\n});\n\nconsole.log(response.upload_id);",
       },
+      http: {
+        example:
+          "curl https://api.retellai.com/upload-contact-import-file \\\n    -H 'Content-Type: multipart/form-data' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -F 'file=@/path/to/file'",
+      },
       python: {
         method: 'contact.upload_import_file',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.contact.upload_import_file(\n    file=b"Example data",\n)\nprint(response.upload_id)',
-      },
-      http: {
-        example:
-          "curl https://api.retellai.com/upload-contact-import-file \\\n    -H 'Content-Type: multipart/form-data' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -F 'file=@/path/to/file'",
       },
     },
   },
@@ -4209,14 +4210,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.contact.createImport({\n  column_mapping: [{ external_field_name: 'external_field_name', field_name: 'field_name' }],\n  upload_id: 'upload_26f1cbdf5713',\n});\n\nconsole.log(response.status);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-contact-import \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "column_mapping": [\n            {\n              "external_field_name": "external_field_name",\n              "field_name": "field_name"\n            }\n          ],\n          "upload_id": "upload_26f1cbdf5713"\n        }\'',
+      },
       python: {
         method: 'contact.create_import',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.contact.create_import(\n    column_mapping=[{\n        "external_field_name": "external_field_name",\n        "field_name": "field_name",\n    }],\n    upload_id="upload_26f1cbdf5713",\n)\nprint(response.status)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-contact-import \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "column_mapping": [\n            {\n              "external_field_name": "external_field_name",\n              "field_name": "field_name"\n            }\n          ],\n          "upload_id": "upload_26f1cbdf5713"\n        }\'',
       },
     },
   },
@@ -4248,14 +4249,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst appResponse = await client.app.create({ provider: 'provider', type: 'crm' });\n\nconsole.log(appResponse.app_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/create-app \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "provider": "provider",\n          "type": "crm"\n        }\'',
+      },
       python: {
         method: 'app.create',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\napp_response = client.app.create(\n    provider="provider",\n    type="crm",\n)\nprint(app_response.app_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/create-app \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "provider": "provider",\n          "type": "crm"\n        }\'',
       },
     },
   },
@@ -4278,14 +4279,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst appResponse = await client.app.get('app_id');\n\nconsole.log(appResponse.app_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-app/$APP_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'app.get',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\napp_response = client.app.get(\n    "app_id",\n)\nprint(app_response.app_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-app/$APP_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4316,14 +4317,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst appResponse = await client.app.update('app_id');\n\nconsole.log(appResponse.app_id);",
       },
+      http: {
+        example:
+          "curl https://api.retellai.com/update-app/$APP_ID \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -d '{}'",
+      },
       python: {
         method: 'app.update',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\napp_response = client.app.update(\n    app_id="app_id",\n)\nprint(app_response.app_id)',
-      },
-      http: {
-        example:
-          "curl https://api.retellai.com/update-app/$APP_ID \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -d '{}'",
       },
     },
   },
@@ -4345,14 +4346,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.app.delete('app_id');",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/delete-app/$APP_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'app.delete',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nclient.app.delete(\n    app_id="app_id",\n)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/delete-app/$APP_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4380,13 +4381,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst apps = await client.app.list();\n\nconsole.log(apps.has_more);",
       },
+      http: {
+        example: 'curl https://api.retellai.com/list-apps \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'app.list',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\napps = client.app.list()\nprint(apps.has_more)',
-      },
-      http: {
-        example: 'curl https://api.retellai.com/list-apps \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4415,14 +4416,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.app.listUsages('app_id');\n\nconsole.log(response.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/list-app-usages/$APP_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'app.list_usages',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.app.list_usages(\n    app_id="app_id",\n)\nprint(response.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/list-app-usages/$APP_ID \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4445,14 +4446,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.app.testAuth('app_id');\n\nconsole.log(response.success);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/test-app-auth/$APP_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'app.test_auth',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.app.test_auth(\n    "app_id",\n)\nprint(response.success)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/test-app-auth/$APP_ID \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4480,14 +4481,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.app.getToolSchema('app_id', {\n  app_tool_template_name: 'app_tool_template_name',\n});\n\nconsole.log(response.complete);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-app-tool-schema/$APP_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "app_tool_template_name": "app_tool_template_name"\n        }\'',
+      },
       python: {
         method: 'app.get_tool_schema',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.app.get_tool_schema(\n    app_id="app_id",\n    app_tool_template_name="app_tool_template_name",\n)\nprint(response.complete)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-app-tool-schema/$APP_ID \\\n    -H \'Content-Type: application/json\' \\\n    -H "Authorization: Bearer $RETELL_API_KEY" \\\n    -d \'{\n          "app_tool_template_name": "app_tool_template_name"\n        }\'',
       },
     },
   },
@@ -4511,14 +4512,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.app.listTemplates();\n\nconsole.log(response.has_more);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/list-app-templates \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'app.list_templates',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.app.list_templates()\nprint(response.has_more)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/list-app-templates \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4541,14 +4542,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst crmConfig = await client.crm.getConfig();\n\nconsole.log(crmConfig.org_id);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-crm-config \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'crm.get_config',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncrm_config = client.crm.get_config()\nprint(crm_config.org_id)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-crm-config \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4579,14 +4580,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst crmConfig = await client.crm.updateConfig();\n\nconsole.log(crmConfig.org_id);",
       },
+      http: {
+        example:
+          "curl https://api.retellai.com/update-crm-config \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -d '{}'",
+      },
       python: {
         method: 'crm.update_config',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\ncrm_config = client.crm.update_config()\nprint(crm_config.org_id)',
-      },
-      http: {
-        example:
-          "curl https://api.retellai.com/update-crm-config \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $RETELL_API_KEY\" \\\n    -d '{}'",
       },
     },
   },
@@ -4609,14 +4610,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.crm.runSyncJob();\n\nconsole.log(response.status);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/run-sync-job \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'crm.run_sync_job',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.crm.run_sync_job()\nprint(response.status)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/run-sync-job \\\n    -X POST \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4639,14 +4640,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.crm.getSyncJobStatus();\n\nconsole.log(response.status);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-sync-job-status \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'crm.get_sync_job_status',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.crm.get_sync_job_status()\nprint(response.status)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-sync-job-status \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4670,14 +4671,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.crm.getSchema();\n\nconsole.log(response.provider);",
       },
+      http: {
+        example:
+          'curl https://api.retellai.com/get-crm-schema \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
+      },
       python: {
         method: 'crm.get_schema',
         example:
           'import os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.crm.get_schema()\nprint(response.provider)',
-      },
-      http: {
-        example:
-          'curl https://api.retellai.com/get-crm-schema \\\n    -H "Authorization: Bearer $RETELL_API_KEY"',
       },
     },
   },
@@ -4687,12 +4688,12 @@ const EMBEDDED_READMES: { language: string; content: string }[] = [
   {
     language: 'typescript',
     content:
-      "# Retell TypeScript API Library\n\n[![NPM version](https://img.shields.io/npm/v/retell-sdk.svg?label=npm%20(stable))](https://npmjs.org/package/retell-sdk) ![npm bundle size](https://img.shields.io/bundlephobia/minzip/retell-sdk)\n\nThis library provides convenient access to the Retell REST API from server-side TypeScript or JavaScript.\n\n\n\nThe REST API documentation can be found on [docs.retellai.com](https://docs.retellai.com/). The full API of this library can be found in [api.md](api.md).\n\n\n\n## MCP Server\n\nUse the Retell MCP Server to enable AI assistants to interact with this API, allowing them to explore endpoints, make test requests, and use documentation to help integrate this SDK into your application.\n\n[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=%40retell-ai%2Fmcp-server&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkByZXRlbGwtYWkvbWNwLXNlcnZlciJdLCJlbnYiOnsiUkVURUxMX0FQSV9LRVkiOiJZT1VSX1JFVEVMTF9BUElfS0VZIn19)\n[![Install in VS Code](https://img.shields.io/badge/_-Add_to_VS_Code-blue?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI0VFRSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzAuMjM1IDM5Ljg4NGEyLjQ5MSAyLjQ5MSAwIDAgMS0xLjc4MS0uNzNMMTIuNyAyNC43OGwtMy40NiAyLjYyNC0zLjQwNiAyLjU4MmExLjY2NSAxLjY2NSAwIDAgMS0xLjA4Mi4zMzggMS42NjQgMS42NjQgMCAwIDEtMS4wNDYtLjQzMWwtMi4yLTJhMS42NjYgMS42NjYgMCAwIDEgMC0yLjQ2M0w3LjQ1OCAyMCA0LjY3IDE3LjQ1MyAxLjUwNyAxNC41N2ExLjY2NSAxLjY2NSAwIDAgMSAwLTIuNDYzbDIuMi0yYTEuNjY1IDEuNjY1IDAgMCAxIDIuMTMtLjA5N2w2Ljg2MyA1LjIwOUwyOC40NTIuODQ0YTIuNDg4IDIuNDg4IDAgMCAxIDEuODQxLS43MjljLjM1MS4wMDkuNjk5LjA5MSAxLjAxOS4yNDVsOC4yMzYgMy45NjFhMi41IDIuNSAwIDAgMSAxLjQxNSAyLjI1M3YuMDk5LS4wNDVWMzMuMzd2LS4wNDUuMDk1YTIuNTAxIDIuNTAxIDAgMCAxLTEuNDE2IDIuMjU3bC04LjIzNSAzLjk2MWEyLjQ5MiAyLjQ5MiAwIDAgMS0xLjA3Ny4yNDZabS43MTYtMjguOTQ3LTExLjk0OCA5LjA2MiAxMS45NTIgOS4wNjUtLjAwNC0xOC4xMjdaIi8+PC9zdmc+)](https://vscode.stainless.com/mcp/%7B%22name%22%3A%22%40retell-ai%2Fmcp-server%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40retell-ai%2Fmcp-server%22%5D%2C%22env%22%3A%7B%22RETELL_API_KEY%22%3A%22YOUR_RETELL_API_KEY%22%7D%7D)\n\n> Note: You may need to set environment variables in your MCP client.\n\n## Installation\n\n```sh\nnpm install retell-sdk\n```\n\n\n\n## Usage\n\nThe full API of this library can be found in [api.md](api.md).\n\n<!-- prettier-ignore -->\n```js\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst agentResponse = await client.agent.create({\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n  voice_id: 'retell-Cimo',\n});\n\nconsole.log(agentResponse.agent_id);\n```\n\n\n\n### Request & Response types\n\nThis library includes TypeScript definitions for all request params and response fields. You may import and use them like so:\n\n<!-- prettier-ignore -->\n```ts\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst params: Retell.AgentCreateParams = {\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n  voice_id: 'retell-Cimo',\n};\nconst agentResponse: Retell.AgentResponse = await client.agent.create(params);\n```\n\nDocumentation for each method, request param, and response field are available in docstrings and will appear on hover in most modern editors.\n\n## File uploads\n\nRequest parameters that correspond to file uploads can be passed in many different forms:\n- `File` (or an object with the same structure)\n- a `fetch` `Response` (or an object with the same structure)\n- an `fs.ReadStream`\n- the return value of our `toFile` helper\n\n```ts\nimport fs from 'fs';\nimport Retell, { toFile } from 'retell-sdk';\n\nconst client = new Retell();\n\n// If you have access to Node `fs` we recommend using `fs.createReadStream()`:\nawait client.asset.create({ file: fs.createReadStream('/path/to/file') });\n\n// Or if you have the web `File` API you can pass a `File` instance:\nawait client.asset.create({ file: new File(['my bytes'], 'file') });\n\n// You can also pass a `fetch` `Response`:\nawait client.asset.create({ file: await fetch('https://somesite/file') });\n\n// Finally, if none of the above are convenient, you can use our `toFile` helper:\nawait client.asset.create({ file: await toFile(Buffer.from('my bytes'), 'file') });\nawait client.asset.create({ file: await toFile(new Uint8Array([0, 1, 2]), 'file') });\n```\n\n\n\n## Handling errors\n\nWhen the library is unable to connect to the API,\nor if the API returns a non-success status code (i.e., 4xx or 5xx response),\na subclass of `APIError` will be thrown:\n\n<!-- prettier-ignore -->\n```ts\nconst agentResponse = await client.agent\n  .create({\n    response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n    voice_id: 'retell-Cimo',\n  })\n  .catch(async (err) => {\n    if (err instanceof Retell.APIError) {\n      console.log(err.status); // 400\n      console.log(err.name); // BadRequestError\n      console.log(err.headers); // {server: 'nginx', ...}\n    } else {\n      throw err;\n    }\n  });\n```\n\nError codes are as follows:\n\n| Status Code | Error Type                 |\n| ----------- | -------------------------- |\n| 400         | `BadRequestError`          |\n| 401         | `AuthenticationError`      |\n| 403         | `PermissionDeniedError`    |\n| 404         | `NotFoundError`            |\n| 422         | `UnprocessableEntityError` |\n| 429         | `RateLimitError`           |\n| >=500       | `InternalServerError`      |\n| N/A         | `APIConnectionError`       |\n\n### Retries\n\nCertain errors will be automatically retried 2 times by default, with a short exponential backoff.\nConnection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,\n429 Rate Limit, and >=500 Internal errors will all be retried by default.\n\nYou can use the `maxRetries` option to configure or disable this:\n\n<!-- prettier-ignore -->\n```js\n// Configure the default for all requests:\nconst client = new Retell({\n  maxRetries: 0, // default is 2\n});\n\n// Or, configure per-request:\nawait client.agent.create({\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n  voice_id: 'retell-Cimo',\n}, {\n  maxRetries: 5,\n});\n```\n\n### Timeouts\n\nRequests time out after 1 minute by default. You can configure this with a `timeout` option:\n\n<!-- prettier-ignore -->\n```ts\n// Configure the default for all requests:\nconst client = new Retell({\n  timeout: 20 * 1000, // 20 seconds (default is 1 minute)\n});\n\n// Override per-request:\nawait client.agent.create({\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n  voice_id: 'retell-Cimo',\n}, {\n  timeout: 5 * 1000,\n});\n```\n\nOn timeout, an `APIConnectionTimeoutError` is thrown.\n\nNote that requests which time out will be [retried twice by default](#retries).\n\n\n\n\n\n## Advanced Usage\n\n### Accessing raw Response data (e.g., headers)\n\nThe \"raw\" `Response` returned by `fetch()` can be accessed through the `.asResponse()` method on the `APIPromise` type that all methods return.\nThis method returns as soon as the headers for a successful response are received and does not consume the response body, so you are free to write custom parsing or streaming logic.\n\nYou can also use the `.withResponse()` method to get the raw `Response` along with the parsed data.\nUnlike `.asResponse()` this method consumes the body, returning once it is parsed.\n\n<!-- prettier-ignore -->\n```ts\nconst client = new Retell();\n\nconst response = await client.agent\n  .create({\n    response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n    voice_id: 'retell-Cimo',\n  })\n  .asResponse();\nconsole.log(response.headers.get('X-My-Header'));\nconsole.log(response.statusText); // access the underlying Response object\n\nconst { data: agentResponse, response: raw } = await client.agent\n  .create({\n    response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n    voice_id: 'retell-Cimo',\n  })\n  .withResponse();\nconsole.log(raw.headers.get('X-My-Header'));\nconsole.log(agentResponse.agent_id);\n```\n\n### Logging\n\n> [!IMPORTANT]\n> All log messages are intended for debugging only. The format and content of log messages\n> may change between releases.\n\n#### Log levels\n\nThe log level can be configured in two ways:\n\n1. Via the `RETELL_LOG` environment variable\n2. Using the `logLevel` client option (overrides the environment variable if set)\n\n```ts\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  logLevel: 'debug', // Show all log messages\n});\n```\n\nAvailable log levels, from most to least verbose:\n\n- `'debug'` - Show debug messages, info, warnings, and errors\n- `'info'` - Show info messages, warnings, and errors\n- `'warn'` - Show warnings and errors (default)\n- `'error'` - Show only errors\n- `'off'` - Disable all logging\n\nAt the `'debug'` level, all HTTP requests and responses are logged, including headers and bodies.\nSome authentication-related headers are redacted, but sensitive data in request and response bodies\nmay still be visible.\n\n#### Custom logger\n\nBy default, this library logs to `globalThis.console`. You can also provide a custom logger.\nMost logging libraries are supported, including [pino](https://www.npmjs.com/package/pino), [winston](https://www.npmjs.com/package/winston), [bunyan](https://www.npmjs.com/package/bunyan), [consola](https://www.npmjs.com/package/consola), [signale](https://www.npmjs.com/package/signale), and [@std/log](https://jsr.io/@std/log). If your logger doesn't work, please open an issue.\n\nWhen providing a custom logger, the `logLevel` option still controls which messages are emitted, messages\nbelow the configured level will not be sent to your logger.\n\n```ts\nimport Retell from 'retell-sdk';\nimport pino from 'pino';\n\nconst logger = pino();\n\nconst client = new Retell({\n  logger: logger.child({ name: 'Retell' }),\n  logLevel: 'debug', // Send all messages to pino, allowing it to filter\n});\n```\n\n### Making custom/undocumented requests\n\nThis library is typed for convenient access to the documented API. If you need to access undocumented\nendpoints, params, or response properties, the library can still be used.\n\n#### Undocumented endpoints\n\nTo make requests to undocumented endpoints, you can use `client.get`, `client.post`, and other HTTP verbs.\nOptions on the client, such as retries, will be respected when making these requests.\n\n```ts\nawait client.post('/some/path', {\n  body: { some_prop: 'foo' },\n  query: { some_query_arg: 'bar' },\n});\n```\n\n#### Undocumented request params\n\nTo make requests using undocumented parameters, you may use `// @ts-expect-error` on the undocumented\nparameter. This library doesn't validate at runtime that the request matches the type, so any extra values you\nsend will be sent as-is.\n\n```ts\nclient.agent.create({\n  // ...\n  // @ts-expect-error baz is not yet public\n  baz: 'undocumented option',\n});\n```\n\nFor requests with the `GET` verb, any extra params will be in the query, all other requests will send the\nextra param in the body.\n\nIf you want to explicitly send an extra argument, you can do so with the `query`, `body`, and `headers` request\noptions.\n\n#### Undocumented response properties\n\nTo access undocumented response properties, you may access the response object with `// @ts-expect-error` on\nthe response object, or cast the response object to the requisite type. Like the request params, we do not\nvalidate or strip extra properties from the response from the API.\n\n### Customizing the fetch client\n\nBy default, this library expects a global `fetch` function is defined.\n\nIf you want to use a different `fetch` function, you can either polyfill the global:\n\n```ts\nimport fetch from 'my-fetch';\n\nglobalThis.fetch = fetch;\n```\n\nOr pass it to the client:\n\n```ts\nimport Retell from 'retell-sdk';\nimport fetch from 'my-fetch';\n\nconst client = new Retell({ fetch });\n```\n\n### Fetch options\n\nIf you want to set custom `fetch` options without overriding the `fetch` function, you can provide a `fetchOptions` object when instantiating the client or making a request. (Request-specific options override client options.)\n\n```ts\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  fetchOptions: {\n    // `RequestInit` options\n  },\n});\n```\n\n#### Configuring proxies\n\nTo modify proxy behavior, you can provide custom `fetchOptions` that add runtime-specific proxy\noptions to requests:\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/node.svg\" align=\"top\" width=\"18\" height=\"21\"> **Node** <sup>[[docs](https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md#example---proxyagent-with-fetch)]</sup>\n\n```ts\nimport Retell from 'retell-sdk';\nimport * as undici from 'undici';\n\nconst proxyAgent = new undici.ProxyAgent('http://localhost:8888');\nconst client = new Retell({\n  fetchOptions: {\n    dispatcher: proxyAgent,\n  },\n});\n```\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/bun.svg\" align=\"top\" width=\"18\" height=\"21\"> **Bun** <sup>[[docs](https://bun.sh/guides/http/proxy)]</sup>\n\n```ts\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  fetchOptions: {\n    proxy: 'http://localhost:8888',\n  },\n});\n```\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/deno.svg\" align=\"top\" width=\"18\" height=\"21\"> **Deno** <sup>[[docs](https://docs.deno.com/api/deno/~/Deno.createHttpClient)]</sup>\n\n```ts\nimport Retell from 'npm:retell-sdk';\n\nconst httpClient = Deno.createHttpClient({ proxy: { url: 'http://localhost:8888' } });\nconst client = new Retell({\n  fetchOptions: {\n    client: httpClient,\n  },\n});\n```\n\n## Frequently Asked Questions\n\n## Semantic versioning\n\nThis package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:\n\n1. Changes that only affect static types, without breaking runtime behavior.\n2. Changes to library internals which are technically public but not intended or documented for external use. _(Please open a GitHub issue to let us know if you are relying on such internals.)_\n3. Changes that we do not expect to impact the vast majority of users in practice.\n\nWe take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.\n\nWe are keen for your feedback; please open an [issue](https://www.github.com/RetellAI/retell-typescript-sdk/issues) with questions, bugs, or suggestions.\n\n## Requirements\n\nTypeScript >= 4.9 is supported.\n\nThe following runtimes are supported:\n\n- Web browsers (Up-to-date Chrome, Firefox, Safari, Edge, and more)\n- Node.js 20 LTS or later ([non-EOL](https://endoflife.date/nodejs)) versions.\n- Deno v1.28.0 or higher.\n- Bun 1.0 or later.\n- Cloudflare Workers.\n- Vercel Edge Runtime.\n- Jest 28 or greater with the `\"node\"` environment (`\"jsdom\"` is not supported at this time).\n- Nitro v2.6 or greater.\n\nNote that React Native is not supported at this time.\n\nIf you are interested in other runtime environments, please open or upvote an issue on GitHub.\n\n## Contributing\n\nSee [the contributing documentation](./CONTRIBUTING.md).\n",
+      "# Retell TypeScript API Library\n\n[![NPM version](https://img.shields.io/npm/v/retell-sdk.svg?label=npm%20(stable))](https://npmjs.org/package/retell-sdk) ![npm bundle size](https://img.shields.io/bundlephobia/minzip/retell-sdk)\n\nThis library provides convenient access to the Retell REST API from server-side TypeScript or JavaScript.\n\n\n\nThe REST API documentation can be found on [docs.retellai.com](https://docs.retellai.com/). The full API of this library can be found in [api.md](api.md).\n\n\n\n## MCP Server\n\nUse the Retell MCP Server to enable AI assistants to interact with this API, allowing them to explore endpoints, make test requests, and use documentation to help integrate this SDK into your application.\n\n[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=%40retell-ai%2Fmcp-server&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkByZXRlbGwtYWkvbWNwLXNlcnZlciJdLCJlbnYiOnsiUkVURUxMX0FQSV9LRVkiOiJZT1VSX1JFVEVMTF9BUElfS0VZIn19)\n[![Install in VS Code](https://img.shields.io/badge/_-Add_to_VS_Code-blue?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI0VFRSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzAuMjM1IDM5Ljg4NGEyLjQ5MSAyLjQ5MSAwIDAgMS0xLjc4MS0uNzNMMTIuNyAyNC43OGwtMy40NiAyLjYyNC0zLjQwNiAyLjU4MmExLjY2NSAxLjY2NSAwIDAgMS0xLjA4Mi4zMzggMS42NjQgMS42NjQgMCAwIDEtMS4wNDYtLjQzMWwtMi4yLTJhMS42NjYgMS42NjYgMCAwIDEgMC0yLjQ2M0w3LjQ1OCAyMCA0LjY3IDE3LjQ1MyAxLjUwNyAxNC41N2ExLjY2NSAxLjY2NSAwIDAgMSAwLTIuNDYzbDIuMi0yYTEuNjY1IDEuNjY1IDAgMCAxIDIuMTMtLjA5N2w2Ljg2MyA1LjIwOUwyOC40NTIuODQ0YTIuNDg4IDIuNDg4IDAgMCAxIDEuODQxLS43MjljLjM1MS4wMDkuNjk5LjA5MSAxLjAxOS4yNDVsOC4yMzYgMy45NjFhMi41IDIuNSAwIDAgMSAxLjQxNSAyLjI1M3YuMDk5LS4wNDVWMzMuMzd2LS4wNDUuMDk1YTIuNTAxIDIuNTAxIDAgMCAxLTEuNDE2IDIuMjU3bC04LjIzNSAzLjk2MWEyLjQ5MiAyLjQ5MiAwIDAgMS0xLjA3Ny4yNDZabS43MTYtMjguOTQ3LTExLjk0OCA5LjA2MiAxMS45NTIgOS4wNjUtLjAwNC0xOC4xMjdaIi8+PC9zdmc+)](https://vscode.stainless.com/mcp/%7B%22name%22%3A%22%40retell-ai%2Fmcp-server%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40retell-ai%2Fmcp-server%22%5D%2C%22env%22%3A%7B%22RETELL_API_KEY%22%3A%22YOUR_RETELL_API_KEY%22%7D%7D)\n\n> Note: You may need to set environment variables in your MCP client.\n\n## Installation\n\n```sh\nnpm install retell-sdk\n```\n\n\n\n## Usage\n\nThe full API of this library can be found in [api.md](api.md).\n\n<!-- prettier-ignore -->\n```js\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst agentResponse = await client.agent.create({\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n  voice_id: 'retell-Cimo',\n});\n\nconsole.log(agentResponse.agent_id);\n```\n\n\n\n### Request & Response types\n\nThis library includes TypeScript definitions for all request params and response fields. You may import and use them like so:\n\n<!-- prettier-ignore -->\n```ts\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  apiKey: process.env['RETELL_API_KEY'], // This is the default and can be omitted\n});\n\nconst params: Retell.AgentCreateParams = {\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n  voice_id: 'retell-Cimo',\n};\nconst agentResponse: Retell.AgentResponse = await client.agent.create(params);\n```\n\nDocumentation for each method, request param, and response field are available in docstrings and will appear on hover in most modern editors.\n\n## File uploads\n\nRequest parameters that correspond to file uploads can be passed in many different forms:\n- `File` (or an object with the same structure)\n- a `fetch` `Response` (or an object with the same structure)\n- an `fs.ReadStream`\n- the return value of our `toFile` helper\n\n```ts\nimport fs from 'fs';\nimport Retell, { toFile } from 'retell-sdk';\n\nconst client = new Retell();\n\n// If you have access to Node `fs` we recommend using `fs.createReadStream()`:\nawait client.voice.clone({\n  files: [fs.createReadStream('path/to/file')],\n  voice_name: 'x',\n  voice_provider: 'elevenlabs',\n  consent_recording: fs.createReadStream('/path/to/file'),\n});\n\n// Or if you have the web `File` API you can pass a `File` instance:\nawait client.voice.clone({\n  files: [fs.createReadStream('path/to/file')],\n  voice_name: 'x',\n  voice_provider: 'elevenlabs',\n  consent_recording: new File(['my bytes'], 'file'),\n});\n\n// You can also pass a `fetch` `Response`:\nawait client.voice.clone({\n  files: [fs.createReadStream('path/to/file')],\n  voice_name: 'x',\n  voice_provider: 'elevenlabs',\n  consent_recording: await fetch('https://somesite/file'),\n});\n\n// Finally, if none of the above are convenient, you can use our `toFile` helper:\nawait client.voice.clone({\n  files: [fs.createReadStream('path/to/file')],\n  voice_name: 'x',\n  voice_provider: 'elevenlabs',\n  consent_recording: await toFile(Buffer.from('my bytes'), 'file'),\n});\nawait client.voice.clone({\n  files: [fs.createReadStream('path/to/file')],\n  voice_name: 'x',\n  voice_provider: 'elevenlabs',\n  consent_recording: await toFile(new Uint8Array([0, 1, 2]), 'file'),\n});\n```\n\n\n\n## Handling errors\n\nWhen the library is unable to connect to the API,\nor if the API returns a non-success status code (i.e., 4xx or 5xx response),\na subclass of `APIError` will be thrown:\n\n<!-- prettier-ignore -->\n```ts\nconst agentResponse = await client.agent\n  .create({\n    response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n    voice_id: 'retell-Cimo',\n  })\n  .catch(async (err) => {\n    if (err instanceof Retell.APIError) {\n      console.log(err.status); // 400\n      console.log(err.name); // BadRequestError\n      console.log(err.headers); // {server: 'nginx', ...}\n    } else {\n      throw err;\n    }\n  });\n```\n\nError codes are as follows:\n\n| Status Code | Error Type                 |\n| ----------- | -------------------------- |\n| 400         | `BadRequestError`          |\n| 401         | `AuthenticationError`      |\n| 403         | `PermissionDeniedError`    |\n| 404         | `NotFoundError`            |\n| 422         | `UnprocessableEntityError` |\n| 429         | `RateLimitError`           |\n| >=500       | `InternalServerError`      |\n| N/A         | `APIConnectionError`       |\n\n### Retries\n\nCertain errors will be automatically retried 2 times by default, with a short exponential backoff.\nConnection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,\n429 Rate Limit, and >=500 Internal errors will all be retried by default.\n\nYou can use the `maxRetries` option to configure or disable this:\n\n<!-- prettier-ignore -->\n```js\n// Configure the default for all requests:\nconst client = new Retell({\n  maxRetries: 0, // default is 2\n});\n\n// Or, configure per-request:\nawait client.agent.create({\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n  voice_id: 'retell-Cimo',\n}, {\n  maxRetries: 5,\n});\n```\n\n### Timeouts\n\nRequests time out after 1 minute by default. You can configure this with a `timeout` option:\n\n<!-- prettier-ignore -->\n```ts\n// Configure the default for all requests:\nconst client = new Retell({\n  timeout: 20 * 1000, // 20 seconds (default is 1 minute)\n});\n\n// Override per-request:\nawait client.agent.create({\n  response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n  voice_id: 'retell-Cimo',\n}, {\n  timeout: 5 * 1000,\n});\n```\n\nOn timeout, an `APIConnectionTimeoutError` is thrown.\n\nNote that requests which time out will be [retried twice by default](#retries).\n\n\n\n\n\n## Advanced Usage\n\n### Accessing raw Response data (e.g., headers)\n\nThe \"raw\" `Response` returned by `fetch()` can be accessed through the `.asResponse()` method on the `APIPromise` type that all methods return.\nThis method returns as soon as the headers for a successful response are received and does not consume the response body, so you are free to write custom parsing or streaming logic.\n\nYou can also use the `.withResponse()` method to get the raw `Response` along with the parsed data.\nUnlike `.asResponse()` this method consumes the body, returning once it is parsed.\n\n<!-- prettier-ignore -->\n```ts\nconst client = new Retell();\n\nconst response = await client.agent\n  .create({\n    response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n    voice_id: 'retell-Cimo',\n  })\n  .asResponse();\nconsole.log(response.headers.get('X-My-Header'));\nconsole.log(response.statusText); // access the underlying Response object\n\nconst { data: agentResponse, response: raw } = await client.agent\n  .create({\n    response_engine: { llm_id: 'llm_234sdertfsdsfsdf', type: 'retell-llm' },\n    voice_id: 'retell-Cimo',\n  })\n  .withResponse();\nconsole.log(raw.headers.get('X-My-Header'));\nconsole.log(agentResponse.agent_id);\n```\n\n### Logging\n\n> [!IMPORTANT]\n> All log messages are intended for debugging only. The format and content of log messages\n> may change between releases.\n\n#### Log levels\n\nThe log level can be configured in two ways:\n\n1. Via the `RETELL_LOG` environment variable\n2. Using the `logLevel` client option (overrides the environment variable if set)\n\n```ts\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  logLevel: 'debug', // Show all log messages\n});\n```\n\nAvailable log levels, from most to least verbose:\n\n- `'debug'` - Show debug messages, info, warnings, and errors\n- `'info'` - Show info messages, warnings, and errors\n- `'warn'` - Show warnings and errors (default)\n- `'error'` - Show only errors\n- `'off'` - Disable all logging\n\nAt the `'debug'` level, all HTTP requests and responses are logged, including headers and bodies.\nSome authentication-related headers are redacted, but sensitive data in request and response bodies\nmay still be visible.\n\n#### Custom logger\n\nBy default, this library logs to `globalThis.console`. You can also provide a custom logger.\nMost logging libraries are supported, including [pino](https://www.npmjs.com/package/pino), [winston](https://www.npmjs.com/package/winston), [bunyan](https://www.npmjs.com/package/bunyan), [consola](https://www.npmjs.com/package/consola), [signale](https://www.npmjs.com/package/signale), and [@std/log](https://jsr.io/@std/log). If your logger doesn't work, please open an issue.\n\nWhen providing a custom logger, the `logLevel` option still controls which messages are emitted, messages\nbelow the configured level will not be sent to your logger.\n\n```ts\nimport Retell from 'retell-sdk';\nimport pino from 'pino';\n\nconst logger = pino();\n\nconst client = new Retell({\n  logger: logger.child({ name: 'Retell' }),\n  logLevel: 'debug', // Send all messages to pino, allowing it to filter\n});\n```\n\n### Making custom/undocumented requests\n\nThis library is typed for convenient access to the documented API. If you need to access undocumented\nendpoints, params, or response properties, the library can still be used.\n\n#### Undocumented endpoints\n\nTo make requests to undocumented endpoints, you can use `client.get`, `client.post`, and other HTTP verbs.\nOptions on the client, such as retries, will be respected when making these requests.\n\n```ts\nawait client.post('/some/path', {\n  body: { some_prop: 'foo' },\n  query: { some_query_arg: 'bar' },\n});\n```\n\n#### Undocumented request params\n\nTo make requests using undocumented parameters, you may use `// @ts-expect-error` on the undocumented\nparameter. This library doesn't validate at runtime that the request matches the type, so any extra values you\nsend will be sent as-is.\n\n```ts\nclient.agent.create({\n  // ...\n  // @ts-expect-error baz is not yet public\n  baz: 'undocumented option',\n});\n```\n\nFor requests with the `GET` verb, any extra params will be in the query, all other requests will send the\nextra param in the body.\n\nIf you want to explicitly send an extra argument, you can do so with the `query`, `body`, and `headers` request\noptions.\n\n#### Undocumented response properties\n\nTo access undocumented response properties, you may access the response object with `// @ts-expect-error` on\nthe response object, or cast the response object to the requisite type. Like the request params, we do not\nvalidate or strip extra properties from the response from the API.\n\n### Customizing the fetch client\n\nBy default, this library expects a global `fetch` function is defined.\n\nIf you want to use a different `fetch` function, you can either polyfill the global:\n\n```ts\nimport fetch from 'my-fetch';\n\nglobalThis.fetch = fetch;\n```\n\nOr pass it to the client:\n\n```ts\nimport Retell from 'retell-sdk';\nimport fetch from 'my-fetch';\n\nconst client = new Retell({ fetch });\n```\n\n### Fetch options\n\nIf you want to set custom `fetch` options without overriding the `fetch` function, you can provide a `fetchOptions` object when instantiating the client or making a request. (Request-specific options override client options.)\n\n```ts\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  fetchOptions: {\n    // `RequestInit` options\n  },\n});\n```\n\n#### Configuring proxies\n\nTo modify proxy behavior, you can provide custom `fetchOptions` that add runtime-specific proxy\noptions to requests:\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/node.svg\" align=\"top\" width=\"18\" height=\"21\"> **Node** <sup>[[docs](https://github.com/nodejs/undici/blob/main/docs/docs/api/ProxyAgent.md#example---proxyagent-with-fetch)]</sup>\n\n```ts\nimport Retell from 'retell-sdk';\nimport * as undici from 'undici';\n\nconst proxyAgent = new undici.ProxyAgent('http://localhost:8888');\nconst client = new Retell({\n  fetchOptions: {\n    dispatcher: proxyAgent,\n  },\n});\n```\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/bun.svg\" align=\"top\" width=\"18\" height=\"21\"> **Bun** <sup>[[docs](https://bun.sh/guides/http/proxy)]</sup>\n\n```ts\nimport Retell from 'retell-sdk';\n\nconst client = new Retell({\n  fetchOptions: {\n    proxy: 'http://localhost:8888',\n  },\n});\n```\n\n<img src=\"https://raw.githubusercontent.com/stainless-api/sdk-assets/refs/heads/main/deno.svg\" align=\"top\" width=\"18\" height=\"21\"> **Deno** <sup>[[docs](https://docs.deno.com/api/deno/~/Deno.createHttpClient)]</sup>\n\n```ts\nimport Retell from 'npm:retell-sdk';\n\nconst httpClient = Deno.createHttpClient({ proxy: { url: 'http://localhost:8888' } });\nconst client = new Retell({\n  fetchOptions: {\n    client: httpClient,\n  },\n});\n```\n\n## Frequently Asked Questions\n\n## Semantic versioning\n\nThis package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:\n\n1. Changes that only affect static types, without breaking runtime behavior.\n2. Changes to library internals which are technically public but not intended or documented for external use. _(Please open a GitHub issue to let us know if you are relying on such internals.)_\n3. Changes that we do not expect to impact the vast majority of users in practice.\n\nWe take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.\n\nWe are keen for your feedback; please open an [issue](https://www.github.com/RetellAI/retell-typescript-sdk/issues) with questions, bugs, or suggestions.\n\n## Requirements\n\nTypeScript >= 4.9 is supported.\n\nThe following runtimes are supported:\n\n- Web browsers (Up-to-date Chrome, Firefox, Safari, Edge, and more)\n- Node.js 20 LTS or later ([non-EOL](https://endoflife.date/nodejs)) versions.\n- Deno v1.28.0 or higher.\n- Bun 1.0 or later.\n- Cloudflare Workers.\n- Vercel Edge Runtime.\n- Jest 28 or greater with the `\"node\"` environment (`\"jsdom\"` is not supported at this time).\n- Nitro v2.6 or greater.\n\nNote that React Native is not supported at this time.\n\nIf you are interested in other runtime environments, please open or upvote an issue on GitHub.\n\n## Contributing\n\nSee [the contributing documentation](./CONTRIBUTING.md).\n",
   },
   {
     language: 'python',
     content:
-      '# Retell Python API library\n\n<!-- prettier-ignore -->\n[![PyPI version](https://img.shields.io/pypi/v/retell-sdk.svg?label=pypi%20(stable))](https://pypi.org/project/retell-sdk/)\n\nThe Retell Python library provides convenient access to the Retell REST API from any Python 3.9+\napplication. The library includes type definitions for all request params and response fields,\nand offers both synchronous and asynchronous clients powered by [httpx](https://github.com/encode/httpx).\n\n\n\n\n\n## MCP Server\n\nUse the Retell MCP Server to enable AI assistants to interact with this API, allowing them to explore endpoints, make test requests, and use documentation to help integrate this SDK into your application.\n\n[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=%40retell-ai%2Fmcp-server&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkByZXRlbGwtYWkvbWNwLXNlcnZlciJdLCJlbnYiOnsiUkVURUxMX0FQSV9LRVkiOiJZT1VSX1JFVEVMTF9BUElfS0VZIn19)\n[![Install in VS Code](https://img.shields.io/badge/_-Add_to_VS_Code-blue?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI0VFRSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzAuMjM1IDM5Ljg4NGEyLjQ5MSAyLjQ5MSAwIDAgMS0xLjc4MS0uNzNMMTIuNyAyNC43OGwtMy40NiAyLjYyNC0zLjQwNiAyLjU4MmExLjY2NSAxLjY2NSAwIDAgMS0xLjA4Mi4zMzggMS42NjQgMS42NjQgMCAwIDEtMS4wNDYtLjQzMWwtMi4yLTJhMS42NjYgMS42NjYgMCAwIDEgMC0yLjQ2M0w3LjQ1OCAyMCA0LjY3IDE3LjQ1MyAxLjUwNyAxNC41N2ExLjY2NSAxLjY2NSAwIDAgMSAwLTIuNDYzbDIuMi0yYTEuNjY1IDEuNjY1IDAgMCAxIDIuMTMtLjA5N2w2Ljg2MyA1LjIwOUwyOC40NTIuODQ0YTIuNDg4IDIuNDg4IDAgMCAxIDEuODQxLS43MjljLjM1MS4wMDkuNjk5LjA5MSAxLjAxOS4yNDVsOC4yMzYgMy45NjFhMi41IDIuNSAwIDAgMSAxLjQxNSAyLjI1M3YuMDk5LS4wNDVWMzMuMzd2LS4wNDUuMDk1YTIuNTAxIDIuNTAxIDAgMCAxLTEuNDE2IDIuMjU3bC04LjIzNSAzLjk2MWEyLjQ5MiAyLjQ5MiAwIDAgMS0xLjA3Ny4yNDZabS43MTYtMjguOTQ3LTExLjk0OCA5LjA2MiAxMS45NTIgOS4wNjUtLjAwNC0xOC4xMjdaIi8+PC9zdmc+)](https://vscode.stainless.com/mcp/%7B%22name%22%3A%22%40retell-ai%2Fmcp-server%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40retell-ai%2Fmcp-server%22%5D%2C%22env%22%3A%7B%22RETELL_API_KEY%22%3A%22YOUR_RETELL_API_KEY%22%7D%7D)\n\n> Note: You may need to set environment variables in your MCP client.\n\n## Documentation\n\nThe REST API documentation can be found on [docs.retellai.com](https://docs.retellai.com/). The full API of this library can be found in [api.md](api.md).\n\n## Installation\n\n```sh\n# install from PyPI\npip install retell-sdk\n```\n\n## Usage\n\nThe full API of this library can be found in [api.md](api.md).\n\n```python\nimport os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\n\nagent_response = client.agent.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n)\nprint(agent_response.agent_id)\n```\n\nWhile you can provide an `api_key` keyword argument,\nwe recommend using [python-dotenv](https://pypi.org/project/python-dotenv/)\nto add `RETELL_API_KEY="YOUR_RETELL_API_KEY"` to your `.env` file\nso that your API Key is not stored in source control.\n\n## Async usage\n\nSimply import `AsyncRetell` instead of `Retell` and use `await` with each API call:\n\n```python\nimport os\nimport asyncio\nfrom retell import AsyncRetell\n\nclient = AsyncRetell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\n\nasync def main() -> None:\n  agent_response = await client.agent.create(\n      response_engine={\n          "llm_id": "llm_234sdertfsdsfsdf",\n          "type": "retell-llm",\n      },\n      voice_id="retell-Cimo",\n  )\n  print(agent_response.agent_id)\n\nasyncio.run(main())\n```\n\nFunctionality between the synchronous and asynchronous clients is otherwise identical.\n\n### With aiohttp\n\nBy default, the async client uses `httpx` for HTTP requests. However, for improved concurrency performance you may also use `aiohttp` as the HTTP backend.\n\nYou can enable this by installing `aiohttp`:\n\n```sh\n# install from PyPI\npip install retell-sdk[aiohttp]\n```\n\nThen you can enable it by instantiating the client with `http_client=DefaultAioHttpClient()`:\n\n```python\nimport os\nimport asyncio\nfrom retell import DefaultAioHttpClient\nfrom retell import AsyncRetell\n\nasync def main() -> None:\n  async with AsyncRetell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n    http_client=DefaultAioHttpClient(),\n) as client:\n    agent_response = await client.agent.create(\n        response_engine={\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n        },\n        voice_id="retell-Cimo",\n    )\n    print(agent_response.agent_id)\n\nasyncio.run(main())\n```\n\n\n\n## Using types\n\nNested request parameters are [TypedDicts](https://docs.python.org/3/library/typing.html#typing.TypedDict). Responses are [Pydantic models](https://docs.pydantic.dev) which also provide helper methods for things like:\n\n- Serializing back into JSON, `model.to_json()`\n- Converting to a dictionary, `model.to_dict()`\n\nTyped requests and responses provide autocomplete and documentation within your editor. If you would like to see type errors in VS Code to help catch bugs earlier, set `python.analysis.typeCheckingMode` to `basic`.\n\n\n\n## Nested params\n\nNested parameters are dictionaries, typed using `TypedDict`, for example:\n\n```python\nfrom retell import Retell\n\nclient = Retell()\n\nagent_response = client.agent.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n    call_screening_option={\n        "agent_identity": "Acme Health scheduling team",\n        "call_purpose": "confirming your appointment for tomorrow",\n    },\n)\nprint(agent_response.call_screening_option)\n```\n\n## File uploads\n\nRequest parameters that correspond to file uploads can be passed as `bytes`, or a [`PathLike`](https://docs.python.org/3/library/os.html#os.PathLike) instance or a tuple of `(filename, contents, media type)`.\n\n```python\nfrom pathlib import Path\nfrom retell import Retell\n\nclient = Retell()\n\nclient.asset.create(\n    file=Path("/path/to/file"),\n)\n```\n\nThe async client uses the exact same interface. If you pass a [`PathLike`](https://docs.python.org/3/library/os.html#os.PathLike) instance, the file contents will be read asynchronously automatically.\n\n## Handling errors\n\nWhen the library is unable to connect to the API (for example, due to network connection problems or a timeout), a subclass of `retell.APIConnectionError` is raised.\n\nWhen the API returns a non-success status code (that is, 4xx or 5xx\nresponse), a subclass of `retell.APIStatusError` is raised, containing `status_code` and `response` properties.\n\nAll errors inherit from `retell.APIError`.\n\n```python\nimport retell\nfrom retell import Retell\n\nclient = Retell()\n\ntry:\n    client.agent.create(\n        response_engine={\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n        },\n        voice_id="retell-Cimo",\n    )\nexcept retell.APIConnectionError as e:\n    print("The server could not be reached")\n    print(e.__cause__) # an underlying Exception, likely raised within httpx.\nexcept retell.RateLimitError as e:\n    print("A 429 status code was received; we should back off a bit.")\nexcept retell.APIStatusError as e:\n    print("Another non-200-range status code was received")\n    print(e.status_code)\n    print(e.response)\n```\n\nError codes are as follows:\n\n| Status Code | Error Type                 |\n| ----------- | -------------------------- |\n| 400         | `BadRequestError`          |\n| 401         | `AuthenticationError`      |\n| 403         | `PermissionDeniedError`    |\n| 404         | `NotFoundError`            |\n| 422         | `UnprocessableEntityError` |\n| 429         | `RateLimitError`           |\n| >=500       | `InternalServerError`      |\n| N/A         | `APIConnectionError`       |\n\n### Retries\n\nCertain errors are automatically retried 2 times by default, with a short exponential backoff.\nConnection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,\n429 Rate Limit, and >=500 Internal errors are all retried by default.\n\nYou can use the `max_retries` option to configure or disable retry settings:\n\n```python\nfrom retell import Retell\n\n# Configure the default for all requests:\nclient = Retell(\n    # default is 2\n    max_retries=0,\n)\n\n# Or, configure per-request:\nclient.with_options(max_retries = 5).agent.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n)\n```\n\n### Timeouts\n\nBy default requests time out after 1 minute. You can configure this with a `timeout` option,\nwhich accepts a float or an [`httpx.Timeout`](https://www.python-httpx.org/advanced/timeouts/#fine-tuning-the-configuration) object:\n\n```python\nfrom retell import Retell\n\n# Configure the default for all requests:\nclient = Retell(\n    # 20 seconds (default is 1 minute)\n    timeout=20.0,\n)\n\n# More granular control:\nclient = Retell(\n    timeout=httpx.Timeout(60.0, read=5.0, write=10.0, connect=2.0),\n)\n\n# Override per-request:\nclient.with_options(timeout = 5.0).agent.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n)\n```\n\nOn timeout, an `APITimeoutError` is thrown.\n\nNote that requests that time out are [retried twice by default](#retries).\n\n\n\n## Advanced\n\n### Logging\n\nWe use the standard library [`logging`](https://docs.python.org/3/library/logging.html) module.\n\nYou can enable logging by setting the environment variable `RETELL_LOG` to `info`.\n\n```shell\n$ export RETELL_LOG=info\n```\n\nOr to `debug` for more verbose logging.\n\n### How to tell whether `None` means `null` or missing\n\nIn an API response, a field may be explicitly `null`, or missing entirely; in either case, its value is `None` in this library. You can differentiate the two cases with `.model_fields_set`:\n\n```py\nif response.my_field is None:\n  if \'my_field\' not in response.model_fields_set:\n    print(\'Got json like {}, without a "my_field" key present at all.\')\n  else:\n    print(\'Got json like {"my_field": null}.\')\n```\n\n### Accessing raw response data (e.g. headers)\n\nThe "raw" Response object can be accessed by prefixing `.with_raw_response.` to any HTTP method call, e.g.,\n\n```py\nfrom retell import Retell\n\nclient = Retell()\nresponse = client.agent.with_raw_response.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n)\nprint(response.headers.get(\'X-My-Header\'))\n\nagent = response.parse()  # get the object that `agent.create()` would have returned\nprint(agent.agent_id)\n```\n\nThese methods return an [`APIResponse`](https://github.com/RetellAI/retell-python-sdk/tree/main/src/retell/_response.py) object.\n\nThe async client returns an [`AsyncAPIResponse`](https://github.com/RetellAI/retell-python-sdk/tree/main/src/retell/_response.py) with the same structure, the only difference being `await`able methods for reading the response content.\n\n#### `.with_streaming_response`\n\nThe above interface eagerly reads the full response body when you make the request, which may not always be what you want.\n\nTo stream the response body, use `.with_streaming_response` instead, which requires a context manager and only reads the response body once you call `.read()`, `.text()`, `.json()`, `.iter_bytes()`, `.iter_text()`, `.iter_lines()` or `.parse()`. In the async client, these are async methods.\n\n```python\nwith client.agent.with_streaming_response.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n) as response :\n    print(response.headers.get(\'X-My-Header\'))\n\n    for line in response.iter_lines():\n      print(line)\n```\n\nThe context manager is required so that the response will reliably be closed.\n\n### Making custom/undocumented requests\n\nThis library is typed for convenient access to the documented API.\n\nIf you need to access undocumented endpoints, params, or response properties, the library can still be used.\n\n#### Undocumented endpoints\n\nTo make requests to undocumented endpoints, you can make requests using `client.get`, `client.post`, and other\nhttp verbs. Options on the client will be respected (such as retries) when making this request.\n\n```py\nimport httpx\n\nresponse = client.post(\n    "/foo",\n    cast_to=httpx.Response,\n    body={"my_param": True},\n)\n\nprint(response.headers.get("x-foo"))\n```\n\n#### Undocumented request params\n\nIf you want to explicitly send an extra param, you can do so with the `extra_query`, `extra_body`, and `extra_headers` request\noptions.\n\n#### Undocumented response properties\n\nTo access undocumented response properties, you can access the extra fields like `response.unknown_prop`. You\ncan also get all the extra fields on the Pydantic model as a dict with\n[`response.model_extra`](https://docs.pydantic.dev/latest/api/base_model/#pydantic.BaseModel.model_extra).\n\n### Configuring the HTTP client\n\nYou can directly override the [httpx client](https://www.python-httpx.org/api/#client) to customize it for your use case, including:\n\n- Support for [proxies](https://www.python-httpx.org/advanced/proxies/)\n- Custom [transports](https://www.python-httpx.org/advanced/transports/)\n- Additional [advanced](https://www.python-httpx.org/advanced/clients/) functionality\n\n```python\nimport httpx\nfrom retell import Retell, DefaultHttpxClient\n\nclient = Retell(\n    # Or use the `RETELL_BASE_URL` env var\n    base_url="http://my.test.server.example.com:8083",\n    http_client=DefaultHttpxClient(proxy="http://my.test.proxy.example.com", transport=httpx.HTTPTransport(local_address="0.0.0.0")),\n)\n```\n\nYou can also customize the client on a per-request basis by using `with_options()`:\n\n```python\nclient.with_options(http_client=DefaultHttpxClient(...))\n```\n\n### Managing HTTP resources\n\nBy default the library closes underlying HTTP connections whenever the client is [garbage collected](https://docs.python.org/3/reference/datamodel.html#object.__del__). You can manually close the client using the `.close()` method if desired, or with a context manager that closes when exiting.\n\n```py\nfrom retell import Retell\n\nwith Retell() as client:\n  # make requests here\n  ...\n\n# HTTP client is now closed\n```\n\n## Versioning\n\nThis package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:\n\n1. Changes that only affect static types, without breaking runtime behavior.\n2. Changes to library internals which are technically public but not intended or documented for external use. _(Please open a GitHub issue to let us know if you are relying on such internals.)_\n3. Changes that we do not expect to impact the vast majority of users in practice.\n\nWe take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.\n\nWe are keen for your feedback; please open an [issue](https://www.github.com/RetellAI/retell-python-sdk/issues) with questions, bugs, or suggestions.\n\n### Determining the installed version\n\nIf you\'ve upgraded to the latest version but aren\'t seeing any new features you were expecting then your python environment is likely still using an older version.\n\nYou can determine the version that is being used at runtime with:\n\n```py\nimport retell\nprint(retell.__version__)\n```\n\n## Requirements\n\nPython 3.9 or higher.\n\n## Contributing\n\nSee [the contributing documentation](./CONTRIBUTING.md).\n',
+      '# Retell Python API library\n\n<!-- prettier-ignore -->\n[![PyPI version](https://img.shields.io/pypi/v/retell-sdk.svg?label=pypi%20(stable))](https://pypi.org/project/retell-sdk/)\n\nThe Retell Python library provides convenient access to the Retell REST API from any Python 3.9+\napplication. The library includes type definitions for all request params and response fields,\nand offers both synchronous and asynchronous clients powered by [httpx](https://github.com/encode/httpx).\n\n\n\n\n\n## MCP Server\n\nUse the Retell MCP Server to enable AI assistants to interact with this API, allowing them to explore endpoints, make test requests, and use documentation to help integrate this SDK into your application.\n\n[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=%40retell-ai%2Fmcp-server&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkByZXRlbGwtYWkvbWNwLXNlcnZlciJdLCJlbnYiOnsiUkVURUxMX0FQSV9LRVkiOiJZT1VSX1JFVEVMTF9BUElfS0VZIn19)\n[![Install in VS Code](https://img.shields.io/badge/_-Add_to_VS_Code-blue?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI0VFRSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzAuMjM1IDM5Ljg4NGEyLjQ5MSAyLjQ5MSAwIDAgMS0xLjc4MS0uNzNMMTIuNyAyNC43OGwtMy40NiAyLjYyNC0zLjQwNiAyLjU4MmExLjY2NSAxLjY2NSAwIDAgMS0xLjA4Mi4zMzggMS42NjQgMS42NjQgMCAwIDEtMS4wNDYtLjQzMWwtMi4yLTJhMS42NjYgMS42NjYgMCAwIDEgMC0yLjQ2M0w3LjQ1OCAyMCA0LjY3IDE3LjQ1MyAxLjUwNyAxNC41N2ExLjY2NSAxLjY2NSAwIDAgMSAwLTIuNDYzbDIuMi0yYTEuNjY1IDEuNjY1IDAgMCAxIDIuMTMtLjA5N2w2Ljg2MyA1LjIwOUwyOC40NTIuODQ0YTIuNDg4IDIuNDg4IDAgMCAxIDEuODQxLS43MjljLjM1MS4wMDkuNjk5LjA5MSAxLjAxOS4yNDVsOC4yMzYgMy45NjFhMi41IDIuNSAwIDAgMSAxLjQxNSAyLjI1M3YuMDk5LS4wNDVWMzMuMzd2LS4wNDUuMDk1YTIuNTAxIDIuNTAxIDAgMCAxLTEuNDE2IDIuMjU3bC04LjIzNSAzLjk2MWEyLjQ5MiAyLjQ5MiAwIDAgMS0xLjA3Ny4yNDZabS43MTYtMjguOTQ3LTExLjk0OCA5LjA2MiAxMS45NTIgOS4wNjUtLjAwNC0xOC4xMjdaIi8+PC9zdmc+)](https://vscode.stainless.com/mcp/%7B%22name%22%3A%22%40retell-ai%2Fmcp-server%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40retell-ai%2Fmcp-server%22%5D%2C%22env%22%3A%7B%22RETELL_API_KEY%22%3A%22YOUR_RETELL_API_KEY%22%7D%7D)\n\n> Note: You may need to set environment variables in your MCP client.\n\n## Documentation\n\nThe REST API documentation can be found on [docs.retellai.com](https://docs.retellai.com/). The full API of this library can be found in [api.md](api.md).\n\n## Installation\n\n```sh\n# install from PyPI\npip install retell-sdk\n```\n\n## Usage\n\nThe full API of this library can be found in [api.md](api.md).\n\n```python\nimport os\nfrom retell import Retell\n\nclient = Retell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\n\nagent_response = client.agent.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n)\nprint(agent_response.agent_id)\n```\n\nWhile you can provide an `api_key` keyword argument,\nwe recommend using [python-dotenv](https://pypi.org/project/python-dotenv/)\nto add `RETELL_API_KEY="YOUR_RETELL_API_KEY"` to your `.env` file\nso that your API Key is not stored in source control.\n\n## Async usage\n\nSimply import `AsyncRetell` instead of `Retell` and use `await` with each API call:\n\n```python\nimport os\nimport asyncio\nfrom retell import AsyncRetell\n\nclient = AsyncRetell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n)\n\nasync def main() -> None:\n  agent_response = await client.agent.create(\n      response_engine={\n          "llm_id": "llm_234sdertfsdsfsdf",\n          "type": "retell-llm",\n      },\n      voice_id="retell-Cimo",\n  )\n  print(agent_response.agent_id)\n\nasyncio.run(main())\n```\n\nFunctionality between the synchronous and asynchronous clients is otherwise identical.\n\n### With aiohttp\n\nBy default, the async client uses `httpx` for HTTP requests. However, for improved concurrency performance you may also use `aiohttp` as the HTTP backend.\n\nYou can enable this by installing `aiohttp`:\n\n```sh\n# install from PyPI\npip install retell-sdk[aiohttp]\n```\n\nThen you can enable it by instantiating the client with `http_client=DefaultAioHttpClient()`:\n\n```python\nimport os\nimport asyncio\nfrom retell import DefaultAioHttpClient\nfrom retell import AsyncRetell\n\nasync def main() -> None:\n  async with AsyncRetell(\n    api_key=os.environ.get("RETELL_API_KEY"),  # This is the default and can be omitted\n    http_client=DefaultAioHttpClient(),\n) as client:\n    agent_response = await client.agent.create(\n        response_engine={\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n        },\n        voice_id="retell-Cimo",\n    )\n    print(agent_response.agent_id)\n\nasyncio.run(main())\n```\n\n\n\n## Using types\n\nNested request parameters are [TypedDicts](https://docs.python.org/3/library/typing.html#typing.TypedDict). Responses are [Pydantic models](https://docs.pydantic.dev) which also provide helper methods for things like:\n\n- Serializing back into JSON, `model.to_json()`\n- Converting to a dictionary, `model.to_dict()`\n\nTyped requests and responses provide autocomplete and documentation within your editor. If you would like to see type errors in VS Code to help catch bugs earlier, set `python.analysis.typeCheckingMode` to `basic`.\n\n\n\n## Nested params\n\nNested parameters are dictionaries, typed using `TypedDict`, for example:\n\n```python\nfrom retell import Retell\n\nclient = Retell()\n\nagent_response = client.agent.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n    call_screening_option={\n        "agent_identity": "Acme Health scheduling team",\n        "call_purpose": "confirming your appointment for tomorrow",\n    },\n)\nprint(agent_response.call_screening_option)\n```\n\n## File uploads\n\nRequest parameters that correspond to file uploads can be passed as `bytes`, or a [`PathLike`](https://docs.python.org/3/library/os.html#os.PathLike) instance or a tuple of `(filename, contents, media type)`.\n\n```python\nfrom pathlib import Path\nfrom retell import Retell\n\nclient = Retell()\n\nclient.voice.clone(\n    files=[b"Example data"],\n    voice_name="x",\n    voice_provider="elevenlabs",\n    consent_recording=Path("/path/to/file"),\n)\n```\n\nThe async client uses the exact same interface. If you pass a [`PathLike`](https://docs.python.org/3/library/os.html#os.PathLike) instance, the file contents will be read asynchronously automatically.\n\n## Handling errors\n\nWhen the library is unable to connect to the API (for example, due to network connection problems or a timeout), a subclass of `retell.APIConnectionError` is raised.\n\nWhen the API returns a non-success status code (that is, 4xx or 5xx\nresponse), a subclass of `retell.APIStatusError` is raised, containing `status_code` and `response` properties.\n\nAll errors inherit from `retell.APIError`.\n\n```python\nimport retell\nfrom retell import Retell\n\nclient = Retell()\n\ntry:\n    client.agent.create(\n        response_engine={\n            "llm_id": "llm_234sdertfsdsfsdf",\n            "type": "retell-llm",\n        },\n        voice_id="retell-Cimo",\n    )\nexcept retell.APIConnectionError as e:\n    print("The server could not be reached")\n    print(e.__cause__) # an underlying Exception, likely raised within httpx.\nexcept retell.RateLimitError as e:\n    print("A 429 status code was received; we should back off a bit.")\nexcept retell.APIStatusError as e:\n    print("Another non-200-range status code was received")\n    print(e.status_code)\n    print(e.response)\n```\n\nError codes are as follows:\n\n| Status Code | Error Type                 |\n| ----------- | -------------------------- |\n| 400         | `BadRequestError`          |\n| 401         | `AuthenticationError`      |\n| 403         | `PermissionDeniedError`    |\n| 404         | `NotFoundError`            |\n| 422         | `UnprocessableEntityError` |\n| 429         | `RateLimitError`           |\n| >=500       | `InternalServerError`      |\n| N/A         | `APIConnectionError`       |\n\n### Retries\n\nCertain errors are automatically retried 2 times by default, with a short exponential backoff.\nConnection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,\n429 Rate Limit, and >=500 Internal errors are all retried by default.\n\nYou can use the `max_retries` option to configure or disable retry settings:\n\n```python\nfrom retell import Retell\n\n# Configure the default for all requests:\nclient = Retell(\n    # default is 2\n    max_retries=0,\n)\n\n# Or, configure per-request:\nclient.with_options(max_retries = 5).agent.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n)\n```\n\n### Timeouts\n\nBy default requests time out after 1 minute. You can configure this with a `timeout` option,\nwhich accepts a float or an [`httpx.Timeout`](https://www.python-httpx.org/advanced/timeouts/#fine-tuning-the-configuration) object:\n\n```python\nfrom retell import Retell\n\n# Configure the default for all requests:\nclient = Retell(\n    # 20 seconds (default is 1 minute)\n    timeout=20.0,\n)\n\n# More granular control:\nclient = Retell(\n    timeout=httpx.Timeout(60.0, read=5.0, write=10.0, connect=2.0),\n)\n\n# Override per-request:\nclient.with_options(timeout = 5.0).agent.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n)\n```\n\nOn timeout, an `APITimeoutError` is thrown.\n\nNote that requests that time out are [retried twice by default](#retries).\n\n\n\n## Advanced\n\n### Logging\n\nWe use the standard library [`logging`](https://docs.python.org/3/library/logging.html) module.\n\nYou can enable logging by setting the environment variable `RETELL_LOG` to `info`.\n\n```shell\n$ export RETELL_LOG=info\n```\n\nOr to `debug` for more verbose logging.\n\n### How to tell whether `None` means `null` or missing\n\nIn an API response, a field may be explicitly `null`, or missing entirely; in either case, its value is `None` in this library. You can differentiate the two cases with `.model_fields_set`:\n\n```py\nif response.my_field is None:\n  if \'my_field\' not in response.model_fields_set:\n    print(\'Got json like {}, without a "my_field" key present at all.\')\n  else:\n    print(\'Got json like {"my_field": null}.\')\n```\n\n### Accessing raw response data (e.g. headers)\n\nThe "raw" Response object can be accessed by prefixing `.with_raw_response.` to any HTTP method call, e.g.,\n\n```py\nfrom retell import Retell\n\nclient = Retell()\nresponse = client.agent.with_raw_response.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n)\nprint(response.headers.get(\'X-My-Header\'))\n\nagent = response.parse()  # get the object that `agent.create()` would have returned\nprint(agent.agent_id)\n```\n\nThese methods return an [`APIResponse`](https://github.com/RetellAI/retell-python-sdk/tree/main/src/retell/_response.py) object.\n\nThe async client returns an [`AsyncAPIResponse`](https://github.com/RetellAI/retell-python-sdk/tree/main/src/retell/_response.py) with the same structure, the only difference being `await`able methods for reading the response content.\n\n#### `.with_streaming_response`\n\nThe above interface eagerly reads the full response body when you make the request, which may not always be what you want.\n\nTo stream the response body, use `.with_streaming_response` instead, which requires a context manager and only reads the response body once you call `.read()`, `.text()`, `.json()`, `.iter_bytes()`, `.iter_text()`, `.iter_lines()` or `.parse()`. In the async client, these are async methods.\n\n```python\nwith client.agent.with_streaming_response.create(\n    response_engine={\n        "llm_id": "llm_234sdertfsdsfsdf",\n        "type": "retell-llm",\n    },\n    voice_id="retell-Cimo",\n) as response :\n    print(response.headers.get(\'X-My-Header\'))\n\n    for line in response.iter_lines():\n      print(line)\n```\n\nThe context manager is required so that the response will reliably be closed.\n\n### Making custom/undocumented requests\n\nThis library is typed for convenient access to the documented API.\n\nIf you need to access undocumented endpoints, params, or response properties, the library can still be used.\n\n#### Undocumented endpoints\n\nTo make requests to undocumented endpoints, you can make requests using `client.get`, `client.post`, and other\nhttp verbs. Options on the client will be respected (such as retries) when making this request.\n\n```py\nimport httpx\n\nresponse = client.post(\n    "/foo",\n    cast_to=httpx.Response,\n    body={"my_param": True},\n)\n\nprint(response.headers.get("x-foo"))\n```\n\n#### Undocumented request params\n\nIf you want to explicitly send an extra param, you can do so with the `extra_query`, `extra_body`, and `extra_headers` request\noptions.\n\n#### Undocumented response properties\n\nTo access undocumented response properties, you can access the extra fields like `response.unknown_prop`. You\ncan also get all the extra fields on the Pydantic model as a dict with\n[`response.model_extra`](https://docs.pydantic.dev/latest/api/base_model/#pydantic.BaseModel.model_extra).\n\n### Configuring the HTTP client\n\nYou can directly override the [httpx client](https://www.python-httpx.org/api/#client) to customize it for your use case, including:\n\n- Support for [proxies](https://www.python-httpx.org/advanced/proxies/)\n- Custom [transports](https://www.python-httpx.org/advanced/transports/)\n- Additional [advanced](https://www.python-httpx.org/advanced/clients/) functionality\n\n```python\nimport httpx\nfrom retell import Retell, DefaultHttpxClient\n\nclient = Retell(\n    # Or use the `RETELL_BASE_URL` env var\n    base_url="http://my.test.server.example.com:8083",\n    http_client=DefaultHttpxClient(proxy="http://my.test.proxy.example.com", transport=httpx.HTTPTransport(local_address="0.0.0.0")),\n)\n```\n\nYou can also customize the client on a per-request basis by using `with_options()`:\n\n```python\nclient.with_options(http_client=DefaultHttpxClient(...))\n```\n\n### Managing HTTP resources\n\nBy default the library closes underlying HTTP connections whenever the client is [garbage collected](https://docs.python.org/3/reference/datamodel.html#object.__del__). You can manually close the client using the `.close()` method if desired, or with a context manager that closes when exiting.\n\n```py\nfrom retell import Retell\n\nwith Retell() as client:\n  # make requests here\n  ...\n\n# HTTP client is now closed\n```\n\n## Versioning\n\nThis package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:\n\n1. Changes that only affect static types, without breaking runtime behavior.\n2. Changes to library internals which are technically public but not intended or documented for external use. _(Please open a GitHub issue to let us know if you are relying on such internals.)_\n3. Changes that we do not expect to impact the vast majority of users in practice.\n\nWe take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.\n\nWe are keen for your feedback; please open an [issue](https://www.github.com/RetellAI/retell-python-sdk/issues) with questions, bugs, or suggestions.\n\n### Determining the installed version\n\nIf you\'ve upgraded to the latest version but aren\'t seeing any new features you were expecting then your python environment is likely still using an older version.\n\nYou can determine the version that is being used at runtime with:\n\n```py\nimport retell\nprint(retell.__version__)\n```\n\n## Requirements\n\nPython 3.9 or higher.\n\n## Contributing\n\nSee [the contributing documentation](./CONTRIBUTING.md).\n',
   },
 ];
 
