@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.2.30](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.29...v6.2.30) (2026-12-18)
+
+### Highlights
+
+* Add custom ambient sound using uploaded audio asset IDs.
+* Add allow_begin_message_interruption to LLM create and update.
+* Add per-call general tools override for agent overrides.
+* Remove deprecated states from LLM create and update.
+* Remove s1 voice model option.
+* Add neutral voice gender and clone-voice gender parameter.
+* Add optional idempotency key for asset uploads.
+* Report HD voice negotiation status on phone calls.
+
 ## [6.2.29](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.28...v6.2.29) (2026-12-14)
 
 ### Highlights
