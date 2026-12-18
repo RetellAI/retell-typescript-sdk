@@ -2,20 +2,16 @@
 
 ## [6.2.30](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.29...v6.2.30) (2026-12-18)
 
+### Highlights
 
-### Bug Fixes
-
-* **api:** Add custom to ambient_sound options and custom_ambient_sound_asset_id to agent settings for uploaded audio. ([fabbb03](https://github.com/RetellAI/retell-typescript-sdk/commit/fabbb03178316b282389a9438cfd7415d331932f))
-* **api:** Add hd_voice to call responses to show whether AMR-WB was selected during initial SIP negotiation. ([1a8d411](https://github.com/RetellAI/retell-typescript-sdk/commit/1a8d411fab7383d34abaf08954c6dadeafca8078))
-* **api:** Add neutral to voice gender values in voice objects. ([4a086a2](https://github.com/RetellAI/retell-typescript-sdk/commit/4a086a24c67383414337b29491a123ee601b1a07))
-* **api:** Add nullable allow_begin_message_interruption boolean to Retell LLM override settings, defaulting to true. ([689523c](https://github.com/RetellAI/retell-typescript-sdk/commit/689523cad7237442e46a9efb488d0938db0b7aad))
-* **api:** Add optional gender field with male, female, and neutral values to voice cloning requests. ([4a086a2](https://github.com/RetellAI/retell-typescript-sdk/commit/4a086a24c67383414337b29491a123ee601b1a07))
-* **api:** Add optional idempotency_key to asset create multipart requests, limited to 5 to 255 letters, digits, underscores, or hyphens. ([2a278b4](https://github.com/RetellAI/retell-typescript-sdk/commit/2a278b415c386dcb598b3dafb6e1de2b57c0828c))
-* **api:** Extend SIP codec preferences to enterprise Bandwidth phone numbers, in addition to custom phone numbers. ([1a8d411](https://github.com/RetellAI/retell-typescript-sdk/commit/1a8d411fab7383d34abaf08954c6dadeafca8078))
-* **api:** Remove general_tools from Retell LLM settings and add it to agent override retell_llm settings. ([fabbb03](https://github.com/RetellAI/retell-typescript-sdk/commit/fabbb03178316b282389a9438cfd7415d331932f))
-* **api:** Remove s1 from the voice_model options for voices. ([f75f44e](https://github.com/RetellAI/retell-typescript-sdk/commit/f75f44e832b025ed6eabcfd551ac5b491dfdee18))
-* **api:** Remove the deprecated states field from Retell LLM objects. ([c83c79b](https://github.com/RetellAI/retell-typescript-sdk/commit/c83c79b63f8dbbfaa9de350eeddbb7541bedc715))
-* **api:** When false, users cannot interrupt the opening message, including begin_message and LLM-generated openings. ([689523c](https://github.com/RetellAI/retell-typescript-sdk/commit/689523cad7237442e46a9efb488d0938db0b7aad))
+* Add custom ambient sound using uploaded audio asset IDs.
+* Add allow_begin_message_interruption to LLM create and update.
+* Add per-call general tools override for agent overrides.
+* Remove deprecated states from LLM create and update.
+* Remove s1 voice model option.
+* Add neutral voice gender and clone-voice gender parameter.
+* Add optional idempotency key for asset uploads.
+* Report HD voice negotiation status on phone calls.
 
 ## [6.2.29](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.28...v6.2.29) (2026-12-14)
 
