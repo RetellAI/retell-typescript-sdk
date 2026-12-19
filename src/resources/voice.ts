@@ -182,7 +182,7 @@ export interface VoiceCloneParams {
   consent_recording?: Uploadable;
 
   /**
-   * Gender of voice. Required for `openai` and `xai`.
+   * Gender of voice.
    */
   gender?: 'male' | 'female' | 'neutral';
 }
