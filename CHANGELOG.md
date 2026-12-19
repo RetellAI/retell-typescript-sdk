@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.2.31](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.30...v6.2.31) (2026-12-19)
+
+
+### Bug Fixes
+
+* **api:** Add gemini-helium as an available LLM model for agents. ([2c6bf3e](https://github.com/RetellAI/retell-typescript-sdk/commit/2c6bf3e2d018fa16c3f6e661d04ea5aa07b33160))
+* **api:** Add openai and xai to voice cloning providers, with an optional consent_recording upload required for openai clones, and a 403 response to the clone endpoint. ([da693f3](https://github.com/RetellAI/retell-typescript-sdk/commit/da693f3fe2d173a8d6b40c6ef9d97bc7a4beaf02))
+
 ## [6.2.30](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.29...v6.2.30) (2026-12-18)
 
 ### Highlights
