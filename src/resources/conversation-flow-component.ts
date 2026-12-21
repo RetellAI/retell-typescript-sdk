@@ -3639,6 +3639,13 @@ export namespace ConversationFlowComponentResponse {
     instruction?: EndNode.NodeInstructionPrompt | EndNode.NodeInstructionStaticText;
 
     /**
+     * Overrides the agent's interruption sensitivity while this node is active. Set to
+     * 0 to prevent speech interruptions. Omit or set to null to inherit the agent
+     * setting. Not applied in Flex Mode.
+     */
+    interruption_sensitivity?: number | null;
+
+    /**
      * Model override for this node. Only cascading flows use it.
      */
     model_config?: EndNode.NodeModelConfig | unknown;
@@ -5988,6 +5995,14 @@ export namespace ConversationFlowComponentResponse {
     instruction?: TransferCallNode.NodeInstructionPrompt | TransferCallNode.NodeInstructionStaticText;
 
     /**
+     * Overrides interruption sensitivity for this node's speech before the transfer
+     * starts. Set to 0 to prevent speech interruptions. Omit or set to null to inherit
+     * the agent setting. Does not change interruption or cancellation during transfer.
+     * Not applied in Flex Mode.
+     */
+    interruption_sensitivity?: number | null;
+
+    /**
      * Model override for this node. Only cascading flows use it.
      */
     model_config?: TransferCallNode.NodeModelConfig | unknown;
@@ -6001,6 +6016,13 @@ export namespace ConversationFlowComponentResponse {
      * If true, will speak during execution
      */
     speak_during_execution?: boolean;
+
+    /**
+     * Overrides voice speed for this node's speech and warm-transfer handoff messages.
+     * Omit or set to null to inherit the agent setting. A configured transfer agent
+     * keeps its own settings. Not applied in Flex Mode.
+     */
+    voice_speed?: number | null;
   }
 
   export namespace TransferCallNode {
@@ -16002,6 +16024,13 @@ export namespace ConversationFlowComponentCreateParams {
     instruction?: EndNode.NodeInstructionPrompt | EndNode.NodeInstructionStaticText;
 
     /**
+     * Overrides the agent's interruption sensitivity while this node is active. Set to
+     * 0 to prevent speech interruptions. Omit or set to null to inherit the agent
+     * setting. Not applied in Flex Mode.
+     */
+    interruption_sensitivity?: number | null;
+
+    /**
      * Model override for this node. Only cascading flows use it.
      */
     model_config?: EndNode.NodeModelConfig | unknown;
@@ -18351,6 +18380,14 @@ export namespace ConversationFlowComponentCreateParams {
     instruction?: TransferCallNode.NodeInstructionPrompt | TransferCallNode.NodeInstructionStaticText;
 
     /**
+     * Overrides interruption sensitivity for this node's speech before the transfer
+     * starts. Set to 0 to prevent speech interruptions. Omit or set to null to inherit
+     * the agent setting. Does not change interruption or cancellation during transfer.
+     * Not applied in Flex Mode.
+     */
+    interruption_sensitivity?: number | null;
+
+    /**
      * Model override for this node. Only cascading flows use it.
      */
     model_config?: TransferCallNode.NodeModelConfig | unknown;
@@ -18364,6 +18401,13 @@ export namespace ConversationFlowComponentCreateParams {
      * If true, will speak during execution
      */
     speak_during_execution?: boolean;
+
+    /**
+     * Overrides voice speed for this node's speech and warm-transfer handoff messages.
+     * Omit or set to null to inherit the agent setting. A configured transfer agent
+     * keeps its own settings. Not applied in Flex Mode.
+     */
+    voice_speed?: number | null;
   }
 
   export namespace TransferCallNode {
@@ -28386,6 +28430,13 @@ export namespace ConversationFlowComponentUpdateParams {
     instruction?: EndNode.NodeInstructionPrompt | EndNode.NodeInstructionStaticText;
 
     /**
+     * Overrides the agent's interruption sensitivity while this node is active. Set to
+     * 0 to prevent speech interruptions. Omit or set to null to inherit the agent
+     * setting. Not applied in Flex Mode.
+     */
+    interruption_sensitivity?: number | null;
+
+    /**
      * Model override for this node. Only cascading flows use it.
      */
     model_config?: EndNode.NodeModelConfig | unknown;
@@ -30735,6 +30786,14 @@ export namespace ConversationFlowComponentUpdateParams {
     instruction?: TransferCallNode.NodeInstructionPrompt | TransferCallNode.NodeInstructionStaticText;
 
     /**
+     * Overrides interruption sensitivity for this node's speech before the transfer
+     * starts. Set to 0 to prevent speech interruptions. Omit or set to null to inherit
+     * the agent setting. Does not change interruption or cancellation during transfer.
+     * Not applied in Flex Mode.
+     */
+    interruption_sensitivity?: number | null;
+
+    /**
      * Model override for this node. Only cascading flows use it.
      */
     model_config?: TransferCallNode.NodeModelConfig | unknown;
@@ -30748,6 +30807,13 @@ export namespace ConversationFlowComponentUpdateParams {
      * If true, will speak during execution
      */
     speak_during_execution?: boolean;
+
+    /**
+     * Overrides voice speed for this node's speech and warm-transfer handoff messages.
+     * Omit or set to null to inherit the agent setting. A configured transfer agent
+     * keeps its own settings. Not applied in Flex Mode.
+     */
+    voice_speed?: number | null;
   }
 
   export namespace TransferCallNode {
