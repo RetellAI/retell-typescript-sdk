@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.2.31](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.30...v6.2.31) (2026-12-21)
+
+### Highlights
+
+* Add agent_override to create-chat for per-chat model and knowledge settings.
+* Add OpenAI and xAI voice cloning, with consent recording upload.
+* Add Gemini Helium model option.
+* Add interruption sensitivity to end and transfer call nodes.
+* Add voice speed override to transfer call nodes.
+* Return 200 instead of 201 for chat completion creation.
+
 ## [6.2.30](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.29...v6.2.30) (2026-12-18)
 
 ### Highlights
