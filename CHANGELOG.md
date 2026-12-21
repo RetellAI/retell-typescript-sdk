@@ -2,16 +2,14 @@
 
 ## [6.2.31](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.30...v6.2.31) (2026-12-21)
 
+### Highlights
 
-### Bug Fixes
-
-* **api:** Add gemini-helium as an available LLM model for agents. ([2c6bf3e](https://github.com/RetellAI/retell-typescript-sdk/commit/2c6bf3e2d018fa16c3f6e661d04ea5aa07b33160))
-* **api:** Add openai and xai to voice cloning providers, with an optional consent_recording upload required for openai clones, and a 403 response to the clone endpoint. ([da693f3](https://github.com/RetellAI/retell-typescript-sdk/commit/da693f3fe2d173a8d6b40c6ef9d97bc7a4beaf02))
-* **api:** Add optional interruption_sensitivity node override to end and transfer call nodes, not applied in Flex Mode. ([57afe85](https://github.com/RetellAI/retell-typescript-sdk/commit/57afe85c2fcf0893cf2b4e94384795bca4d86944))
-* **api:** Add optional voice_speed node override to transfer call nodes, not applied in Flex Mode. ([57afe85](https://github.com/RetellAI/retell-typescript-sdk/commit/57afe85c2fcf0893cf2b4e94384795bca4d86944))
-* **api:** Add the optional agent_override field to chat creation for session-level model, knowledge base, retrieval, start speaker, and begin message overrides. ([f27fe97](https://github.com/RetellAI/retell-typescript-sdk/commit/f27fe97e720f376025e7d4928fce184755e60f29))
-* **api:** Change the chat completion creation success response from 201 to 200. ([f27fe97](https://github.com/RetellAI/retell-typescript-sdk/commit/f27fe97e720f376025e7d4928fce184755e60f29))
-* **api:** Prompts and tools cannot be overridden in chat agent overrides. ([f27fe97](https://github.com/RetellAI/retell-typescript-sdk/commit/f27fe97e720f376025e7d4928fce184755e60f29))
+* Add agent_override to create-chat for per-chat model and knowledge settings.
+* Add OpenAI and xAI voice cloning, with consent recording upload.
+* Add Gemini Helium model option.
+* Add interruption sensitivity to end and transfer call nodes.
+* Add voice speed override to transfer call nodes.
+* Return 200 instead of 201 for chat completion creation.
 
 ## [6.2.30](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.29...v6.2.30) (2026-12-18)
 
