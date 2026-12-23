@@ -4115,6 +4115,16 @@ export namespace ConversationFlowComponentResponse {
     name?: string;
 
     /**
+     * Defaults to true for each function node submitted when creating or updating a
+     * flow or component. When true, the node's wait_for_result,
+     * speak_before_execution, speak_during_execution, enable_typing_sound, and
+     * instruction override the tool as a group. Set to false to inherit all five
+     * settings from the tool, including when resubmitting an existing node. Responses
+     * include the effective values.
+     */
+    node_exec_settings_override?: boolean;
+
+    /**
      * During voice calls, finish speaking before starting this function. If the caller
      * interrupts the speech, start the function when playback stops. Cannot be enabled
      * with speak_during_execution. Ignored for chat and pre/post-session tools.
@@ -16513,6 +16523,16 @@ export namespace ConversationFlowComponentCreateParams {
      * Optional name for display purposes
      */
     name?: string;
+
+    /**
+     * Defaults to true for each function node submitted when creating or updating a
+     * flow or component. When true, the node's wait_for_result,
+     * speak_before_execution, speak_during_execution, enable_typing_sound, and
+     * instruction override the tool as a group. Set to false to inherit all five
+     * settings from the tool, including when resubmitting an existing node. Responses
+     * include the effective values.
+     */
+    node_exec_settings_override?: boolean;
 
     /**
      * During voice calls, finish speaking before starting this function. If the caller
@@ -28934,6 +28954,16 @@ export namespace ConversationFlowComponentUpdateParams {
      * Optional name for display purposes
      */
     name?: string;
+
+    /**
+     * Defaults to true for each function node submitted when creating or updating a
+     * flow or component. When true, the node's wait_for_result,
+     * speak_before_execution, speak_during_execution, enable_typing_sound, and
+     * instruction override the tool as a group. Set to false to inherit all five
+     * settings from the tool, including when resubmitting an existing node. Responses
+     * include the effective values.
+     */
+    node_exec_settings_override?: boolean;
 
     /**
      * During voice calls, finish speaking before starting this function. If the caller
