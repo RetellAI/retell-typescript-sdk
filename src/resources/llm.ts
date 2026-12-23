@@ -2097,7 +2097,7 @@ export namespace LlmResponse {
     }
 
     export interface Primary {
-      model: 'gpt-live-1.1' | 'gpt-live-1';
+      model: 'gpt-live-1.2' | 'gpt-live-1.1' | 'gpt-live-1';
     }
   }
 }
@@ -4094,7 +4094,7 @@ export namespace LlmCreateParams {
     }
 
     export interface Primary {
-      model: 'gpt-live-1.1' | 'gpt-live-1';
+      model: 'gpt-live-1.2' | 'gpt-live-1.1' | 'gpt-live-1';
     }
   }
 }
@@ -6093,7 +6093,7 @@ export namespace LlmUpdateParams {
     }
 
     export interface Primary {
-      model: 'gpt-live-1.1' | 'gpt-live-1';
+      model: 'gpt-live-1.2' | 'gpt-live-1.1' | 'gpt-live-1';
     }
   }
 }
