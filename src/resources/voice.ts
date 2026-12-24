@@ -175,6 +175,35 @@ export interface VoiceCloneParams {
     | 'xai';
 
   /**
+   * Accent of voice.
+   */
+  accent?:
+    | 'American'
+    | 'British'
+    | 'Mexican'
+    | 'Indian'
+    | 'German'
+    | 'Spanish'
+    | 'Australian'
+    | 'Chinese'
+    | 'French'
+    | 'Brazilian'
+    | 'Japanese'
+    | 'Filipino'
+    | 'Irish'
+    | 'Argentine'
+    | 'Italian'
+    | 'Portuguese'
+    | 'Dutch'
+    | 'Indonesian'
+    | 'Singaporean';
+
+  /**
+   * Age of voice.
+   */
+  age?: 'Young' | 'Middle Aged' | 'Old';
+
+  /**
    * Required for OpenAI. A recording of the same speaker reading, word for word, "I
    * am the owner of this voice and I consent to OpenAI using this voice to create a
    * synthetic voice model."
