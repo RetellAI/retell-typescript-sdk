@@ -79,6 +79,8 @@ describe('resource voice', () => {
       files: [await toFile(Buffer.from('Example data'), 'README.md')],
       voice_name: 'x',
       voice_provider: 'elevenlabs',
+      accent: 'American',
+      age: 'Young',
       consent_recording: await toFile(Buffer.from('Example data'), 'README.md'),
       gender: 'male',
     });
