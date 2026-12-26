@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.2.32](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.31...v6.2.32) (2026-12-26)
+
+### Highlights
+
+* Add node_exec_settings_override to control function node tool settings.
+* Add gpt-live-1.2 duplex model option.
+* Add claude-5.6-sonnet LLM model option.
+* Add accent and age options to voice cloning.
+
 ## [6.2.31](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.30...v6.2.31) (2026-12-21)
 
 ### Highlights
