@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.2.32](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.31...v6.2.32) (2026-12-26)
+
+
+### Bug Fixes
+
+* **api:** Add accent and age fields to voice clone requests, with fixed accent and age values. ([95bab9f](https://github.com/RetellAI/retell-typescript-sdk/commit/95bab9f2c8f754b812c92983fb99542fa5936239))
+* **api:** Add claude-5.6-sonnet to model options. ([d0ee9e1](https://github.com/RetellAI/retell-typescript-sdk/commit/d0ee9e13a438d689996387b767e5ad4cdb583c65))
+* **api:** Add gpt-live-1.2 as an allowed model value for duplex model references. ([69c5140](https://github.com/RetellAI/retell-typescript-sdk/commit/69c51409406b888f2bc49d5f71ac3f4fa59e5d4a))
+* **api:** Add optional node_exec_settings_override boolean to function nodes. ([d3bdbcc](https://github.com/RetellAI/retell-typescript-sdk/commit/d3bdbcc86f3e738e81367b2728270f034dca50b3))
+* **api:** When true, the node's wait_for_result, speak_before_execution, speak_during_execution, enable_typing_sound, and instruction override the tool; false inherits them from the tool. ([d3bdbcc](https://github.com/RetellAI/retell-typescript-sdk/commit/d3bdbcc86f3e738e81367b2728270f034dca50b3))
+
 ## [6.2.31](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.30...v6.2.31) (2026-12-21)
 
 ### Highlights
