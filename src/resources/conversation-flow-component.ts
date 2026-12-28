@@ -214,6 +214,17 @@ export namespace ConversationFlowComponentResponse {
     always_edge?: ConversationNode.AlwaysEdge;
 
     /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    as_needed_kb_config?: ConversationNode.AsNeededKBConfig;
+
+    /**
+     * Knowledge base IDs added to the as-needed tool on this node.
+     */
+    as_needed_knowledge_base_ids?: Array<string>;
+
+    /**
      * If set, replaces the agent-level boosted_keywords while this node is active. Set
      * to an empty list to disable boosted keywords for this node. Entries may
      * reference dynamic variables with `{{variable}}` syntax, resolved when the node
@@ -239,6 +250,20 @@ export namespace ConversationFlowComponentResponse {
      * conversation and subagent nodes, an unmatched user response follows this edge.
      */
     else_edge?: ConversationNode.ElseEdge;
+
+    /**
+     * Flow-level as_needed_knowledge_base_ids hidden on this node. IDs in this node's
+     * as_needed_knowledge_base_ids are still used. An ID is cleared from this list
+     * when it is removed from the flow-level as_needed_knowledge_base_ids.
+     */
+    excluded_as_needed_kb_ids?: Array<string>;
+
+    /**
+     * Flow-level knowledge_base_ids hidden on this node. IDs in this node's
+     * knowledge_base_ids are still used. An ID is cleared from this list when it is
+     * removed from the flow-level knowledge_base_ids.
+     */
+    excluded_kb_ids?: Array<string>;
 
     finetune_conversation_examples?: Array<ConversationNode.FinetuneConversationExample>;
 
@@ -413,6 +438,36 @@ export namespace ConversationFlowComponentResponse {
 
         type: 'prompt';
       }
+    }
+
+    /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    export interface AsNeededKBConfig {
+      /**
+       * The message for the agent to speak while the search runs.
+       */
+      execution_message_description?: string;
+
+      /**
+       * Type of execution message. "prompt" means the agent will use
+       * execution_message_description as a prompt to generate the message. "static_text"
+       * means the agent will speak the execution_message_description directly. Defaults
+       * to "prompt".
+       */
+      execution_message_type?: 'prompt' | 'static_text';
+
+      /**
+       * If true, the agent speaks while the search runs.
+       */
+      speak_during_execution?: boolean;
+
+      /**
+       * When the agent should search the as-needed knowledge bases. Added to the search
+       * tool description.
+       */
+      when_to_search?: string;
     }
 
     /**
@@ -998,7 +1053,8 @@ export namespace ConversationFlowComponentResponse {
       filter_score?: number;
 
       /**
-       * Max number of knowledge base chunks to retrieve
+       * Max number of chunks to retrieve for always-on search. As-needed search uses an
+       * adaptive limit.
        */
       top_k?: number;
     }
@@ -1180,6 +1236,17 @@ export namespace ConversationFlowComponentResponse {
     always_edge?: SubagentNode.AlwaysEdge;
 
     /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    as_needed_kb_config?: SubagentNode.AsNeededKBConfig;
+
+    /**
+     * Knowledge base IDs added to the as-needed tool on this node.
+     */
+    as_needed_knowledge_base_ids?: Array<string>;
+
+    /**
      * If set, replaces the agent-level boosted_keywords while this node is active. Set
      * to an empty list to disable boosted keywords for this node. Entries may
      * reference dynamic variables with `{{variable}}` syntax, resolved when the node
@@ -1205,6 +1272,20 @@ export namespace ConversationFlowComponentResponse {
      * conversation and subagent nodes, an unmatched user response follows this edge.
      */
     else_edge?: SubagentNode.ElseEdge;
+
+    /**
+     * Flow-level as_needed_knowledge_base_ids hidden on this node. IDs in this node's
+     * as_needed_knowledge_base_ids are still used. An ID is cleared from this list
+     * when it is removed from the flow-level as_needed_knowledge_base_ids.
+     */
+    excluded_as_needed_kb_ids?: Array<string>;
+
+    /**
+     * Flow-level knowledge_base_ids hidden on this node. IDs in this node's
+     * knowledge_base_ids are still used. An ID is cleared from this list when it is
+     * removed from the flow-level knowledge_base_ids.
+     */
+    excluded_kb_ids?: Array<string>;
 
     finetune_conversation_examples?: Array<SubagentNode.FinetuneConversationExample>;
 
@@ -1396,6 +1477,36 @@ export namespace ConversationFlowComponentResponse {
     }
 
     /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    export interface AsNeededKBConfig {
+      /**
+       * The message for the agent to speak while the search runs.
+       */
+      execution_message_description?: string;
+
+      /**
+       * Type of execution message. "prompt" means the agent will use
+       * execution_message_description as a prompt to generate the message. "static_text"
+       * means the agent will speak the execution_message_description directly. Defaults
+       * to "prompt".
+       */
+      execution_message_type?: 'prompt' | 'static_text';
+
+      /**
+       * If true, the agent speaks while the search runs.
+       */
+      speak_during_execution?: boolean;
+
+      /**
+       * When the agent should search the as-needed knowledge bases. Added to the search
+       * tool description.
+       */
+      when_to_search?: string;
+    }
+
+    /**
      * Custom transcription settings. Required when stt_mode is custom.
      */
     export interface CustomSttConfig {
@@ -1978,7 +2089,8 @@ export namespace ConversationFlowComponentResponse {
       filter_score?: number;
 
       /**
-       * Max number of knowledge base chunks to retrieve
+       * Max number of chunks to retrieve for always-on search. As-needed search uses an
+       * adaptive limit.
        */
       top_k?: number;
     }
@@ -12624,6 +12736,17 @@ export namespace ConversationFlowComponentCreateParams {
     always_edge?: ConversationNode.AlwaysEdge;
 
     /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    as_needed_kb_config?: ConversationNode.AsNeededKBConfig;
+
+    /**
+     * Knowledge base IDs added to the as-needed tool on this node.
+     */
+    as_needed_knowledge_base_ids?: Array<string>;
+
+    /**
      * If set, replaces the agent-level boosted_keywords while this node is active. Set
      * to an empty list to disable boosted keywords for this node. Entries may
      * reference dynamic variables with `{{variable}}` syntax, resolved when the node
@@ -12649,6 +12772,20 @@ export namespace ConversationFlowComponentCreateParams {
      * conversation and subagent nodes, an unmatched user response follows this edge.
      */
     else_edge?: ConversationNode.ElseEdge;
+
+    /**
+     * Flow-level as_needed_knowledge_base_ids hidden on this node. IDs in this node's
+     * as_needed_knowledge_base_ids are still used. An ID is cleared from this list
+     * when it is removed from the flow-level as_needed_knowledge_base_ids.
+     */
+    excluded_as_needed_kb_ids?: Array<string>;
+
+    /**
+     * Flow-level knowledge_base_ids hidden on this node. IDs in this node's
+     * knowledge_base_ids are still used. An ID is cleared from this list when it is
+     * removed from the flow-level knowledge_base_ids.
+     */
+    excluded_kb_ids?: Array<string>;
 
     finetune_conversation_examples?: Array<ConversationNode.FinetuneConversationExample>;
 
@@ -12823,6 +12960,36 @@ export namespace ConversationFlowComponentCreateParams {
 
         type: 'prompt';
       }
+    }
+
+    /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    export interface AsNeededKBConfig {
+      /**
+       * The message for the agent to speak while the search runs.
+       */
+      execution_message_description?: string;
+
+      /**
+       * Type of execution message. "prompt" means the agent will use
+       * execution_message_description as a prompt to generate the message. "static_text"
+       * means the agent will speak the execution_message_description directly. Defaults
+       * to "prompt".
+       */
+      execution_message_type?: 'prompt' | 'static_text';
+
+      /**
+       * If true, the agent speaks while the search runs.
+       */
+      speak_during_execution?: boolean;
+
+      /**
+       * When the agent should search the as-needed knowledge bases. Added to the search
+       * tool description.
+       */
+      when_to_search?: string;
     }
 
     /**
@@ -13408,7 +13575,8 @@ export namespace ConversationFlowComponentCreateParams {
       filter_score?: number;
 
       /**
-       * Max number of knowledge base chunks to retrieve
+       * Max number of chunks to retrieve for always-on search. As-needed search uses an
+       * adaptive limit.
        */
       top_k?: number;
     }
@@ -13590,6 +13758,17 @@ export namespace ConversationFlowComponentCreateParams {
     always_edge?: SubagentNode.AlwaysEdge;
 
     /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    as_needed_kb_config?: SubagentNode.AsNeededKBConfig;
+
+    /**
+     * Knowledge base IDs added to the as-needed tool on this node.
+     */
+    as_needed_knowledge_base_ids?: Array<string>;
+
+    /**
      * If set, replaces the agent-level boosted_keywords while this node is active. Set
      * to an empty list to disable boosted keywords for this node. Entries may
      * reference dynamic variables with `{{variable}}` syntax, resolved when the node
@@ -13615,6 +13794,20 @@ export namespace ConversationFlowComponentCreateParams {
      * conversation and subagent nodes, an unmatched user response follows this edge.
      */
     else_edge?: SubagentNode.ElseEdge;
+
+    /**
+     * Flow-level as_needed_knowledge_base_ids hidden on this node. IDs in this node's
+     * as_needed_knowledge_base_ids are still used. An ID is cleared from this list
+     * when it is removed from the flow-level as_needed_knowledge_base_ids.
+     */
+    excluded_as_needed_kb_ids?: Array<string>;
+
+    /**
+     * Flow-level knowledge_base_ids hidden on this node. IDs in this node's
+     * knowledge_base_ids are still used. An ID is cleared from this list when it is
+     * removed from the flow-level knowledge_base_ids.
+     */
+    excluded_kb_ids?: Array<string>;
 
     finetune_conversation_examples?: Array<SubagentNode.FinetuneConversationExample>;
 
@@ -13806,6 +13999,36 @@ export namespace ConversationFlowComponentCreateParams {
     }
 
     /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    export interface AsNeededKBConfig {
+      /**
+       * The message for the agent to speak while the search runs.
+       */
+      execution_message_description?: string;
+
+      /**
+       * Type of execution message. "prompt" means the agent will use
+       * execution_message_description as a prompt to generate the message. "static_text"
+       * means the agent will speak the execution_message_description directly. Defaults
+       * to "prompt".
+       */
+      execution_message_type?: 'prompt' | 'static_text';
+
+      /**
+       * If true, the agent speaks while the search runs.
+       */
+      speak_during_execution?: boolean;
+
+      /**
+       * When the agent should search the as-needed knowledge bases. Added to the search
+       * tool description.
+       */
+      when_to_search?: string;
+    }
+
+    /**
      * Custom transcription settings. Required when stt_mode is custom.
      */
     export interface CustomSttConfig {
@@ -14388,7 +14611,8 @@ export namespace ConversationFlowComponentCreateParams {
       filter_score?: number;
 
       /**
-       * Max number of knowledge base chunks to retrieve
+       * Max number of chunks to retrieve for always-on search. As-needed search uses an
+       * adaptive limit.
        */
       top_k?: number;
     }
@@ -25055,6 +25279,17 @@ export namespace ConversationFlowComponentUpdateParams {
     always_edge?: ConversationNode.AlwaysEdge;
 
     /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    as_needed_kb_config?: ConversationNode.AsNeededKBConfig;
+
+    /**
+     * Knowledge base IDs added to the as-needed tool on this node.
+     */
+    as_needed_knowledge_base_ids?: Array<string>;
+
+    /**
      * If set, replaces the agent-level boosted_keywords while this node is active. Set
      * to an empty list to disable boosted keywords for this node. Entries may
      * reference dynamic variables with `{{variable}}` syntax, resolved when the node
@@ -25080,6 +25315,20 @@ export namespace ConversationFlowComponentUpdateParams {
      * conversation and subagent nodes, an unmatched user response follows this edge.
      */
     else_edge?: ConversationNode.ElseEdge;
+
+    /**
+     * Flow-level as_needed_knowledge_base_ids hidden on this node. IDs in this node's
+     * as_needed_knowledge_base_ids are still used. An ID is cleared from this list
+     * when it is removed from the flow-level as_needed_knowledge_base_ids.
+     */
+    excluded_as_needed_kb_ids?: Array<string>;
+
+    /**
+     * Flow-level knowledge_base_ids hidden on this node. IDs in this node's
+     * knowledge_base_ids are still used. An ID is cleared from this list when it is
+     * removed from the flow-level knowledge_base_ids.
+     */
+    excluded_kb_ids?: Array<string>;
 
     finetune_conversation_examples?: Array<ConversationNode.FinetuneConversationExample>;
 
@@ -25254,6 +25503,36 @@ export namespace ConversationFlowComponentUpdateParams {
 
         type: 'prompt';
       }
+    }
+
+    /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    export interface AsNeededKBConfig {
+      /**
+       * The message for the agent to speak while the search runs.
+       */
+      execution_message_description?: string;
+
+      /**
+       * Type of execution message. "prompt" means the agent will use
+       * execution_message_description as a prompt to generate the message. "static_text"
+       * means the agent will speak the execution_message_description directly. Defaults
+       * to "prompt".
+       */
+      execution_message_type?: 'prompt' | 'static_text';
+
+      /**
+       * If true, the agent speaks while the search runs.
+       */
+      speak_during_execution?: boolean;
+
+      /**
+       * When the agent should search the as-needed knowledge bases. Added to the search
+       * tool description.
+       */
+      when_to_search?: string;
     }
 
     /**
@@ -25839,7 +26118,8 @@ export namespace ConversationFlowComponentUpdateParams {
       filter_score?: number;
 
       /**
-       * Max number of knowledge base chunks to retrieve
+       * Max number of chunks to retrieve for always-on search. As-needed search uses an
+       * adaptive limit.
        */
       top_k?: number;
     }
@@ -26021,6 +26301,17 @@ export namespace ConversationFlowComponentUpdateParams {
     always_edge?: SubagentNode.AlwaysEdge;
 
     /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    as_needed_kb_config?: SubagentNode.AsNeededKBConfig;
+
+    /**
+     * Knowledge base IDs added to the as-needed tool on this node.
+     */
+    as_needed_knowledge_base_ids?: Array<string>;
+
+    /**
      * If set, replaces the agent-level boosted_keywords while this node is active. Set
      * to an empty list to disable boosted keywords for this node. Entries may
      * reference dynamic variables with `{{variable}}` syntax, resolved when the node
@@ -26046,6 +26337,20 @@ export namespace ConversationFlowComponentUpdateParams {
      * conversation and subagent nodes, an unmatched user response follows this edge.
      */
     else_edge?: SubagentNode.ElseEdge;
+
+    /**
+     * Flow-level as_needed_knowledge_base_ids hidden on this node. IDs in this node's
+     * as_needed_knowledge_base_ids are still used. An ID is cleared from this list
+     * when it is removed from the flow-level as_needed_knowledge_base_ids.
+     */
+    excluded_as_needed_kb_ids?: Array<string>;
+
+    /**
+     * Flow-level knowledge_base_ids hidden on this node. IDs in this node's
+     * knowledge_base_ids are still used. An ID is cleared from this list when it is
+     * removed from the flow-level knowledge_base_ids.
+     */
+    excluded_kb_ids?: Array<string>;
 
     finetune_conversation_examples?: Array<SubagentNode.FinetuneConversationExample>;
 
@@ -26237,6 +26542,36 @@ export namespace ConversationFlowComponentUpdateParams {
     }
 
     /**
+     * Settings for the shared as-needed knowledge base search tool at the node level.
+     * Each field set here overrides the flow-level value.
+     */
+    export interface AsNeededKBConfig {
+      /**
+       * The message for the agent to speak while the search runs.
+       */
+      execution_message_description?: string;
+
+      /**
+       * Type of execution message. "prompt" means the agent will use
+       * execution_message_description as a prompt to generate the message. "static_text"
+       * means the agent will speak the execution_message_description directly. Defaults
+       * to "prompt".
+       */
+      execution_message_type?: 'prompt' | 'static_text';
+
+      /**
+       * If true, the agent speaks while the search runs.
+       */
+      speak_during_execution?: boolean;
+
+      /**
+       * When the agent should search the as-needed knowledge bases. Added to the search
+       * tool description.
+       */
+      when_to_search?: string;
+    }
+
+    /**
      * Custom transcription settings. Required when stt_mode is custom.
      */
     export interface CustomSttConfig {
@@ -26819,7 +27154,8 @@ export namespace ConversationFlowComponentUpdateParams {
       filter_score?: number;
 
       /**
-       * Max number of knowledge base chunks to retrieve
+       * Max number of chunks to retrieve for always-on search. As-needed search uses an
+       * adaptive limit.
        */
       top_k?: number;
     }

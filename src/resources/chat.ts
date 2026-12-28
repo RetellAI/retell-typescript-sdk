@@ -525,8 +525,9 @@ export namespace ChatResponse {
      * Kind of tool. Known values are `custom`, `code`, `mcp`, `integration_app`,
      * `end_call`, `transfer_call`, `bridge_transfer`, `cancel_transfer`, `agent_swap`,
      * `press_digit`, `send_sms`, `extract_dynamic_variable`, `adjust_voice_speed`,
-     * `book_appointment_cal`, and `check_availability_cal`. New values can be added.
-     * Absent on tool calls sent by a custom LLM, and on some older calls and chats.
+     * `kb_search`, `book_appointment_cal`, and `check_availability_cal`. New values
+     * can be added. Absent on tool calls sent by a custom LLM, and on some older calls
+     * and chats.
      */
     type?: string;
   }
@@ -806,8 +807,9 @@ export namespace ChatResponse {
      * Kind of tool. Known values are `custom`, `code`, `mcp`, `integration_app`,
      * `end_call`, `transfer_call`, `bridge_transfer`, `cancel_transfer`, `agent_swap`,
      * `press_digit`, `send_sms`, `extract_dynamic_variable`, `adjust_voice_speed`,
-     * `book_appointment_cal`, and `check_availability_cal`. New values can be added.
-     * Absent on tool calls sent by a custom LLM, and on some older calls and chats.
+     * `kb_search`, `book_appointment_cal`, and `check_availability_cal`. New values
+     * can be added. Absent on tool calls sent by a custom LLM, and on some older calls
+     * and chats.
      */
     type?: string;
   }
@@ -1087,8 +1089,9 @@ export namespace ChatResponse {
      * Kind of tool. Known values are `custom`, `code`, `mcp`, `integration_app`,
      * `end_call`, `transfer_call`, `bridge_transfer`, `cancel_transfer`, `agent_swap`,
      * `press_digit`, `send_sms`, `extract_dynamic_variable`, `adjust_voice_speed`,
-     * `book_appointment_cal`, and `check_availability_cal`. New values can be added.
-     * Absent on tool calls sent by a custom LLM, and on some older calls and chats.
+     * `kb_search`, `book_appointment_cal`, and `check_availability_cal`. New values
+     * can be added. Absent on tool calls sent by a custom LLM, and on some older calls
+     * and chats.
      */
     type?: string;
   }
@@ -1368,8 +1371,9 @@ export namespace ChatResponse {
      * Kind of tool. Known values are `custom`, `code`, `mcp`, `integration_app`,
      * `end_call`, `transfer_call`, `bridge_transfer`, `cancel_transfer`, `agent_swap`,
      * `press_digit`, `send_sms`, `extract_dynamic_variable`, `adjust_voice_speed`,
-     * `book_appointment_cal`, and `check_availability_cal`. New values can be added.
-     * Absent on tool calls sent by a custom LLM, and on some older calls and chats.
+     * `kb_search`, `book_appointment_cal`, and `check_availability_cal`. New values
+     * can be added. Absent on tool calls sent by a custom LLM, and on some older calls
+     * and chats.
      */
     type?: string;
   }
@@ -1649,8 +1653,9 @@ export namespace ChatResponse {
      * Kind of tool. Known values are `custom`, `code`, `mcp`, `integration_app`,
      * `end_call`, `transfer_call`, `bridge_transfer`, `cancel_transfer`, `agent_swap`,
      * `press_digit`, `send_sms`, `extract_dynamic_variable`, `adjust_voice_speed`,
-     * `book_appointment_cal`, and `check_availability_cal`. New values can be added.
-     * Absent on tool calls sent by a custom LLM, and on some older calls and chats.
+     * `kb_search`, `book_appointment_cal`, and `check_availability_cal`. New values
+     * can be added. Absent on tool calls sent by a custom LLM, and on some older calls
+     * and chats.
      */
     type?: string;
   }
@@ -1976,8 +1981,9 @@ export namespace ChatCreateChatCompletionResponse {
      * Kind of tool. Known values are `custom`, `code`, `mcp`, `integration_app`,
      * `end_call`, `transfer_call`, `bridge_transfer`, `cancel_transfer`, `agent_swap`,
      * `press_digit`, `send_sms`, `extract_dynamic_variable`, `adjust_voice_speed`,
-     * `book_appointment_cal`, and `check_availability_cal`. New values can be added.
-     * Absent on tool calls sent by a custom LLM, and on some older calls and chats.
+     * `kb_search`, `book_appointment_cal`, and `check_availability_cal`. New values
+     * can be added. Absent on tool calls sent by a custom LLM, and on some older calls
+     * and chats.
      */
     type?: string;
   }
@@ -4164,7 +4170,8 @@ export namespace ChatCreateParams {
         filter_score?: number;
 
         /**
-         * Max number of knowledge base chunks to retrieve
+         * Max number of chunks to retrieve for always-on search. As-needed search uses an
+         * adaptive limit.
          */
         top_k?: number;
       }
@@ -4295,7 +4302,8 @@ export namespace ChatCreateParams {
         filter_score?: number;
 
         /**
-         * Max number of knowledge base chunks to retrieve
+         * Max number of chunks to retrieve for always-on search. As-needed search uses an
+         * adaptive limit.
          */
         top_k?: number;
       }
