@@ -2731,6 +2731,16 @@ export namespace BatchCallCreateBatchCallParams {
        */
       export interface ConversationFlow {
         /**
+         * Settings for the shared as-needed knowledge base search tool.
+         */
+        as_needed_kb_config?: ConversationFlow.AsNeededKBConfig;
+
+        /**
+         * Knowledge base IDs available to the shared as-needed search tool.
+         */
+        as_needed_knowledge_base_ids?: Array<string>;
+
+        /**
          * If set, the AI will begin the conversation after waiting for the user for the
          * duration (in milliseconds) specified by this attribute. This only applies if the
          * agent is configured to wait for the user to speak first. If not set, the agent
@@ -2769,6 +2779,35 @@ export namespace BatchCallCreateBatchCallParams {
 
       export namespace ConversationFlow {
         /**
+         * Settings for the shared as-needed knowledge base search tool.
+         */
+        export interface AsNeededKBConfig {
+          /**
+           * The message for the agent to speak while the search runs.
+           */
+          execution_message_description?: string;
+
+          /**
+           * Type of execution message. "prompt" means the agent will use
+           * execution_message_description as a prompt to generate the message. "static_text"
+           * means the agent will speak the execution_message_description directly. Defaults
+           * to "prompt".
+           */
+          execution_message_type?: 'prompt' | 'static_text';
+
+          /**
+           * If true, the agent speaks while the search runs.
+           */
+          speak_during_execution?: boolean;
+
+          /**
+           * When the agent should search the as-needed knowledge bases. Added to the search
+           * tool description.
+           */
+          when_to_search?: string;
+        }
+
+        /**
          * Knowledge base configuration for RAG retrieval.
          */
         export interface KBConfig {
@@ -2778,7 +2817,8 @@ export namespace BatchCallCreateBatchCallParams {
           filter_score?: number;
 
           /**
-           * Max number of knowledge base chunks to retrieve
+           * Max number of chunks to retrieve for always-on search. As-needed search uses an
+           * adaptive limit.
            */
           top_k?: number;
         }
@@ -3147,6 +3187,16 @@ export namespace BatchCallCreateBatchCallParams {
         allow_begin_message_interruption?: boolean | null;
 
         /**
+         * Settings for the shared as-needed knowledge base search tool.
+         */
+        as_needed_kb_config?: RetellLlm.AsNeededKBConfig | null;
+
+        /**
+         * Knowledge base IDs available to the shared as-needed search tool.
+         */
+        as_needed_knowledge_base_ids?: Array<string>;
+
+        /**
          * If set, the AI will begin the conversation after waiting for the user for the
          * duration (in milliseconds) specified by this attribute. This only applies if the
          * agent is configured to wait for the user to speak first. If not set, the agent
@@ -3221,6 +3271,35 @@ export namespace BatchCallCreateBatchCallParams {
       }
 
       export namespace RetellLlm {
+        /**
+         * Settings for the shared as-needed knowledge base search tool.
+         */
+        export interface AsNeededKBConfig {
+          /**
+           * The message for the agent to speak while the search runs.
+           */
+          execution_message_description?: string;
+
+          /**
+           * Type of execution message. "prompt" means the agent will use
+           * execution_message_description as a prompt to generate the message. "static_text"
+           * means the agent will speak the execution_message_description directly. Defaults
+           * to "prompt".
+           */
+          execution_message_type?: 'prompt' | 'static_text';
+
+          /**
+           * If true, the agent speaks while the search runs.
+           */
+          speak_during_execution?: boolean;
+
+          /**
+           * When the agent should search the as-needed knowledge bases. Added to the search
+           * tool description.
+           */
+          when_to_search?: string;
+        }
+
         export interface EscalateChatTool {
           destination: EscalateChatTool.Destination;
 
@@ -4712,7 +4791,8 @@ export namespace BatchCallCreateBatchCallParams {
           filter_score?: number;
 
           /**
-           * Max number of knowledge base chunks to retrieve
+           * Max number of chunks to retrieve for always-on search. As-needed search uses an
+           * adaptive limit.
            */
           top_k?: number;
         }
