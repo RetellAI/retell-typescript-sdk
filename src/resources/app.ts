@@ -215,11 +215,17 @@ export namespace AppResponse {
 
   export interface CRMConfig {
     /**
-     * Monday.com board used for contact sync. Configure after OAuth. Once phone
-     * mappings are saved, use a new connection to change the board or primary phone
-     * column. Not accepted by other providers.
+     * Monday.com board used for contact sync. Use contact_table instead. Ignored when
+     * contact_table is set.
      */
     contact_board_id?: string;
+
+    /**
+     * Table used for contact sync, for CRMs without a built-in contacts object. The
+     * type must match the app's provider. Configure after OAuth. Once phone mappings
+     * are saved, use a new connection to change the table or primary phone column.
+     */
+    contact_table?: CRMConfig.ContactTable;
 
     /**
      * Field mappings applied when syncing CRM records into Retell contacts. Must
@@ -247,6 +253,20 @@ export namespace AppResponse {
   }
 
   export namespace CRMConfig {
+    /**
+     * Table used for contact sync, for CRMs without a built-in contacts object. The
+     * type must match the app's provider. Configure after OAuth. Once phone mappings
+     * are saved, use a new connection to change the table or primary phone column.
+     */
+    export interface ContactTable {
+      /**
+       * Monday.com board that holds the contacts.
+       */
+      board_id: string;
+
+      type: 'monday';
+    }
+
     export interface InboundSyncMapping {
       /**
        * Field on the CRM's contact object to map to. A name that does not exist there
@@ -589,11 +609,17 @@ export namespace AppCreateParams {
 
   export interface CRMConfig {
     /**
-     * Monday.com board used for contact sync. Configure after OAuth. Once phone
-     * mappings are saved, use a new connection to change the board or primary phone
-     * column. Not accepted by other providers.
+     * Monday.com board used for contact sync. Use contact_table instead. Ignored when
+     * contact_table is set.
      */
     contact_board_id?: string;
+
+    /**
+     * Table used for contact sync, for CRMs without a built-in contacts object. The
+     * type must match the app's provider. Configure after OAuth. Once phone mappings
+     * are saved, use a new connection to change the table or primary phone column.
+     */
+    contact_table?: CRMConfig.ContactTable;
 
     /**
      * Field mappings applied when syncing CRM records into Retell contacts. Must
@@ -621,6 +647,20 @@ export namespace AppCreateParams {
   }
 
   export namespace CRMConfig {
+    /**
+     * Table used for contact sync, for CRMs without a built-in contacts object. The
+     * type must match the app's provider. Configure after OAuth. Once phone mappings
+     * are saved, use a new connection to change the table or primary phone column.
+     */
+    export interface ContactTable {
+      /**
+       * Monday.com board that holds the contacts.
+       */
+      board_id: string;
+
+      type: 'monday';
+    }
+
     export interface InboundSyncMapping {
       /**
        * Field on the CRM's contact object to map to. A name that does not exist there
@@ -711,11 +751,17 @@ export namespace AppUpdateParams {
 
   export interface CRMConfig {
     /**
-     * Monday.com board used for contact sync. Configure after OAuth. Once phone
-     * mappings are saved, use a new connection to change the board or primary phone
-     * column. Not accepted by other providers.
+     * Monday.com board used for contact sync. Use contact_table instead. Ignored when
+     * contact_table is set.
      */
     contact_board_id?: string;
+
+    /**
+     * Table used for contact sync, for CRMs without a built-in contacts object. The
+     * type must match the app's provider. Configure after OAuth. Once phone mappings
+     * are saved, use a new connection to change the table or primary phone column.
+     */
+    contact_table?: CRMConfig.ContactTable;
 
     /**
      * Field mappings applied when syncing CRM records into Retell contacts. Must
@@ -743,6 +789,20 @@ export namespace AppUpdateParams {
   }
 
   export namespace CRMConfig {
+    /**
+     * Table used for contact sync, for CRMs without a built-in contacts object. The
+     * type must match the app's provider. Configure after OAuth. Once phone mappings
+     * are saved, use a new connection to change the table or primary phone column.
+     */
+    export interface ContactTable {
+      /**
+       * Monday.com board that holds the contacts.
+       */
+      board_id: string;
+
+      type: 'monday';
+    }
+
     export interface InboundSyncMapping {
       /**
        * Field on the CRM's contact object to map to. A name that does not exist there
