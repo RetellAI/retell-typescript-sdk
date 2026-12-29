@@ -215,12 +215,6 @@ export namespace AppResponse {
 
   export interface CRMConfig {
     /**
-     * Monday.com board used for contact sync. Use contact_table instead. Ignored when
-     * contact_table is set.
-     */
-    contact_board_id?: string;
-
-    /**
      * Table used for contact sync, for CRMs without a built-in contacts object. The
      * type must match the app's provider. Configure after OAuth. Once phone mappings
      * are saved, use a new connection to change the table or primary phone column.
@@ -609,12 +603,6 @@ export namespace AppCreateParams {
 
   export interface CRMConfig {
     /**
-     * Monday.com board used for contact sync. Use contact_table instead. Ignored when
-     * contact_table is set.
-     */
-    contact_board_id?: string;
-
-    /**
      * Table used for contact sync, for CRMs without a built-in contacts object. The
      * type must match the app's provider. Configure after OAuth. Once phone mappings
      * are saved, use a new connection to change the table or primary phone column.
@@ -750,12 +738,6 @@ export namespace AppUpdateParams {
   }
 
   export interface CRMConfig {
-    /**
-     * Monday.com board used for contact sync. Use contact_table instead. Ignored when
-     * contact_table is set.
-     */
-    contact_board_id?: string;
-
     /**
      * Table used for contact sync, for CRMs without a built-in contacts object. The
      * type must match the app's provider. Configure after OAuth. Once phone mappings
