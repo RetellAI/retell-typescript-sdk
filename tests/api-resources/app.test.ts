@@ -32,6 +32,7 @@ describe('resource app', () => {
       },
       crm_config: {
         contact_board_id: '269125115713',
+        contact_table: { board_id: '269125115713', type: 'monday' },
         inbound_sync_mappings: [{ external_field_name: 'external_field_name', field_name: 'field_name' }],
         outbound_sync_mappings: [{ external_field_name: 'external_field_name', field_name: 'field_name' }],
         sync_conversation_activity: true,
