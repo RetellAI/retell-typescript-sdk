@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.2.33](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.32...v6.2.33) (2026-12-31)
+
+
+### Bug Fixes
+
+* **api:** Add as_needed_knowledge_base_ids and as_needed_kb_config to conversation flow, node, and agent override settings. ([b67e4f2](https://github.com/RetellAI/retell-typescript-sdk/commit/b67e4f2506d341251524de30d8d0e211ac4c1780))
+* **api:** Add kb_search as a tool type in tool call invocation messages. ([b67e4f2](https://github.com/RetellAI/retell-typescript-sdk/commit/b67e4f2506d341251524de30d8d0e211ac4c1780))
+* **api:** Add optional contact_table setting to CRM app configs for Monday.com contact sync. ([22a68a5](https://github.com/RetellAI/retell-typescript-sdk/commit/22a68a51db92a57a3c8831a53a1932ccfd9da4ce))
+* **api:** Deprecate contact_board_id in favor of contact_table, which it is ignored in when contact_table is set. ([22a68a5](https://github.com/RetellAI/retell-typescript-sdk/commit/22a68a51db92a57a3c8831a53a1932ccfd9da4ce))
+* **api:** Remove the contact_board_id field from CRM app configuration. ([f48f45c](https://github.com/RetellAI/retell-typescript-sdk/commit/f48f45cad77632f4ebebfd394cf461100fea88b4))
+
 ## [6.2.32](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.31...v6.2.32) (2026-12-26)
 
 ### Highlights
