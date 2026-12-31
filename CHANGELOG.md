@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.2.33](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.32...v6.2.33) (2026-12-31)
+
+### Highlights
+
+* Add as-needed knowledge base search settings to flows, nodes, and LLMs.
+* Add node-level exclusions for flow-level knowledge bases.
+* Add Monday.com contact table for CRM contact sync.
+* Remove contact board ID from app CRM configuration.
+
 ## [6.2.32](https://github.com/RetellAI/retell-typescript-sdk/compare/v6.2.31...v6.2.32) (2026-12-26)
 
 ### Highlights
